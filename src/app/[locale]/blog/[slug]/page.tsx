@@ -55,10 +55,8 @@ function slugify(text: string): string {
 
 function extractHeadings(blocks: BlogContentBlock[]) {
   return blocks
-    .flatMap((b): Extract<BlogContentBlock, { type: "heading" }>[] =>
-      b.type === "heading" ? [b] : b.type === "faq"
-        ? b.items.map((item) => ({ type: "heading", level: 3, text: item.question }))
-        : [])
+    .filter((b): b is Extract<BlogContentBlock, { type: "heading" }> =>
+      b.type === "heading" && b.level === 2)
     .map((b) => ({ level: b.level, text: b.text, id: slugify(b.text) }));
 }
 

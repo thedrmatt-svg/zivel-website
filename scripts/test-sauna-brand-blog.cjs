@@ -51,6 +51,48 @@ test("three inline images appear once in their approved positions with reserved 
   }
 });
 
+test("every brand post's table of contents links only to H2 sections", async () => {
+  const r = setup();
+  for (const post of r.registry.getPublishedBlogPosts()) {
+    const page = await r.render(route, { slug: post.slug });
+    const headings = post.content.filter(block => block.type === "heading" && block.level === 2);
+    const links = page.querySelector('nav[aria-label="Table of contents"]')?.querySelectorAll("a") ?? [];
+    assert.equal(links.length, headings.length, post.slug);
+    links.forEach((link, index) => {
+      assert.equal(page.querySelector(link.getAttribute("href")).tagName, "H2", post.slug);
+      assert(link.text.includes(headings[index].text), post.slug);
+    });
+    if (post.slug === slug) {
+      assert.equal(links.length, 7);
+      assert.equal(page.querySelector("article").querySelectorAll("h3").length, 14);
+    }
+  }
+});
+
+test("local blog contents omit H3s without removing them from the article", async () => {
+  const r = setup();
+  const post = {
+    ...r.post, slug: "toc-test", content: [
+      { type: "heading", level: 2, text: "Recovery overview" },
+      { type: "paragraph", text: "Overview text." },
+      { type: "heading", level: 3, text: "A detailed question" },
+      { type: "paragraph", text: "Detailed answer." },
+    ],
+  };
+  r.wrappers["@/lib/local-blog-store"] = { getPublishedEditorPosts: async () => [] };
+  r.wrappers["@/lib/data/locationBlog"] = {
+    getLocationBlogPostBySlug: () => post, getLocationBlogSlugs: () => [post.slug],
+  };
+  const page = await r.render("src/app/[locale]/locations/[state]/[city]/blog/[slug]/page", {
+    state: "georgia", city: "buckhead", slug: post.slug,
+  });
+  const links = page.querySelector('nav[aria-label="Table of contents"]').querySelectorAll("a");
+  assert.equal(links.length, 1);
+  assert.equal(links[0].text.trim(), "Recovery overview");
+  assert.equal(page.querySelector("article h3").text, "A detailed question");
+  assert(page.querySelector("article").text.includes("Detailed answer."));
+});
+
 test("FAQ schema comes from exactly the six visible questions and answers", async () => {
   const r = setup();
   const page = await r.render(route, { slug });

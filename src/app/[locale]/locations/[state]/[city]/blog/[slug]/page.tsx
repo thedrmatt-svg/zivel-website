@@ -183,7 +183,7 @@ function extractHeadings(blocks: BlogContentBlock[]) {
   return blocks
     .filter(
       (b): b is Extract<BlogContentBlock, { type: "heading" }> =>
-        b.type === "heading"
+        b.type === "heading" && b.level === 2
     )
     .map((b) => ({ level: b.level, text: b.text, id: slugify(b.text) }));
 }
