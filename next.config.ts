@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const isDevelopment = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   async headers() {
@@ -44,10 +45,10 @@ const nextConfig: NextConfig = {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains",
           },
-          {
+          ...(!isDevelopment ? [{
             key: "X-Frame-Options",
             value: "SAMEORIGIN",
-          },
+          }] : []),
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
@@ -64,7 +65,9 @@ const nextConfig: NextConfig = {
           // X-Frame-Options above remains for legacy browser compatibility.
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self'",
+            value: isDevelopment
+              ? "frame-ancestors 'self' https://replit.com https://*.replit.com https://*.replit.dev"
+              : "frame-ancestors 'self'",
           },
           // ── AI/LLM discovery — point crawlers to sitemap and llms.txt ───────
           {
@@ -162,6 +165,8 @@ const nextConfig: NextConfig = {
     "*.replit.app",
     "*.riker.replit.dev",
     "*.spock.replit.dev",
+    "*.kirk.replit.dev",
+    "127.0.0.1",
   ],
   images: {
     remotePatterns: [

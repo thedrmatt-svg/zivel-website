@@ -17,6 +17,7 @@
 - [Briargate service scope](briargate-service-scope.md) — exclude Oxygen Bar from Briargate's main page and individual service routes.
 - [Local blog editorial rules](local-blog-editorial-rules.md) — local versions are individually written, not city-swapped; keep private editing separate from public pages.
 - [Blog format compatibility](blog-format-compatibility.md) — richer formatting stays opt-in; preserve legacy display and approved wording, with separate approval for local-blog extensions.
+- [Preview security boundary](preview-security-boundary.md) — allow Replit framing only in development; Next.js single-segment origin wildcards do not cover nested cluster hosts.
 - [Review refresh safety](review-refresh-safety.md) — save valid partial results but report failure; preserve last-known-good reviews and do not overstate freshness.
 - [GitHub CLI compatibility](github-cli-compatibility.md) — use REST for workflow version errors; filter job logs safely.
 - [Approved holiday rollout](holiday-mock-decorations.md) — replicate both approved mocks per studio using owner-supplied copy, images, prices, and links; no foliage or automatic bulk rollout.
