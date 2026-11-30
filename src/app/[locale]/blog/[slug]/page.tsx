@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BlogListText, BlogParagraph, BlogTable } from "@/components/blog/BlogContent";
+import { BlogImage, BlogListText, BlogParagraph, BlogRichText, BlogTable } from "@/components/blog/BlogContent";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlogBySlug } from "@/lib/data/blog";
@@ -54,7 +55,10 @@ function slugify(text: string): string {
 
 function extractHeadings(blocks: BlogContentBlock[]) {
   return blocks
-    .filter((b): b is Extract<BlogContentBlock, { type: "heading" }> => b.type === "heading")
+    .flatMap((b): Extract<BlogContentBlock, { type: "heading" }>[] =>
+      b.type === "heading" ? [b] : b.type === "faq"
+        ? b.items.map((item) => ({ type: "heading", level: 3, text: item.question }))
+        : [])
     .map((b) => ({ level: b.level, text: b.text, id: slugify(b.text) }));
 }
 
@@ -113,6 +117,20 @@ function renderContentBlocks(blocks: BlogContentBlock[]) {
       case "paragraph":
         return <BlogParagraph key={i} block={block} className="text-black/60 text-lg leading-relaxed" />;
 
+      case "richParagraph":
+        return <p key={i} className="text-black/60 text-lg leading-relaxed"><BlogRichText content={block.content} /></p>;
+
+      case "image":
+        return <BlogImage key={i} block={block} />;
+
+      case "faq":
+        return block.items.map((item, index) => (
+          <Fragment key={`${i}-${index}`}>
+            <h3 id={slugify(item.question)} className="mt-8 font-serif text-xl font-normal scroll-mt-28">{item.question}</h3>
+            <p className="text-black/60 text-lg leading-relaxed">{item.answer}</p>
+          </Fragment>
+        ));
+
       case "table":
         return <BlogTable key={i} block={block} />;
 
@@ -144,6 +162,16 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   const SITE_URL = "https://www.zivel.com";
   const headings = extractHeadings(post.content);
+  const faqs = post.content.flatMap((block) => block.type === "faq" ? block.items : []);
+  const faqSchema = faqs.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  } : null;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -184,6 +212,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     <div className="space-y-0 -mt-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
 
       {/* ========== HEADER (DARK) ========== */}
       <section className="zv-bleed zv-hero-bg zv-noise relative min-h-[50vh] flex items-end overflow-hidden">

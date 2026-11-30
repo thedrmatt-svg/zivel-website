@@ -1,4 +1,26 @@
-import type { BlogContentBlock } from "@/types/blog";
+import Image from "next/image";
+import type { BlogContentBlock, BlogInline } from "@/types/blog";
+
+export function BlogRichText({ content }: { content: BlogInline[] }) {
+  return <>{content.map((part, index) => {
+    if (part.type === "strong") return <strong key={index}>{part.text}</strong>;
+    if (part.type === "link") {
+      if (!/^(https?:\/\/|\/(?!\/)|#)/i.test(part.href)) {
+        throw new Error("Blog links must use HTTP(S), a local path, or an anchor.");
+      }
+      return <a key={index} href={part.href} className="text-[var(--zivel-gold-dark)] underline underline-offset-2 hover:text-black transition-colors duration-200">{part.text}</a>;
+    }
+    return <span key={index}>{part.text}</span>;
+  })}</>;
+}
+
+export function BlogImage({ block }: {
+  block: Extract<BlogContentBlock, { type: "image" }>;
+}) {
+  return <Image src={block.src} alt={block.alt} width={block.width} height={block.height}
+    sizes="(max-width: 768px) calc(100vw - 48px), 720px"
+    className="h-auto w-full rounded-2xl" />;
+}
 
 export function BlogListText({ text, boldLead }: { text: string; boldLead?: boolean }) {
   const split = boldLead ? text.search(/[.:]\s/) : -1;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { services } from "@/lib/data/services";
 import { scienceArticles } from "@/lib/data/science";
+import { getBlogBySlug } from "@/lib/data/blog";
 import { locations } from "@/lib/data/locations";
 import HomePathwaysSection from "@/components/sections/HomePathwaysSection";
 import LocationSearch from "@/components/sections/LocationSearch";
@@ -97,6 +98,7 @@ export default async function HomePage({
   const t = await getTranslations({ locale });
   const featuredServices = services.slice(0, 6);
   const featuredArticles = scienceArticles.slice(0, 3);
+  const saunaArticle = getBlogBySlug("benefits-of-infrared-sauna");
 
   const testimonials = [
     { quote: "I feel more recovered after every session. The staff makes the experience easy and comfortable.", name: "Sarah M.", city: "Nashville, TN" },
@@ -474,6 +476,34 @@ export default async function HomePage({
                 </Link>
               </ScrollReveal>
             ))}
+            {saunaArticle && (
+              <ScrollReveal variant="fade-up" delay={450}>
+                <Link href="/blog/benefits-of-infrared-sauna" className="block zv-luxury-card overflow-hidden h-full group">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    <Image
+                      src="https://cdn.marblism.com/ISbZ85nAwty.webp"
+                      alt="A client relaxing in a warm, wood-lined infrared sauna"
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-lg mb-3 group-hover:text-[var(--zivel-gold)] transition-colors duration-500">
+                      {saunaArticle.title}
+                    </h3>
+                    <p className="text-sm text-white/60 line-clamp-2 mb-4">{saunaArticle.description}</p>
+                    <span className="text-sm font-medium text-[var(--zivel-gold)] flex items-center gap-2">
+                      Read article<span className="sr-only"> — {saunaArticle.title}</span>
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            )}
           </div>
         </div>
       </section>

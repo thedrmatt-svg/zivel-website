@@ -1,7 +1,7 @@
 import type { BlogContentBlock } from "@/types/blog";
 
 // Deliberately small, text-only format: never evaluates HTML or scripts.
-export function parseBlogMarkdown(markdown: string): BlogContentBlock[] {
+export function parseBlogMarkdown(markdown: string): Exclude<BlogContentBlock, { type: "richParagraph" | "image" | "faq" }>[] {
   return markdown.trim().split(/\n\s*\n/).filter(Boolean).map((chunk) => {
     const lines = chunk.split("\n");
     if (lines[0].startsWith("|") && /^\|(?:\s*:?-+:?\s*\|)+$/.test(lines[1] ?? "")) {
@@ -42,6 +42,12 @@ export function blogBlocksToMarkdown(blocks: BlogContentBlock[]): string {
       return [row(block.headers), row(block.headers.map(() => "---")), ...block.rows.map(row)].join("\n");
     }
     if (block.type === "source") return `Source: ${block.label} (${block.url})`;
+    if (block.type === "richParagraph") return block.content.map((part) =>
+      part.type === "link" ? `[${part.text}](${part.href})`
+        : part.type === "strong" ? `**${part.text}**` : part.text
+    ).join("");
+    if (block.type === "image") return `![${block.alt}](${block.src})`;
+    if (block.type === "faq") return block.items.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n");
     return block.items.map((item, index) => {
       const split = block.boldLead ? item.search(block.ordered ? /\.\s/ : /[.:]\s/) : -1;
       const text = split >= 0 ? `**${item.slice(0, split + 1)}**${item.slice(split + 1)}` : item;

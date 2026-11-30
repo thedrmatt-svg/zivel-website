@@ -8,8 +8,10 @@ import holidayPost from "@/content/blog/holiday-stress-is-preventable";
 import newYearPost from "@/content/blog/new-year-new-norm-start-now";
 import trimUpPost from "@/content/blog/trim-up-before-the-new-year";
 import platePost from "@/content/blog/holiday-plate-strategy";
+import saunaPost from "@/content/blog/benefits-of-infrared-sauna";
 
 const allBlogPosts: BlogPost[] = [
+  saunaPost,
   platePost,
   trimUpPost,
   newYearPost,
@@ -21,7 +23,8 @@ const allBlogPosts: BlogPost[] = [
 ];
 
 export function getEditorSourcePosts(): BlogPost[] {
-  return allBlogPosts;
+  // Brand-only articles must not enter the separate local-version workflow.
+  return allBlogPosts.filter((post) => !post.brandOnly);
 }
 
 // Evaluate on each request, not once when the module is first loaded.
