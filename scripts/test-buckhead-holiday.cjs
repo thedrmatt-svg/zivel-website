@@ -665,7 +665,7 @@ test("Newport restores its saved grouped holiday pages without changing regular 
   const r = renderer(), standard = renderer(true);
   const p = { state: "kentucky", city: "newport", locale: "en" };
   const data = r.source("src/components/location/holiday/holiday-offers");
-  const savedLinks = ["656490", "657026", "657027", "657028", "657029", "657030", "657031", "657057", "657058", "657705", "657707", "657759"]
+  const savedLinks = ["645670", "645672", "645679", "656490", "657026", "657027", "657028", "657057", "657058", "657705", "657707", "657759"]
     .map(id => `https://app.clubready.com/JoinUs/14833/${id}`);
   const pricingOffers = data.getHolidayPricingOffers(p.state, p.city);
   assert.equal(pricingOffers.length, 12);

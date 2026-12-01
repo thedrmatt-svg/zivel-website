@@ -69,9 +69,9 @@ export const NEWPORT_HOLIDAY_PRICING_OFFERS: readonly HolidayOffer[] = [
   fiveServiceRecoveryOffer,
   eightServiceRecoveryOffer,
   ...[
-    { sessions: 3, price: "$405", checkout: "657029" },
-    { sessions: 6, price: "$720", checkout: "657030" },
-    { sessions: 10, price: "$990", checkout: "657031" },
+    { sessions: 3, price: "$405", checkout: "645670" },
+    { sessions: 6, price: "$720", checkout: "645672" },
+    { sessions: 10, price: "$990", checkout: "645679" },
   ].map(({ sessions, price, checkout }) =>
     serviceOffer(`cryofacial-${sessions}-sessions`, "CRYOFACIAL", "cryo-lift-facial", "CryoFacial treatment", {
       ...cherryAction,
