@@ -209,21 +209,30 @@ export const BENTONVILLE_HOLIDAY_OFFERS: readonly HolidayOffer[] =
   }));
 
 // Parker-specific offer details and owner-supplied checkout destinations.
+const PARKER_RECOVERY_PACK: HolidayOffer = {
+  id: "parker-recovery-pack",
+  title: "Recovery Pack",
+  price: "$179",
+  description: "10 Recovery Sessions",
+  image: getLocationServiceImage("parker", "cryotherapy"),
+  imageAlt: "Cryotherapy at Zivel Parker",
+  purchaseUrl: "https://app.clubready.com/JoinUs/15044/657188",
+  action: "Buy Now",
+};
+
 export const PARKER_HOLIDAY_OFFERS: readonly HolidayOffer[] =
-  BUCKHEAD_HOLIDAY_OFFERS.map((offer, index): HolidayOffer => ({
+  BUCKHEAD_HOLIDAY_OFFERS.map((offer, index): HolidayOffer => index === 1 ? PARKER_RECOVERY_PACK : ({
     ...offer,
     id: offer.id.replace("buckhead", "parker"),
     ...(index === 0 ? {
       title: "BOGO DAY PASS",
       description: "3 Recovery Services/Day Pass",
       price: "$69",
-    } : index === 1 ? { title: "BOGO Cryo Facial", price: "$179" } : {}),
+    } : {}),
     image: index === 0 ? getLocationServiceImage("parker", "red-light-therapy")
-      : index === 1 ? getLocationServiceImage("parker", "cryo-lift-facial")
       : offer.image,
     imageAlt: offer.imageAlt.replace("Zivel Buckhead", "Zivel Parker"),
     purchaseUrl: index === 2 ? "/locations/colorado/parker/pricing"
-      : index === 1 ? "https://app.clubready.com/JoinUs/15044/656922"
       : "https://app.clubready.com/JoinUs/15044/656923",
   }));
 
@@ -433,47 +442,18 @@ export function getHolidayPricingOffers(stateSlug: string, citySlug: string): re
       : index === 4 ? ROGERS_HOLIDAY_OFFERS[1].purchaseUrl
       : index === 5 ? "https://app.clubready.com/JoinUs/14838/656935" : undefined,
   }));
-  if (isParker) return [...buckheadOffers.map((offer, index): HolidayOffer => ({
+  if (isParker) return [...buckheadOffers.slice(0, 4).map((offer, index): HolidayOffer => ({
     ...offer,
     ...(index === 3 ? PARKER_HOLIDAY_OFFERS[0] : {}),
-    ...(index === 4 ? PARKER_HOLIDAY_OFFERS[1] : {}),
-    ...(index === 5 ? {
-      title: "BOGO Cryo Slimming/Toning",
-      price: "$350",
-      description: "Buy One Get/Give One",
-    } : {}),
     id: offer.id.replace("buckhead", "parker"),
     image: index < 3 ? getLocationServiceImage("parker", giftCardServices[index])
-      : index === 3 ? PARKER_HOLIDAY_OFFERS[0].image
-      : index === 4 ? PARKER_HOLIDAY_OFFERS[1].image
-      : getLocationServiceImage("parker", "cryo-slimming"),
-    imageAlt: index === 5 ? "Cryo slimming treatment at Zivel Parker"
-      : offer.imageAlt.replace("Zivel Buckhead", "Zivel Parker"),
+      : PARKER_HOLIDAY_OFFERS[0].image,
+    imageAlt: offer.imageAlt.replace("Zivel Buckhead", "Zivel Parker"),
     purchaseUrl: index === 0 ? "https://app.clubready.com/JoinUs/15044/656874"
       : index === 1 ? "https://app.clubready.com/JoinUs/15044/656917"
       : index === 2 ? "https://app.clubready.com/JoinUs/15044/656918"
-      : index === 3 ? PARKER_HOLIDAY_OFFERS[0].purchaseUrl
-      : index === 4 ? PARKER_HOLIDAY_OFFERS[1].purchaseUrl
-      : "https://app.clubready.com/JoinUs/15044/656924",
-  })), {
-    id: "parker-bogo-soothe",
-    title: "BOGO SOOTHE",
-    price: "$50",
-    description: "Buy One Get/Give One",
-    image: getLocationServiceImage("parker", "cryo-soothe"),
-    imageAlt: "Cryo Soothe treatment at Zivel Parker",
-    purchaseUrl: "https://app.clubready.com/JoinUs/15044/656928",
-    action: "Buy Now",
-  }, {
-    id: "parker-recovery-pack",
-    title: "Recovery Pack",
-    price: "$179",
-    description: "10 Recovery Sessions",
-    image: getLocationServiceImage("parker", "cryotherapy"),
-    imageAlt: "Cryotherapy at Zivel Parker",
-    purchaseUrl: "https://app.clubready.com/JoinUs/15044/657188",
-    action: "Buy Now",
-  }];
+      : PARKER_HOLIDAY_OFFERS[0].purchaseUrl,
+  })), PARKER_RECOVERY_PACK];
   if (!isCoralGables) return buckheadOffers;
   return buckheadOffers.map((offer, index): HolidayOffer => ({
     ...offer,
