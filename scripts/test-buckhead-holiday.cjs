@@ -665,7 +665,7 @@ test("Newport restores its saved grouped holiday pages without changing regular 
   const r = renderer(), standard = renderer(true);
   const p = { state: "kentucky", city: "newport", locale: "en" };
   const data = r.source("src/components/location/holiday/holiday-offers");
-  const savedLinks = ["645670", "645672", "645679", "656490", "657026", "657027", "657028", "657057", "657058", "657705", "657707", "657759"]
+  const savedLinks = ["645666", "645670", "645672", "645674", "645675", "645679", "656490", "657057", "657058", "657705", "657707", "657759"]
     .map(id => `https://app.clubready.com/JoinUs/14833/${id}`);
   const pricingOffers = data.getHolidayPricingOffers(p.state, p.city);
   assert.equal(pricingOffers.length, 12);
@@ -687,18 +687,19 @@ test("Newport restores its saved grouped holiday pages without changing regular 
     ["3 Sessions", "6 Sessions", "10 Sessions"]);
   assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.price), ["$405", "$720", "$990"]);
   assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.regularPrice), ["$450", "$900", "$1,500"]);
+  assert.deepEqual(pricingOffers.slice(9).map(o => o.regularPrice), ["$1,050", "$2,100", "$3,500"]);
   assert.equal(pricingOffers[9].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[9].description, "3 Cryo Slimming Sessions");
   assert.equal(pricingOffers[9].price, "$840");
-  assert.equal(pricingOffers[9].purchaseUrl, "https://app.clubready.com/JoinUs/14833/657026");
+  assert.equal(pricingOffers[9].purchaseUrl, "https://app.clubready.com/JoinUs/14833/645666");
   assert.equal(pricingOffers[10].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[10].description, "6 Cryo Slimming Sessions");
   assert.equal(pricingOffers[10].price, "$1,410");
-  assert.equal(pricingOffers[10].purchaseUrl, "https://app.clubready.com/JoinUs/14833/657027");
+  assert.equal(pricingOffers[10].purchaseUrl, "https://app.clubready.com/JoinUs/14833/645674");
   assert.equal(pricingOffers[11].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[11].description, "10 Cryo Slimming Sessions");
   assert.equal(pricingOffers[11].price, "$1,990");
-  assert.equal(pricingOffers[11].purchaseUrl, "https://app.clubready.com/JoinUs/14833/657028");
+  assert.equal(pricingOffers[11].purchaseUrl, "https://app.clubready.com/JoinUs/14833/645675");
   assert(pricingOffers.slice(9).every(o => o.image === pricingOffers[2].image));
   assert(pricingOffers.every(o => fs.existsSync(`public${o.image}`)));
   for (const file of [mainFile, pricingFile]) {
@@ -706,7 +707,7 @@ test("Newport restores its saved grouped holiday pages without changing regular 
     const offers = page.querySelector('section[aria-label="Holiday offers"]');
     assert.equal(offers.querySelectorAll("article").length, file === mainFile ? 3 : 12);
     assert.deepEqual(offers.querySelectorAll(".regularPrice del").map(el => el.text),
-      file === pricingFile ? ["$450", "$900", "$1,500"] : []);
+      file === pricingFile ? ["$450", "$900", "$1,500", "$1,050", "$2,100", "$3,500"] : []);
     assert.equal(offers.querySelectorAll("button[disabled]").length, 0);
     const cherryUrl = "https://pay.withcherry.com/zivel?utm_source=merchant&utm_medium=website_floating_estimator";
     const cherryButtons = offers.querySelectorAll("a").filter(a => a.getAttribute("href") === cherryUrl);
