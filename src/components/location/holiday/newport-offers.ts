@@ -69,14 +69,15 @@ export const NEWPORT_HOLIDAY_PRICING_OFFERS: readonly HolidayOffer[] = [
   fiveServiceRecoveryOffer,
   eightServiceRecoveryOffer,
   ...[
-    { sessions: 3, price: "$405", checkout: "645670" },
-    { sessions: 6, price: "$720", checkout: "645672" },
-    { sessions: 10, price: "$990", checkout: "645679" },
-  ].map(({ sessions, price, checkout }) =>
+    { sessions: 3, price: "$405", regularPrice: "$450", checkout: "645670" },
+    { sessions: 6, price: "$720", regularPrice: "$900", checkout: "645672" },
+    { sessions: 10, price: "$990", regularPrice: "$1,500", checkout: "645679" },
+  ].map(({ sessions, price, regularPrice, checkout }) =>
     serviceOffer(`cryofacial-${sessions}-sessions`, "CRYOFACIAL", "cryo-lift-facial", "CryoFacial treatment", {
       ...cherryAction,
       description: `${sessions} Sessions`,
       price,
+      regularPrice,
       purchaseUrl: `https://app.clubready.com/JoinUs/14833/${checkout}`,
     })),
   serviceOffer("slimming-special-1", "Cryo Slimming Special", "cryo-slimming", "Cryo slimming treatment", {

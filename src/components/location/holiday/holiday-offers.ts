@@ -10,6 +10,7 @@ export type HolidayOffer = {
   id: string;
   title: string;
   price?: string;
+  regularPrice?: string;
   description?: string;
   additionalDescription?: string;
   image: string;

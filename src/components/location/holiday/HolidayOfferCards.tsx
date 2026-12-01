@@ -56,6 +56,11 @@ export default function HolidayOfferCards({
             </div>
             <div className={styles.cardContent}>
               <h2 className={styles.offerTitle}>{offer.title}</h2>
+              {offer.regularPrice && (
+                <p className={styles.regularPrice}>
+                  Regularly <del>{offer.regularPrice}</del>
+                </p>
+              )}
               {offer.price && (
                 <div className={styles.price}>
                   {offer.price.endsWith("+")

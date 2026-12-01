@@ -686,6 +686,7 @@ test("Newport restores its saved grouped holiday pages without changing regular 
   assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.description),
     ["3 Sessions", "6 Sessions", "10 Sessions"]);
   assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.price), ["$405", "$720", "$990"]);
+  assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.regularPrice), ["$450", "$900", "$1,500"]);
   assert.equal(pricingOffers[9].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[9].description, "3 Cryo Slimming Sessions");
   assert.equal(pricingOffers[9].price, "$840");
@@ -704,6 +705,8 @@ test("Newport restores its saved grouped holiday pages without changing regular 
     const page = await r.render(file, p), before = await standard.render(file, p);
     const offers = page.querySelector('section[aria-label="Holiday offers"]');
     assert.equal(offers.querySelectorAll("article").length, file === mainFile ? 3 : 12);
+    assert.deepEqual(offers.querySelectorAll(".regularPrice del").map(el => el.text),
+      file === pricingFile ? ["$450", "$900", "$1,500"] : []);
     assert.equal(offers.querySelectorAll("button[disabled]").length, 0);
     const cherryUrl = "https://pay.withcherry.com/zivel?utm_source=merchant&utm_medium=website_floating_estimator";
     const cherryButtons = offers.querySelectorAll("a").filter(a => a.getAttribute("href") === cherryUrl);
