@@ -685,18 +685,18 @@ test("Newport restores its saved grouped holiday pages without changing regular 
     ["CRYOFACIAL", "CRYOFACIAL", "CRYOFACIAL"]);
   assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.description),
     ["3 Sessions", "6 Sessions", "10 Sessions"]);
-  assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.price), ["$324", "$576", "$792"]);
+  assert.deepEqual(pricingOffers.slice(6, 9).map(o => o.price), ["$405", "$720", "$990"]);
   assert.equal(pricingOffers[9].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[9].description, "3 Cryo Slimming Sessions");
-  assert.equal(pricingOffers[9].price, "$674");
+  assert.equal(pricingOffers[9].price, "$840");
   assert.equal(pricingOffers[9].purchaseUrl, "https://app.clubready.com/JoinUs/14833/657026");
   assert.equal(pricingOffers[10].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[10].description, "6 Cryo Slimming Sessions");
-  assert.equal(pricingOffers[10].price, "$1,128");
+  assert.equal(pricingOffers[10].price, "$1,410");
   assert.equal(pricingOffers[10].purchaseUrl, "https://app.clubready.com/JoinUs/14833/657027");
   assert.equal(pricingOffers[11].title, "Cryo Slimming Special");
   assert.equal(pricingOffers[11].description, "10 Cryo Slimming Sessions");
-  assert.equal(pricingOffers[11].price, "$1,592");
+  assert.equal(pricingOffers[11].price, "$1,990");
   assert.equal(pricingOffers[11].purchaseUrl, "https://app.clubready.com/JoinUs/14833/657028");
   assert(pricingOffers.slice(9).every(o => o.image === pricingOffers[2].image));
   assert(pricingOffers.every(o => fs.existsSync(`public${o.image}`)));

@@ -69,9 +69,9 @@ export const NEWPORT_HOLIDAY_PRICING_OFFERS: readonly HolidayOffer[] = [
   fiveServiceRecoveryOffer,
   eightServiceRecoveryOffer,
   ...[
-    { sessions: 3, price: "$324", checkout: "657029" },
-    { sessions: 6, price: "$576", checkout: "657030" },
-    { sessions: 10, price: "$792", checkout: "657031" },
+    { sessions: 3, price: "$405", checkout: "657029" },
+    { sessions: 6, price: "$720", checkout: "657030" },
+    { sessions: 10, price: "$990", checkout: "657031" },
   ].map(({ sessions, price, checkout }) =>
     serviceOffer(`cryofacial-${sessions}-sessions`, "CRYOFACIAL", "cryo-lift-facial", "CryoFacial treatment", {
       ...cherryAction,
@@ -82,19 +82,19 @@ export const NEWPORT_HOLIDAY_PRICING_OFFERS: readonly HolidayOffer[] = [
   serviceOffer("slimming-special-1", "Cryo Slimming Special", "cryo-slimming", "Cryo slimming treatment", {
     ...cherryAction,
     description: "3 Cryo Slimming Sessions",
-    price: "$674",
+    price: "$840",
     purchaseUrl: "https://app.clubready.com/JoinUs/14833/657026",
   }),
   serviceOffer("slimming-special-2", "Cryo Slimming Special", "cryo-slimming", "Cryo slimming treatment", {
     ...cherryAction,
     description: "6 Cryo Slimming Sessions",
-    price: "$1,128",
+    price: "$1,410",
     purchaseUrl: "https://app.clubready.com/JoinUs/14833/657027",
   }),
   serviceOffer("slimming-special-3", "Cryo Slimming Special", "cryo-slimming", "Cryo slimming treatment", {
     ...cherryAction,
     description: "10 Cryo Slimming Sessions",
-    price: "$1,592",
+    price: "$1,990",
     purchaseUrl: "https://app.clubready.com/JoinUs/14833/657028",
   }),
 ];
