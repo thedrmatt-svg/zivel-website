@@ -11,9 +11,10 @@ type Props = {
   locationName: string;
   locationPhone: string;
   locationEmail?: string;
+  inquiryContext?: "buckhead-recovery-duo";
 };
 
-export default function ContactForm({ locationSlug, locationName, locationPhone, locationEmail }: Props) {
+export default function ContactForm({ locationSlug, locationName, locationPhone, locationEmail, inquiryContext }: Props) {
   const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -38,6 +39,7 @@ export default function ContactForm({ locationSlug, locationName, locationPhone,
       <input type="hidden" name="locationName" value={locationName} />
       <input type="hidden" name="locationPhone" value={locationPhone} />
       <input type="hidden" name="locationEmail" value={locationEmail ?? ""} />
+      {inquiryContext && <input type="hidden" name="inquiryContext" value={inquiryContext} />}
 
       {/* Name row */}
       <div className="grid gap-4 sm:grid-cols-2 mb-4">

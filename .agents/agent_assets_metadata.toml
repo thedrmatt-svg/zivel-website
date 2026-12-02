@@ -42,3 +42,45 @@ mtime_ms = 1793911595233
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/b71712d7-ca0e-4f1c-8dae-72064763f106/ddda8707-85eb-40a1-a080-48ba1a6a8f95"
 storage_version_token = "1793911602819681"
 content_type = "text/html"
+
+[[outputs]]
+id = "YnzwgJFt-beiYcQ3cGOGz"
+uri = "file://generated-artifacts/buckhead-recovery-duo/buckhead-recovery-duo-review.html"
+type = "html"
+title = "Buckhead Recovery Duo — Preview review report"
+description = "Self-contained acceptance report with desktop/mobile screenshots, schema, browser checks, configuration instructions and launch dependencies."
+logical_id = "404d74f5-da97-4678-9dfa-98c2a8dea530"
+content_hash = "sha256:1386e609a529c3a4f26f054b53c918e6be2fd2c102a4d318f49188a4aa8e9f54"
+size = 4125676
+mtime_ms = 1796237631216
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/404d74f5-da97-4678-9dfa-98c2a8dea530/0aab0ae8-7571-45eb-a305-1ad7ff181c49"
+storage_version_token = "1796237652427402"
+content_type = "text/html"
+
+[[outputs]]
+id = "jIQLFuKhsj1xaxsCnw_3U"
+uri = "file://generated-artifacts/buckhead-recovery-duo/desktop-full.jpg"
+type = "image"
+title = "Buckhead pilot — Full desktop screenshot"
+description = "Full desktop page for visual review; development preview only."
+logical_id = "9502273a-c63f-4c2d-9573-90b65a60c690"
+content_hash = "sha256:23c8d4321f468978270ee1b189a87e6e7ff5b5bdea93c7154af9d9b8f21adce9"
+size = 718983
+mtime_ms = 1796237409975
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/9502273a-c63f-4c2d-9573-90b65a60c690/825fa896-4c31-4620-a988-f2c0fbdcc702"
+storage_version_token = "1796237653162340"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "GwlLJtdM_9Jg4um5XrDCq"
+uri = "file://generated-artifacts/buckhead-recovery-duo/mobile-full.jpg"
+type = "image"
+title = "Buckhead pilot — Full mobile screenshot"
+description = "Full mobile page; the review report also includes hero, featured-offer and sticky-bar screenshots."
+logical_id = "8292c387-5f44-4fbe-865d-eb36c031c471"
+content_hash = "sha256:86b2caf81dbe137eb8d2fafbcf8d4ec1a9584512ac153ed7b91e2ce4cf8f7af7"
+size = 497510
+mtime_ms = 1796237421419
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/8292c387-5f44-4fbe-865d-eb36c031c471/bf241c88-5661-4d32-bac1-d2abddb3be58"
+storage_version_token = "1796237653772397"
+content_type = "image/jpeg"

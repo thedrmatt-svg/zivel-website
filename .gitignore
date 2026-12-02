@@ -135,3 +135,6 @@ dist
 
 # Replit debugger
 .breakpoints
+
+# Generated verification evidence, not application source.
+/generated-artifacts/

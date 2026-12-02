@@ -18,6 +18,9 @@ import rawPlacesCache from "@/data/places-cache.json";
 import { LOCAL_SERVICE_COMBOS, hasLocalServicePage } from "@/lib/data/local-service-pages";
 import LocationBookingLink from "@/components/location/LocationBookingLink";
 import { isBrecksvilleLocation } from "@/lib/location-availability";
+import { getRedLightPilotConfig } from "@/lib/data/red-light-pilots";
+import { buildRedLightPilotModel, buildRedLightPilotSchema, redLightPilotMetadata } from "@/lib/red-light-pilot";
+import RedLightPilotPage from "@/components/location/red-light/RedLightPilotPage";
 
 const SITE_URL = "https://www.zivel.com";
 
@@ -86,6 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const location = getLocationByPath(state, city);
   const svc = getServiceBySlug(service);
   if (!location || !svc || !hasLocalServicePage(state, city, service)) return notFound();
+  const pilotConfig = getRedLightPilotConfig(location, service);
+  if (pilotConfig) return redLightPilotMetadata(buildRedLightPilotModel(location, pilotConfig, locale));
   const key = `${state}/${city}/${service}`;
   const cityDisplay = city.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   const fallbackDesc = `${svc.name} in ${cityDisplay}, ${location.state} at ${location.name}. ${svc.hero.subheadline}`;
@@ -1334,10 +1339,22 @@ const LOCAL_CONTENT: Record<string, LocalServiceContent> = {
 };
 
 export default async function LocalServicePage({ params }: Props) {
-  const { state, city, service } = await params;
+  const { state, city, service, locale } = await params;
   const location = getLocationByPath(state, city);
   const svc = getServiceBySlug(service);
   if (!location || !svc || !hasLocalServicePage(state, city, service)) return notFound();
+  const pilotConfig = getRedLightPilotConfig(location, service);
+  if (pilotConfig) {
+    const model = buildRedLightPilotModel(location, pilotConfig, locale);
+    return <>
+      <script
+        id="schema-red-light-pilot"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildRedLightPilotSchema(location, model)).replace(/</g, "\\u003c") }}
+      />
+      <RedLightPilotPage location={location} model={model} />
+    </>;
+  }
 
   const key = `${state}/${city}/${service}`;
   const local = LOCAL_CONTENT[key] ?? generateLocalContent(location, svc, state, city);

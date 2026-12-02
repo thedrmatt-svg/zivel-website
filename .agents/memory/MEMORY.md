@@ -21,3 +21,4 @@
 - [Review refresh safety](review-refresh-safety.md) — save valid partial results but report failure; preserve last-known-good reviews and do not overstate freshness.
 - [GitHub CLI compatibility](github-cli-compatibility.md) — use REST for workflow version errors; filter job logs safely.
 - [Approved holiday rollout](holiday-mock-decorations.md) — replicate both approved mocks per studio using owner-supplied copy, images, prices, and links; no foliage or automatic bulk rollout.
+- [Red-light pilot boundaries](red-light-pilot-scope.md) — Buckhead preview approval excludes pushing, publishing, live transactions and automatic rollout to other studios.
