@@ -75,7 +75,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
         <section id="recovery-duo" className={`${styles.section} ${styles.offerSection}`}>
           <div className={styles.sectionIntro}>
             <Eyebrow>THE FEATURED EXPERIENCE</Eyebrow>
-            <h2>One visit. Two ways to unwind.</h2>
+            <h2>Explore The Recovery Duo.</h2>
             <p>{model.offer.description}</p>
           </div>
           <div className={styles.offerPanel}>
@@ -98,7 +98,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
       <section className={`${styles.section} ${styles.experiences}`}>
         <div className={styles.sectionIntro}>
           <Eyebrow>WHAT’S INCLUDED</Eyebrow>
-          <h2>Two distinct experiences.<br />One easy-to-understand offer.</h2>
+          <h2>What’s included in The Recovery Duo</h2>
         </div>
         <div className={styles.experienceGrid}>
           <article className={styles.experienceCard}>
@@ -132,7 +132,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
       {/* 5 — Cached local social proof */}
       <section className={`${styles.section} ${styles.reviewSection}`}>
         <div className={styles.reviewHeading}>
-          <div><Eyebrow>LOCAL STUDIO NOTES</Eyebrow><h2>A little context from {model.cityName}.</h2></div>
+          <div><Eyebrow>LOCAL STUDIO NOTES</Eyebrow><h2>What our clients are saying</h2></div>
           {typeof model.rating === "number" && typeof model.reviewCount === "number" && (
             <div className={styles.rating}>
               <strong>{model.rating.toFixed(1)}</strong>
@@ -163,7 +163,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
         <div className={styles.whyMark}>Z<span>·</span></div>
         <div>
           <Eyebrow>A MOMENT FOR YOURSELF</Eyebrow>
-          <h2>Choose what fits your day.</h2>
+          <h2>Find your wellness experience.</h2>
           <p>{offerOn
             ? "Red light and compression are two separate wellness experiences offered at the same studio. The Recovery Duo brings both into one visit; it is not a medical treatment or a promise of a particular result."
             : "Red light therapy is offered as a non-medical wellness experience at the studio. Ask the team about current service availability."}</p>
@@ -175,7 +175,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
       <section id="visit" className={`${styles.section} ${styles.visitSection}`}>
         <div className={styles.sectionIntro}>
           <Eyebrow>YOUR VISIT</Eyebrow>
-          <h2>Simple to plan.<br />Easy to ask about.</h2>
+          <h2>What to expect during your visit</h2>
         </div>
         <div className={styles.visitSteps}>
           <div><span>01</span><h3>Choose your next step</h3><p>Book through the existing {model.cityName} schedule, or contact the team with questions about {model.offer.name}.</p></div>
@@ -189,7 +189,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
       <section className={`${styles.section} ${styles.scienceSection}`}>
         <div className={styles.sectionIntro}>
           <Eyebrow>INFORMED WELLNESS</Eyebrow>
-          <h2>Curious about the research?</h2>
+          <h2>The science behind red light therapy</h2>
           <p>Research findings vary by application. Results from specific research devices and protocols do not establish the effects of Zivel’s equipment or the combined Recovery Duo experience.</p>
           <div className={styles.scienceLinks}>
             <Link href="/science/red-light-therapy">Explore the Science of Red Light Therapy</Link>
@@ -285,7 +285,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
       <section className={`${styles.section} ${styles.complementarySection}`}>
         <div className={styles.sectionIntro}>
           <Eyebrow>MORE AT {model.cityName}</Eyebrow>
-          <h2>Explore other studio services.</h2>
+          <h2>Explore other studio services</h2>
         </div>
         <div className={styles.serviceLinks}>
           {model.complementaryServices.map((service) => (
@@ -300,7 +300,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
       <section className={styles.finalCta}>
         <div>
           <Eyebrow>YOUR NEXT VISIT, YOUR WAY</Eyebrow>
-          <h2>{offerOn ? "Make the Recovery Duo yours." : "Make time for your visit."}</h2>
+          <h2>{offerOn ? "Ready to recharge?" : "Make time for your visit."}</h2>
           <p>{offerOn ? `Red light therapy and compression therapy together at ${model.locationName}.` : `Explore red light therapy at ${model.locationName}.`}</p>
         </div>
         <div className={styles.finalActions}>

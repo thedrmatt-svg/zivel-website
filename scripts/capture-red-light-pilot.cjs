@@ -4,7 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 const WebSocket = require("next/dist/compiled/ws");
-const out = path.resolve("generated-artifacts/buckhead-recovery-duo");
+const outputArgument=process.argv.find(argument=>argument.startsWith("--output-dir="));
+const out = path.resolve(outputArgument ? outputArgument.slice("--output-dir=".length) : "generated-artifacts/buckhead-recovery-duo");
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const port = 9327;
 const chromium = spawn("chromium", [
@@ -156,7 +157,7 @@ async function main() {
   fs.writeFileSync(path.join(out,"browser-journey.json"),JSON.stringify(journey,null,2));
   if(results.some(result=>result.scrollWidth>result.width || result.h1Count!==1 || result.heroCta.bottom>844)) throw Error("Viewport/hero assertion failed");
   console.log(JSON.stringify(results,null,2));
-  console.log("Evidence saved to generated-artifacts/buckhead-recovery-duo");
+  console.log(`Evidence saved to ${path.relative(process.cwd(),out)}`);
   ws.close();
 }
 main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>chromium.kill("SIGTERM"));

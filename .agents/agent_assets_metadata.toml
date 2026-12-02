@@ -84,3 +84,45 @@ mtime_ms = 1796237421419
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/8292c387-5f44-4fbe-865d-eb36c031c471/bf241c88-5661-4d32-bac1-d2abddb3be58"
 storage_version_token = "1796237653772397"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "4zYh62P6004h323h5B8_H"
+uri = "file://generated-artifacts/buckhead-hybrid/buckhead-hybrid-comparison.html"
+type = "html"
+title = "Buckhead — Before and after design comparison"
+description = "Self-contained desktop/mobile comparisons, full-size screenshots, and preservation checks for the warm hybrid refinement."
+logical_id = "7cb93aae-3ff4-4a63-bfa7-98e3d4944230"
+content_hash = "sha256:ba8abb9f12d819701faec9283b671705d3db1e48a26a364025c019b5f3ae9253"
+size = 7639632
+mtime_ms = 1796239035352
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/7cb93aae-3ff4-4a63-bfa7-98e3d4944230/b9b4eb4f-7d0b-4bd0-875f-7a4be6c26b03"
+storage_version_token = "1796239133149793"
+content_type = "text/html"
+
+[[outputs]]
+id = "zZ8RzXe1rdCH3PFvWAyVA"
+uri = "file://generated-artifacts/buckhead-hybrid/desktop-full.jpg"
+type = "image"
+title = "Buckhead hybrid design — Desktop preview"
+description = "Updated full-page desktop screenshot. Development preview only; not published."
+logical_id = "8847a54d-edbe-4900-acba-22e63d21710d"
+content_hash = "sha256:8191700cf3bfd4074eab5e7f46f1e12f9e6e8acee138cfd55d58da6c3c789088"
+size = 714705
+mtime_ms = 1796239014476
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/8847a54d-edbe-4900-acba-22e63d21710d/179283fa-7ab4-436f-a223-e475a952ea3c"
+storage_version_token = "1796239133739896"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "0IwDXBN0wi_-JmWN4ajvb"
+uri = "file://generated-artifacts/buckhead-hybrid/mobile-full.jpg"
+type = "image"
+title = "Buckhead hybrid design — Mobile preview"
+description = "Updated full-page mobile screenshot with warm information sections and dark conversion areas."
+logical_id = "d2262258-de79-4f60-8a92-43a937b2f2ad"
+content_hash = "sha256:aa4f912b751ae43674d5f749b735657303a337ba6f2b2f2325d0cfe272f5e205"
+size = 490192
+mtime_ms = 1796239025656
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/d2262258-de79-4f60-8a92-43a937b2f2ad/3b5a1c5c-7c30-48f8-8a75-a3d7193fdfdf"
+storage_version_token = "1796239134502631"
+content_type = "image/jpeg"
