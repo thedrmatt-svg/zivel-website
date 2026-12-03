@@ -2,6 +2,7 @@
 
 import { Resend } from "resend";
 import { locations } from "@/lib/data/locations";
+import { sanitizeOfferAttribution } from "@/lib/offer-attribution";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -197,8 +198,19 @@ export async function submitContactForm(
   const locationEmail = (formData.get("locationEmail") as string | null)?.trim() ?? "";
   const inquiryContext = locationSlug === "buckhead"
     && formData.get("inquiryContext") === "buckhead-recovery-duo"
-      ? "Inquiry source: Buckhead Red Light Therapy page. Selected offer: The Recovery Duo — $47. Included experiences: red light therapy and compression therapy. This is an inquiry, not a purchase or booking."
+      ? "Inquiry source: Buckhead Red Light Therapy offers page. Selected offer: The Recovery Duo — $47. Included experiences: red light therapy and compression therapy. This is an inquiry, not a purchase or booking."
       : "";
+  let attributionText = "";
+  if (inquiryContext) {
+    try {
+      const raw = formData.get("offerAttribution");
+      const parsed: unknown = typeof raw === "string" && raw.length <= 3000 ? JSON.parse(raw) : {};
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        attributionText = Object.entries(sanitizeOfferAttribution(parsed as Record<string, unknown>))
+          .map(([key, value]) => `${key}: ${value}`).join("\n");
+      }
+    } catch { /* Invalid optional attribution must not discard a real inquiry. */ }
+  }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const fieldErrors: ContactFormState["fieldErrors"] = {};
@@ -235,7 +247,7 @@ export async function submitContactForm(
     lastName,
     email,
     phone,
-    messageText: inquiryContext ? `${inquiryContext}\n\n${messageText}` : messageText,
+    messageText: inquiryContext ? `${inquiryContext}${attributionText ? `\nCampaign attribution:\n${attributionText}` : ""}\n\n${messageText}` : messageText,
     smsTransactional,
     smsMarketing,
     locationName,

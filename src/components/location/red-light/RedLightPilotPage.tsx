@@ -6,6 +6,7 @@ import type { RedLightPilotModel } from "@/lib/red-light-pilot";
 import ContactForm from "@/components/location/ContactForm";
 import PilotActions from "./PilotActions";
 import PilotMobileBar from "./PilotMobileBar";
+import PilotAttribution from "./PilotAttribution";
 import styles from "./RedLightPilotPage.module.css";
 
 type Props = { location: Location; model: RedLightPilotModel };
@@ -20,6 +21,7 @@ export default function RedLightPilotPage({ location, model }: Props) {
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
+      <PilotAttribution offerId={model.offer.id} locationName={model.locationName} />
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
         <Link href={model.locationHref}>{model.locationName}</Link>
         <span aria-hidden="true">/</span>

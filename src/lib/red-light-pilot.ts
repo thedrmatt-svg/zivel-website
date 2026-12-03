@@ -13,6 +13,7 @@ type CachedPlace = { rating?: number; userRatingCount?: number; googleMapsUri?: 
 export type RedLightPilotModel = {
   basePath: string;
   canonical: string;
+  indexable: boolean;
   locationName: string;
   cityLabel: string;
   cityName: string;
@@ -54,7 +55,7 @@ export function buildRedLightPilotModel(location: Location, config: RedLightPilo
   const prefix = locale === "es" ? "/es" : "";
   const path = `/locations/${location.stateSlug}/${location.citySlug}`;
   const locationHref = `${prefix}${path}`;
-  const basePath = `${locationHref}/red-light-therapy`;
+  const basePath = `${locationHref}/offers/${config.service}`;
   const offerActive = isPilotOfferActive(config, now);
   const cache = location.google?.placeId
     ? (places as unknown as Record<string, CachedPlace>)[location.google.placeId] : undefined;
@@ -73,7 +74,7 @@ export function buildRedLightPilotModel(location: Location, config: RedLightPilo
     label: "Excerpt from a Google studio review mentioning red light and compression; not a Recovery Duo review.",
   }] : [];
   const model: RedLightPilotModel = {
-    basePath, canonical: `${SOURCE}${basePath}`, locationName: location.name,
+    basePath, canonical: `${SOURCE}${basePath}`, indexable: config.indexable === true, locationName: location.name,
     cityLabel: config.copy.placeLabel,
     cityName: location.citySlug.replace(/-/g, " ").replace(/\b\w/g, char => char.toUpperCase()),
     h1: config.copy.heading, offer: config.offer, offerActive,
@@ -117,13 +118,14 @@ export function redLightPilotMetadata(model: RedLightPilotModel): Metadata {
     alternates: { canonical: model.canonical, languages: { en: `${SOURCE}${path}`, es: `${SOURCE}/es${path}`, "x-default": `${SOURCE}${path}` } },
     openGraph: { title, description, url: model.canonical, type: "website", images: [{url: `${SOURCE}${model.imagery.redLight.src}`, alt: model.imagery.redLight.alt}] },
     twitter: { card: "summary_large_image", title, description, images: [`${SOURCE}${model.imagery.redLight.src}`] },
-    robots: { index: true, follow: true },
+    robots: { index: model.indexable, follow: true, googleBot: { index: model.indexable, follow: true } },
   };
 }
 
 export function buildRedLightPilotSchema(location: Location, model: RedLightPilotModel) {
   const businessId = `${SOURCE}/locations/${location.stateSlug}/${location.citySlug}#business`;
-  const serviceId = `${model.canonical}#service`;
+  const serviceUrl = `${SOURCE}/locations/${location.stateSlug}/${location.citySlug}/red-light-therapy`;
+  const serviceId = `${serviceUrl}#service`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -138,7 +140,7 @@ export function buildRedLightPilotSchema(location: Location, model: RedLightPilo
       {
         "@type": "Service", "@id": serviceId, name: `Red Light Therapy at ${location.name}`,
         serviceType: "Red Light Therapy", provider: { "@id": businessId },
-        url: model.canonical, description: `Red light therapy at ${location.name} in ${model.cityLabel}. ${model.offer.name} combines red light therapy and compression therapy for ${model.priceLabel}.`,
+        url: serviceUrl, description: `Red light therapy at ${location.name} in ${model.cityLabel}.`,
         image: `${SOURCE}${model.imagery.redLight.src}`,
       },
       ...(model.offerActive ? [{
@@ -146,7 +148,7 @@ export function buildRedLightPilotSchema(location: Location, model: RedLightPilo
         name: model.offer.name, serviceType: "Red light therapy and compression therapy",
         description: model.offer.description, provider: { "@id": businessId },
         offers: {
-          "@type": "Offer", name: model.offer.name, price: model.offer.price,
+          "@type": "Offer", "@id": `${model.canonical}#offer`, name: model.offer.name, price: model.offer.price,
           priceCurrency: model.offer.currency, description: "Compression therapy and red light therapy together. Terms and conditions apply.",
           url: model.purchaseUrl ?? `${model.canonical}#recovery-duo`,
           ...(model.purchaseUrl && { availability: "https://schema.org/InStock" }),
@@ -155,7 +157,7 @@ export function buildRedLightPilotSchema(location: Location, model: RedLightPilo
           seller: { "@id": businessId },
         },
       }] : []),
-      { "@type": "WebPage", "@id": `${model.canonical}#webpage`, url: model.canonical, name: model.h1, mainEntity: { "@id": serviceId } },
+      { "@type": "WebPage", "@id": `${model.canonical}#webpage`, url: model.canonical, name: model.h1, mainEntity: { "@id": `${model.canonical}#recovery-duo` }, about: { "@id": serviceId } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SOURCE },
         { "@type": "ListItem", position: 2, name: "Locations", item: `${SOURCE}/locations` },

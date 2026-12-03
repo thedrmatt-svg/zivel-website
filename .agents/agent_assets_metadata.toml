@@ -126,3 +126,45 @@ mtime_ms = 1796239025656
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/d2262258-de79-4f60-8a92-43a937b2f2ad/3b5a1c5c-7c30-48f8-8a75-a3d7193fdfdf"
 storage_version_token = "1796239134502631"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "nvY9Zlz4IKv-s7p4ltsYh"
+uri = "file://generated-artifacts/buckhead-offers/buckhead-offer-implementation-report.html"
+type = "html"
+title = "Buckhead advertising funnel — Implementation report"
+description = "Updated desktop/mobile previews, architecture changes, indexing safeguards, campaign tracking checks and launch dependencies."
+logical_id = "8dd6afee-47d5-497e-af12-64a1490061ec"
+content_hash = "sha256:5e37eced724532f9dee55ea37f628ce2c764bf96a1b78235618bb9c139fe7cff"
+size = 1836154
+mtime_ms = 1796306267883
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/8dd6afee-47d5-497e-af12-64a1490061ec/f80ab437-468c-45ad-bb8c-213fc53ebbcc"
+storage_version_token = "1796306297044130"
+content_type = "text/html"
+
+[[outputs]]
+id = "5PqE1XIVGUhulK3qlhy6W"
+uri = "file://generated-artifacts/buckhead-offers/desktop-full.jpg"
+type = "image"
+title = "Buckhead offers page — Desktop preview"
+description = "The approved hybrid Recovery Duo design at its new advertising-only URL."
+logical_id = "62a26ea6-baa1-44ac-8938-aebf69259bd5"
+content_hash = "sha256:8191700cf3bfd4074eab5e7f46f1e12f9e6e8acee138cfd55d58da6c3c789088"
+size = 714705
+mtime_ms = 1796305909419
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/62a26ea6-baa1-44ac-8938-aebf69259bd5/8d2a9c93-d890-405b-a2f1-194776e48d59"
+storage_version_token = "1796306297665429"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Tpy61Bd0VSel4F5Fl0Wnf"
+uri = "file://generated-artifacts/buckhead-offers/mobile-full.jpg"
+type = "image"
+title = "Buckhead offers page — Mobile preview"
+description = "Responsive mobile layout at the new offers URL."
+logical_id = "e5fc639c-7f44-41af-86ad-bbf3fe020b63"
+content_hash = "sha256:aa4f912b751ae43674d5f749b735657303a337ba6f2b2f2325d0cfe272f5e205"
+size = 490192
+mtime_ms = 1796305920711
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/e5fc639c-7f44-41af-86ad-bbf3fe020b63/cd7d33c5-7fd5-4b09-b4e3-91460dc0e1bf"
+storage_version_token = "1796306298367407"
+content_type = "image/jpeg"

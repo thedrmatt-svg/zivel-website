@@ -14,6 +14,7 @@ import type { Media } from "@/types/service";
 import type { BlogPost } from "@/types/blog";
 import { DEFAULT_CONTENT_DATE } from "@/lib/data/contentDates";
 import { getPublishedEditorPosts } from "@/lib/local-blog-store";
+import { getRedLightPilotConfig, RED_LIGHT_PILOTS } from "@/lib/data/red-light-pilots";
 
 const SITE_URL = "https://www.zivel.com";
 export const dynamic = "force-dynamic";
@@ -83,6 +84,11 @@ function isExcludedFromSitemap(url: string): boolean {
   const path = url.replace(SITE_URL, "");
   // Unlisted design workspace, never a public location or content entry.
   if (/^\/(?:en\/|es\/)?mock(?:-pricing)?(?:\/|$)/.test(path)) return true;
+  const offer = path.match(/^\/(?:en\/|es\/)?locations\/([^/]+)\/([^/]+)\/offers\/([^/]+)\/?$/);
+  if (offer) {
+    const location = locations.find(l => l.stateSlug === offer[1] && l.citySlug === offer[2]);
+    if (!location || !getRedLightPilotConfig(location, offer[3])?.indexable) return true;
+  }
   // Primary convention: /ads/:city (e.g. /ads/riverton, /ads/riverton-google)
   if (/^\/ads(\/|$)/.test(path)) return true;
   // Belt-and-suspenders: also exclude legacy root paths that redirect to /ads/*
@@ -236,6 +242,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   return [
+    // Only explicitly approved indexable offers, enabled in this environment.
+    ...locations.flatMap(location => {
+      const configured = RED_LIGHT_PILOTS[`${location.stateSlug}/${location.citySlug}`];
+      const config = configured && getRedLightPilotConfig(location, configured.service);
+      if (!config?.indexable) return [];
+      return ["", "/es"].map(prefix => ({
+        url: `${SITE_URL}${prefix}/locations/${location.stateSlug}/${location.citySlug}/offers/${config.service}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.4,
+      }));
+    }),
     ...staticPages,
     ...servicePages,
     ...blogPages,

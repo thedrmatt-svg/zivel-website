@@ -2,6 +2,9 @@ import type { Location } from "@/types/location";
 
 export type RedLightPilotConfig = {
   enabled: boolean;
+  service: string;
+  // One switch coordinates robots and sitemap inclusion. Default is unlisted.
+  indexable?: boolean;
   releaseStage: "preview" | "live";
   copy: { placeLabel: string; heading: string };
   offer: {
@@ -32,6 +35,8 @@ export type RedLightPilotConfig = {
 export const RED_LIGHT_PILOTS: Readonly<Record<string, RedLightPilotConfig>> = {
   "georgia/buckhead": {
     enabled: true,
+    service: "red-light-therapy",
+    indexable: false,
     releaseStage: "preview",
     copy: { placeLabel: "Buckhead, Atlanta, GA", heading: "Red Light Therapy in Buckhead, Atlanta" },
     offer: {
@@ -71,7 +76,7 @@ export function getRedLightPilotConfig(
   location: Location, service: string, environment = process.env.NODE_ENV, now = new Date(),
 ): RedLightPilotConfig | undefined {
   const config = RED_LIGHT_PILOTS[`${location.stateSlug}/${location.citySlug}`];
-  if (!config?.enabled || service !== "red-light-therapy") return undefined;
+  if (!config?.enabled || service !== config.service) return undefined;
   if (config.releaseStage === "preview" && environment !== "development") return undefined;
   if (!isPilotOfferActive(config, now)) return undefined;
   if (!config.offer.includedServices.every(slug =>

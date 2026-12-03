@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { submitContactForm, type ContactFormState } from "@/lib/actions/contactForm";
+import { track } from "@vercel/analytics";
+import { getConsentedOfferAttribution } from "@/lib/offer-attribution";
 
 const initialState: ContactFormState = { status: "idle", message: "" };
 
@@ -28,18 +30,32 @@ export default function ContactForm({ locationSlug, locationName, locationPhone,
     }
   }, [state.status, locationSlug]);
 
+  useEffect(() => {
+    if (state.status !== "success" || !inquiryContext) return;
+    try {
+      if (localStorage.getItem("zivel_cookie_consent") === "accepted") {
+        track("recovery_duo_inquiry_submitted", { offer: inquiryContext, location: locationSlug, ...getConsentedOfferAttribution() });
+      }
+    } catch { /* Successful inquiry delivery must not depend on analytics. */ }
+  }, [state, locationSlug, inquiryContext]);
+
   const inputClass =
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/35 transition focus:border-[var(--zivel-gold)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--zivel-gold)] focus-visible:ring-offset-1 focus-visible:ring-offset-black";
   const labelClass = "block text-xs font-semibold uppercase tracking-wider text-white/60 mb-1.5";
   const checkboxLabelClass = "flex items-start gap-3 text-sm text-white/60 leading-relaxed cursor-pointer";
 
   return (
-    <form ref={formRef} action={formAction} noValidate>
+    <form ref={formRef} action={formAction} noValidate onSubmit={() => {
+      if (!inquiryContext || !formRef.current) return;
+      const field = formRef.current.elements.namedItem("offerAttribution") as HTMLInputElement | null;
+      if (field) field.value = JSON.stringify(getConsentedOfferAttribution());
+    }}>
       <input type="hidden" name="locationSlug" value={locationSlug} />
       <input type="hidden" name="locationName" value={locationName} />
       <input type="hidden" name="locationPhone" value={locationPhone} />
       <input type="hidden" name="locationEmail" value={locationEmail ?? ""} />
       {inquiryContext && <input type="hidden" name="inquiryContext" value={inquiryContext} />}
+      {inquiryContext && <input type="hidden" name="offerAttribution" defaultValue="" />}
 
       {/* Name row */}
       <div className="grid gap-4 sm:grid-cols-2 mb-4">

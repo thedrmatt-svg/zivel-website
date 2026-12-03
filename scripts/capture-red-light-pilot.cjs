@@ -62,11 +62,12 @@ async function main() {
     try{new PerformanceObserver(list=>{for(const e of list.getEntries())window.__pilotLab.longTasks+=Math.max(0,e.duration-50);}).observe({type:'longtask',buffered:true});}catch{}
   `});
   const origin=`https://${process.env.REPLIT_DEV_DOMAIN}`;
-  const url=`${origin}/locations/georgia/buckhead/red-light-therapy`;
+  const url=`${origin}/locations/georgia/buckhead/offers/red-light-therapy`;
   const results=[];
   const journey=[];
   const journeyOnly=process.argv.includes("--journey-only");
-  for(const width of journeyOnly ? [390] : [1440,320,375,390,768,1024]) {
+  const trackingOnly=process.argv.includes("--tracking-only");
+  for(const width of trackingOnly ? [] : journeyOnly ? [390] : [1440,320,375,390,768,1024]) {
     const height=width>=768?1000:844;
     await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});
     await send("Page.navigate",{url});
@@ -150,11 +151,48 @@ async function main() {
       await evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Essential only')?.click()`);
     }
   }
-  if(!journeyOnly) fs.writeFileSync(path.join(out,"viewport-lab-results.json"),JSON.stringify({
+  if(trackingOnly) {
+    const query="?utm_source=meta&utm_medium=paid&utm_campaign=duo-test&utm_content=creative-1&utm_term=recovery&fbclid=fb-test&gclid=google-test&email=not-forwarded";
+    await send("Page.navigate",{url:url+query});
+    await pause(2500);
+    await evaluate(`localStorage.setItem('zivel_cookie_consent','declined');window.__offerEvents=[];window.va=(...args)=>window.__offerEvents.push(args);`);
+    await evaluate(`window.dispatchEvent(new Event('zivel:consent-accept'))`);
+    const declined=await evaluate("window.__offerEvents.length");
+    if(declined!==0) throw Error("Offer analytics fired without accepted consent");
+    await evaluate(`localStorage.setItem('zivel_cookie_consent','accepted');window.dispatchEvent(new Event('zivel:consent-accept'));window.dispatchEvent(new Event('zivel:consent-accept'));`);
+    const views=await evaluate(`window.__offerEvents.filter(e=>e[1]?.name==='recovery_duo_landing_view')`);
+    if(views.length!==1 || views[0][1].data.utm_source!=="meta") throw Error("Consented landing attribution failed");
+    await evaluate(`document.addEventListener('click',e=>e.preventDefault(),{once:true});document.querySelector('main a[href*="set_location=11537"]').click()`);
+    const click=await evaluate(`({
+      events:window.__offerEvents,
+      href:document.querySelector('main a[href*="set_location=11537"]').href,
+      canonical:document.querySelector('link[rel=canonical]').href
+    })`);
+    const booked=new URL(click.href);
+    for(const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"]) {
+      if(!booked.searchParams.has(key)) throw Error("Missing click attribution: "+key);
+    }
+    if(booked.searchParams.has("email") || booked.searchParams.get("set_location")!=="11537" || click.canonical.includes("?")) throw Error("Attribution leaked or changed identity");
+    const formAttribution=await evaluate(`(()=>{
+      const form=document.querySelector('#inquiry form');
+      const event=new Event('submit',{bubbles:true,cancelable:true});
+      event.preventDefault();form.dispatchEvent(event);
+      return JSON.parse(form.elements.namedItem('offerAttribution').value);
+    })()`);
+    if(formAttribution.gclid!=="google-test" || formAttribution.email) throw Error("Inquiry attribution failed");
+    const events=await evaluate("window.__offerEvents");
+    if(events.some(e=>/purchase_completed|booking_confirmed|inquiry_submitted/.test(e[1]?.name))) throw Error("False conversion event");
+    fs.writeFileSync(path.join(out,"campaign-tracking.json"),JSON.stringify({
+      declinedEvents:declined,views,click,formAttribution,
+      notes:"Captured local analytics calls and canceled click/submit events; no external booking, checkout or inquiry submission occurred."
+    },null,2));
+    console.log("Consent-aware landing, booking intent, seven campaign fields and canceled inquiry attribution passed.");
+  }
+  if(!journeyOnly && !trackingOnly) fs.writeFileSync(path.join(out,"viewport-lab-results.json"),JSON.stringify({
     environment:"Local lab capture against a Next.js development server; first navigation includes cold route compilation, later navigations are warmed. Desktop Chromium, no CPU/network throttling. These are not Lighthouse scores, INP measurements, field data, or production Core Web Vitals.",
     measurements:results,
   },null,2));
-  fs.writeFileSync(path.join(out,"browser-journey.json"),JSON.stringify(journey,null,2));
+  if(!trackingOnly) fs.writeFileSync(path.join(out,"browser-journey.json"),JSON.stringify(journey,null,2));
   if(results.some(result=>result.scrollWidth>result.width || result.h1Count!==1 || result.heroCta.bottom>844)) throw Error("Viewport/hero assertion failed");
   console.log(JSON.stringify(results,null,2));
   console.log(`Evidence saved to ${path.relative(process.cwd(),out)}`);

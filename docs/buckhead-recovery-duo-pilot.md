@@ -1,5 +1,9 @@
 # Buckhead Recovery Duo: preview acceptance report
 
+> Historical implementation report. The later URL/funnel architecture revision
+> supersedes the service-route placement and indexing details below.
+> See `buckhead-offer-architecture.md` for the current route and acceptance results.
+
 ## Scope and release status
 
 Built only for `/locations/georgia/buckhead/red-light-therapy`, with its existing Spanish-prefixed route retaining matching canonical behavior. This is a **development-only preview**, not a launched offer. The original production rendering is retained automatically while the config's `releaseStage` is `"preview"`. No Git push, publication, live purchase, email submission, other-studio rollout, new database, OTP, admin interface, payment integration or dependency installation was performed.

@@ -4,7 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
 const { createLocationRenderer } = require("./lib/location-renderer.cjs");
-const route = "src/app/[locale]/locations/[state]/[city]/[service]/page";
+const primaryRoute = "src/app/[locale]/locations/[state]/[city]/[service]/page";
+const route = "src/app/[locale]/locations/[state]/[city]/offers/[service]/page";
 const configFile = "src/lib/data/red-light-pilots";
 const modelFile = "src/lib/red-light-pilot";
 const params = { state: "georgia", city: "buckhead", service: "red-light-therapy", locale: "en" };
@@ -103,22 +104,88 @@ test("metadata retains clean canonicals and locale alternatives", async () => {
   const {r}=setup();
   for (const locale of ["en","es"]) {
     const metadata=await r.source(route).generateMetadata({params:Promise.resolve({...params,locale})});
-    const expected=`https://www.zivel.com${locale==="es"?"/es":""}/locations/georgia/buckhead/red-light-therapy`;
+    const expected=`https://www.zivel.com${locale==="es"?"/es":""}/locations/georgia/buckhead/offers/red-light-therapy`;
     assert.equal(metadata.alternates.canonical,expected);
     assert.equal(metadata.openGraph.url,expected);
     assert(!expected.includes("?"));
     assert(metadata.title.absolute.includes("$47"));
+    assert.equal(metadata.robots.index, false);
+    assert.equal(metadata.robots.googleBot.index, false);
+    assert.equal(metadata.robots.follow, true);
   }
 });
 
-test("production and non-pilot routes retain pre-pilot rendered output", async () => {
+test("primary and unrelated routes are independent of the pilot release environment", async () => {
   const file="/tmp/red-light-pilot-baselines.json";
-  if (!fs.existsSync(file)) return; // Optional local byte-level evidence; invariant checks above are portable.
-  const baseline=JSON.parse(fs.readFileSync(file,"utf8"));
-  for (const [key,hash] of Object.entries(baseline)) {
+  const baseline=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):{};
+  for (const key of [
+    "georgia/buckhead/red-light-therapy","georgia/buckhead/cryotherapy",
+    "louisiana/metairie/red-light-therapy","florida/coral-gables/red-light-therapy",
+  ]) {
     const [state,city,service]=key.split("/");
-    const {r}=setup(key==="georgia/buckhead/red-light-therapy"?"production":"development");
-    const page=await r.render(route,{state,city,service,locale:"en"});
-    assert.equal(crypto.createHash("sha256").update(page.toString()).digest("hex"),hash,key);
+    const hashes=[];
+    for(const env of ["development","production"]) {
+      const {r}=setup(env);
+      const page=await r.render(primaryRoute,{state,city,service,locale:"en"});
+      assert(!page.querySelector("#schema-red-light-pilot"),key);
+      hashes.push(crypto.createHash("sha256").update(page.toString()).digest("hex"));
+    }
+    assert.equal(hashes[0],hashes[1],key);
+    if(baseline[key]) assert.equal(hashes[0],baseline[key],key);
   }
+});
+
+test("primary Buckhead route keeps its original presentation and SEO in development", async () => {
+  const {r}=setup();
+  const page=await r.render(primaryRoute,params);
+  assert.equal(page.querySelector("#schema-red-light-pilot"),null);
+  assert.equal(page.text.includes("The Recovery Duo"),false);
+  assert(page.querySelector("#schema-local-business"));
+  const meta=await r.source(primaryRoute).generateMetadata({params:Promise.resolve(params)});
+  assert.equal(meta.alternates.canonical,"https://www.zivel.com/locations/georgia/buckhead/red-light-therapy");
+  assert(!JSON.stringify(meta).includes("$47"));
+  assert(!fs.readFileSync(`${primaryRoute}.tsx`,"utf8").includes("getRedLightPilotConfig"));
+});
+
+test("offer schema points to primary service identity and its own combined experience", () => {
+  const {location,configValue,tools}=setup();
+  const model=tools.buildRedLightPilotModel(location,configValue,"en");
+  const graph=tools.buildRedLightPilotSchema(location,model)["@graph"];
+  const service=graph.find(n=>n.serviceType==="Red Light Therapy");
+  assert.equal(service.url,"https://www.zivel.com/locations/georgia/buckhead/red-light-therapy");
+  assert(!service.url.includes("/offers/"));
+  assert.equal(graph.find(n=>n["@type"]==="WebPage").mainEntity["@id"],`${model.canonical}#recovery-duo`);
+  assert.equal(tools.redLightPilotMetadata({...model,indexable:true}).robots.index,true);
+});
+
+test("campaign fields are allowlisted, bounded and preserve existing booking parameters", () => {
+  const {r}=setup();
+  const tools=r.source("src/lib/offer-attribution");
+  const input={utm_source:"meta",utm_campaign:"duo-december",fbclid:"fb-test",gclid:"google-test",email:"secret@example.com",unknown:"bad",utm_term:"<script>",utm_content:"x".repeat(201)};
+  const clean=tools.sanitizeOfferAttribution(input);
+  assert.deepEqual(clean,{utm_source:"meta",utm_campaign:"duo-december",fbclid:"fb-test",gclid:"google-test"});
+  const href=tools.attributedOfferHref("https://zivel.myperformanceiq.com/book-appointment?set_location=11537",clean);
+  const url=new URL(href);
+  assert.equal(url.searchParams.get("set_location"),"11537");
+  assert.equal(url.searchParams.get("gclid"),"google-test");
+  assert.equal(url.searchParams.get("email"),null);
+  assert.equal(tools.attributedOfferHref("#inquiry",clean),"#inquiry");
+  assert.equal(tools.attributedOfferHref("/terms-and-conditions",clean),"/terms-and-conditions");
+  assert.deepEqual(tools.getConsentedOfferAttribution(),{});
+});
+
+test("public navigation sources do not link to offers and crawler policy is unchanged", () => {
+  const {r}=setup();
+  for(const file of [
+    "src/components/layout/Header.tsx","src/components/layout/Footer.tsx",
+    `${primaryRoute}.tsx`, "src/app/[locale]/locations/[state]/[city]/page.tsx",
+  ]) {
+    assert(!/href[^\n]*\/offers\//.test(fs.readFileSync(file,"utf8")),file);
+  }
+  const robots=r.source("src/app/robots").default();
+  assert(robots.rules.some(rule=>rule.userAgent==="*" && rule.allow==="/"));
+  assert(!JSON.stringify(robots).includes("/offers"));
+  const sitemap=fs.readFileSync("src/app/sitemap.ts","utf8");
+  assert(sitemap.includes("if (!config?.indexable) return []"));
+  assert(sitemap.includes("...localServicePages"));
 });
