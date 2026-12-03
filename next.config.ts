@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { isPublicProduction } from "./src/lib/indexing-policy";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const isDevelopment = process.env.NODE_ENV === "development";
@@ -41,6 +42,12 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          // Independent of production page metadata; also covers static assets
+          // and production-mode Vercel preview deployments.
+          ...(!isPublicProduction() ? [{
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          }] : []),
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains",

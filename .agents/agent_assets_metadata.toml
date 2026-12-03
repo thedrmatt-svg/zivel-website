@@ -210,3 +210,31 @@ mtime_ms = 1796311128534
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/2bd5bcd9-25be-470e-8b05-4f6dc61c84b7/f6244f8e-d360-4c96-a930-c720040725ce"
 storage_version_token = "1796311135623494"
 content_type = "text/plain"
+
+[[outputs]]
+id = "W1sLHCxhYcS8P26X1Vk1h"
+uri = "file://docs/robots-crawl-audit.md"
+type = "text"
+title = "Zivel crawler configuration — Audit and verification"
+description = "Full review of crawler permissions, API dependencies, access controls, environment safeguards, tests and release limitations."
+logical_id = "1241fa94-8117-4f2c-926c-1ac31acb8fe9"
+content_hash = "sha256:90f695bfaf4f9ba8015c95a6f2ee09f8c175fc65f4e53af00264129fa2dd0f89"
+size = 5784
+mtime_ms = 1796311705782
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/1241fa94-8117-4f2c-926c-1ac31acb8fe9/0e70e9b8-8da9-42f5-86c2-7b9b90168188"
+storage_version_token = "1796311719217253"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "PCir6XFolxs5ujK8ddJSn"
+uri = "file://generated-artifacts/robots-audit/production-robots.txt"
+type = "text"
+title = "Updated production robots.txt"
+description = "Single wildcard group; public content and Next.js resources allowed; API crawl restriction and sitemap declaration retained."
+logical_id = "694a0a6f-03a7-4ee8-a4bb-790c9dcfba68"
+content_hash = "sha256:1784ba30ed41bb10bd14c233f3a569c24a5b5f79e82468cacde1bf4821c9e18b"
+size = 83
+mtime_ms = 1796311706142
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/694a0a6f-03a7-4ee8-a4bb-790c9dcfba68/5198d9ff-92a9-4d4e-9807-8894b94b7baf"
+storage_version_token = "1796311719882176"
+content_type = "text/plain"
