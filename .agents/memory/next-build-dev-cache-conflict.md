@@ -22,3 +22,19 @@ Do not run a standalone typecheck concurrently with a Next.js workflow restart.
 **Why:** Next deletes and regenerates `.next/types` during startup. TypeScript can enumerate a generated file immediately before Next removes it, causing misleading TS6053 file-not-found errors despite valid source.
 
 **How to apply:** Run the typecheck after startup and route compilation have settled, or typecheck an isolated source copy. Do not treat missing generated files during a restart as source-code failures.
+
+## Isolated production-server hostname
+
+Use the same hostname for a temporary production server's bind address and
+its HTTP test origin. For loopback tests of this application, bind to localhost
+and request localhost rather than mixing localhost with 127.0.0.1.
+
+**Why:** Next.js/next-intl normalizes loopback URLs. A mismatched bind hostname
+can turn an internal default-locale rewrite into a self-proxy and a same-URL
+redirect. Spanish and non-locale routes may still work, making this look like
+a production-only English routing regression.
+
+**How to apply:** Check the bind/origin match before treating self-redirects in
+an isolated production crawl as website findings. Keep the production server
+temporary, separate from the managed development workflow, and stop it after
+verification.

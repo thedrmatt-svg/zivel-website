@@ -238,3 +238,59 @@ mtime_ms = 1796311706142
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/694a0a6f-03a7-4ee8-a4bb-790c9dcfba68/5198d9ff-92a9-4d4e-9807-8894b94b7baf"
 storage_version_token = "1796311719882176"
 content_type = "text/plain"
+
+[[outputs]]
+id = "tHGrxGzlgJjVKmaj1D-C1"
+uri = "file://generated-artifacts/indexing-verification/zivel-final-indexing-audit.html"
+type = "html"
+title = "Zivel — Full indexing audit and build verification"
+description = "Complete findings, restriction inventory, 433 HTTP records, 15 environment scenarios, existing redirects, build evidence and approval decisions."
+logical_id = "c864ba6b-32de-4bbd-beb1-e5dbed385475"
+content_hash = "sha256:787b891afffc3478a0a929d501ce7fa950e74d1b9a7a25f9b61dea9e8bc5996f"
+size = 353452
+mtime_ms = 1796322788666
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/c864ba6b-32de-4bbd-beb1-e5dbed385475/7743e184-0e22-4be8-87eb-4aab1f7a294b"
+storage_version_token = "1796322813358756"
+content_type = "text/html"
+
+[[outputs]]
+id = "8_e0iOibkO5-VEh8I5k1i"
+uri = "file://generated-artifacts/indexing-verification/production-inventory.csv"
+type = "table"
+title = "Exact URL indexing inventory"
+description = "Statuses, robots metadata, Googlebot directives, response headers, canonical URLs, redirects and sitemap membership."
+logical_id = "dd478eaf-a5c6-4483-b0e5-0bcccd851dc5"
+content_hash = "sha256:cf35a188653b2bb81dbadbce340664c067f63795c389e6d15f1ae0dee009d0d5"
+size = 104978
+mtime_ms = 1796322788454
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/dd478eaf-a5c6-4483-b0e5-0bcccd851dc5/68b3b7cb-88d4-4ce1-91e5-0f49d6e37a9e"
+storage_version_token = "1796322814044315"
+content_type = "text/csv"
+
+[[outputs]]
+id = "oDCt3oplKvyUqdFD6XlB_"
+uri = "file://generated-artifacts/indexing-verification/spanish-url-inventory.txt"
+type = "text"
+title = "Spanish URL inventory"
+description = "341 Spanish counterparts to the current sitemap URLs; representative route families were tested, not every URL."
+logical_id = "b700e538-4339-42ce-9bf4-7ceafdafb205"
+content_hash = "sha256:ef65e0865245b23b10c37d8ab02e4d231c3c2aa0df7d378fed2796e6c756e96c"
+size = 21881
+mtime_ms = 1796322400900
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/b700e538-4339-42ce-9bf4-7ceafdafb205/92669c12-30b0-46ac-81ea-6b8bdc06724e"
+storage_version_token = "1796322814739869"
+content_type = "text/plain"
+
+[[outputs]]
+id = "D6X-ml9hPU5ngKVnKdWXO"
+uri = "file://generated-artifacts/indexing-verification/clean-production-build.log"
+type = "unspecified"
+title = "Clean isolated production build — Evidence"
+description = "Successful frozen-lockfile installation and Node 22 production build, including retained warnings."
+logical_id = "dd140d18-5bab-4193-beda-edbfa3e5cabe"
+content_hash = "sha256:adab915c71b751428f22b815e5c749bf94568322bd329ffa7022c8e751e8644b"
+size = 16742
+mtime_ms = 1796322301836
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/dd140d18-5bab-4193-beda-edbfa3e5cabe/b9dfda1d-4fd4-4bd9-9a09-f81fcba336ff"
+storage_version_token = "1796322815360046"
+content_type = "application/octet-stream"

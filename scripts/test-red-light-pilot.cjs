@@ -174,7 +174,7 @@ test("campaign fields are allowlisted, bounded and preserve existing booking par
   assert.deepEqual(tools.getConsentedOfferAttribution(),{});
 });
 
-test("public navigation sources do not link to offers and crawler policy is unchanged", () => {
+test("public navigation does not link to offers and production crawler rules allow review", () => {
   const {r}=setup();
   for(const file of [
     "src/components/layout/Header.tsx","src/components/layout/Footer.tsx",
@@ -182,8 +182,21 @@ test("public navigation sources do not link to offers and crawler policy is unch
   ]) {
     assert(!/href[^\n]*\/offers\//.test(fs.readFileSync(file,"utf8")),file);
   }
-  const robots=r.source("src/app/robots").default();
-  assert(robots.rules.some(rule=>rule.userAgent==="*" && rule.allow==="/"));
+  const previousNodeEnv=process.env.NODE_ENV;
+  const previousVercelEnv=process.env.VERCEL_ENV;
+  let robots;
+  try {
+    process.env.NODE_ENV="production";
+    process.env.VERCEL_ENV="production";
+    robots=r.source("src/app/robots").default();
+  } finally {
+    if(previousNodeEnv===undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV=previousNodeEnv;
+    if(previousVercelEnv===undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV=previousVercelEnv;
+  }
+  const rules=Array.isArray(robots.rules)?robots.rules:[robots.rules];
+  assert(rules.some(rule=>rule.userAgent==="*" && rule.allow==="/"));
   assert(!JSON.stringify(robots).includes("/offers"));
   const sitemap=fs.readFileSync("src/app/sitemap.ts","utf8");
   assert(sitemap.includes("if (!config?.indexable) return []"));
