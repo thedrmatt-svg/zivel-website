@@ -168,3 +168,45 @@ mtime_ms = 1796305920711
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/e5fc639c-7f44-41af-86ad-bbf3fe020b63/cd7d33c5-7fd5-4b09-b4e3-91460dc0e1bf"
 storage_version_token = "1796306298367407"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "qBmcFMdDPxO7ozFm_K52r"
+uri = "file://generated-artifacts/site-crawl-files/sitemap.xml"
+type = "unspecified"
+title = "Full live sitemap — XML"
+description = "Complete sitemap fetched from www.zivel.com, containing 341 unique URLs."
+logical_id = "4da1da9a-2358-45a3-a285-08fed7a30979"
+content_hash = "sha256:4c682c88afbdcb4af22cc9486b3d899b49df05c2f7d8921e90851050239a265e"
+size = 124345
+mtime_ms = 1796311128533
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/4da1da9a-2358-45a3-a285-08fed7a30979/afa09568-7ebe-47d1-a7b6-84032b26d95c"
+storage_version_token = "1796311134348671"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "vidxdkjv0PqrequWiTSL8"
+uri = "file://generated-artifacts/site-crawl-files/sitemap-all-urls.txt"
+type = "text"
+title = "Full sitemap — readable URL list"
+description = "All 341 live sitemap URLs, one per line."
+logical_id = "b84678db-0e52-4cb6-bebb-5778383094c8"
+content_hash = "sha256:4b52cb921072a8716e2a11a47b4d3060fcb6600bcf1dea2e7adda3f231e2a7da"
+size = 20858
+mtime_ms = 1796311128536
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/b84678db-0e52-4cb6-bebb-5778383094c8/06219810-6fd2-4500-9ca0-343493457926"
+storage_version_token = "1796311135063922"
+content_type = "text/plain"
+
+[[outputs]]
+id = "M-854HqXfRikEBSkVJ648"
+uri = "file://generated-artifacts/site-crawl-files/robots.txt"
+type = "text"
+title = "Live robots.txt"
+description = "Exact robots.txt currently served by www.zivel.com."
+logical_id = "2bd5bcd9-25be-470e-8b05-4f6dc61c84b7"
+content_hash = "sha256:41cc3ac537d239911700a2403f49db4818ab6d3b44382c68bef11c0b887e8faa"
+size = 580
+mtime_ms = 1796311128534
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/2bd5bcd9-25be-470e-8b05-4f6dc61c84b7/f6244f8e-d360-4c96-a930-c720040725ce"
+storage_version_token = "1796311135623494"
+content_type = "text/plain"
