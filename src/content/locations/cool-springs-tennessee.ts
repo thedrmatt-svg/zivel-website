@@ -32,7 +32,7 @@ export const zivel_franklin_cool_springs_location: Location = {
     thursday: "8am – 6pm",
     friday: "8am – 5pm",
     saturday: "9am – 5pm",
-    sunday: "11am – 3pm",
+    sunday: "Closed",
   },
 
   booking: {

@@ -276,8 +276,8 @@ export const cryotherapy: Service = {
       href: "#book",
     },
     secondaryCTA: {
-      label: "View Memberships",
-      href: "/memberships",
+      label: "Find a Location",
+      href: "/locations",
     },
   },
 

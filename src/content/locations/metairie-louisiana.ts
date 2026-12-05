@@ -28,9 +28,9 @@ export const zivel_metairie_location: Location = {
     tuesday: "9am – 7pm",
     wednesday: "9am – 7pm",
     thursday: "9am – 7pm",
-    friday: "9am – 7pm",
+    friday: "9am – 5pm",
     saturday: "10am – 5pm",
-    sunday: "12pm – 4pm",
+    sunday: "Closed",
   },
 
   booking: {

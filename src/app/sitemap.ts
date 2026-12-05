@@ -37,7 +37,6 @@ const STATIC_PAGE_DATES: Record<string, string> = {
   pathways: "2026-02-09",
   about: "2026-02-16",
   contact: "2026-02-16",
-  memberships: "2026-02-16",
   "privacy-policy": "2026-02-16",
   "terms-and-conditions": "2026-02-16",
 };
@@ -112,7 +111,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/pathways`, lastModified: new Date(STATIC_PAGE_DATES.pathways), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: new Date(STATIC_PAGE_DATES.about), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/contact`, lastModified: new Date(STATIC_PAGE_DATES.contact), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/memberships`, lastModified: new Date(STATIC_PAGE_DATES.memberships), changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/privacy-policy`, lastModified: new Date(STATIC_PAGE_DATES["privacy-policy"]), changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms-and-conditions`, lastModified: new Date(STATIC_PAGE_DATES["terms-and-conditions"]), changeFrequency: "yearly", priority: 0.3 },
   ];

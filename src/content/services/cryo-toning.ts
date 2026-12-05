@@ -270,6 +270,6 @@ export const cryoToning: Service = {
   finalCTA: {
     headline: "Ready to Feel Better?",
     primaryCTA: { label: "Book Now", href: "#book" },
-    secondaryCTA: { label: "View Memberships", href: "/memberships" },
+    secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };

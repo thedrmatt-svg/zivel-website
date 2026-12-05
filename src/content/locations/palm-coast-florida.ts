@@ -25,13 +25,13 @@ export const zivel_palm_coast_location: Location = {
   },
 
   hours: {
-    monday: "Closed",
+    monday: "10am – 7pm",
     tuesday: "10am – 7pm",
     wednesday: "10am – 7pm",
     thursday: "10am – 7pm",
     friday: "10am – 5pm",
     saturday: "10am – 5pm",
-    sunday: "10am – 5pm",
+    sunday: "Closed",
   },
 
   booking: {

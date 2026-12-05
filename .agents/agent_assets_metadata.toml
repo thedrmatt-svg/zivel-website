@@ -294,3 +294,59 @@ mtime_ms = 1796322301836
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/dd140d18-5bab-4193-beda-edbfa3e5cabe/b9dfda1d-4fd4-4bd9-9a09-f81fcba336ff"
 storage_version_token = "1796322815360046"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "348Ytcvlt2NETSMsgWgB1"
+uri = "file://generated-artifacts/location-accuracy/zivel-location-accuracy-report.html"
+type = "html"
+title = "Zivel — Location accuracy implementation report"
+description = "Full findings, verified corrections, remaining corporate decisions, and embedded downloads of all CSV inventories and test evidence."
+logical_id = "a197547a-9674-4994-bbbf-6ba511016e18"
+content_hash = "sha256:bc599689fb0b86135698bac366b971b57350ffccf7865968fa61c2b7657a013d"
+size = 2527172
+mtime_ms = 1796513812041
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/a197547a-9674-4994-bbbf-6ba511016e18/461f583d-4125-415b-939c-95ec1c8eb867"
+storage_version_token = "1796513842960834"
+content_type = "text/html"
+
+[[outputs]]
+id = "nvA043cC1bnW5xjYsO6eZ"
+uri = "file://generated-artifacts/location-accuracy/location-verification-matrix.csv"
+type = "table"
+title = "All 19 locations — Verification matrix"
+description = "Website and Google contact details, regular hours before and after, booking and purchase identifiers, sources and verification status."
+logical_id = "18f125d0-7e93-487a-9f21-6b97ee0a6c72"
+content_hash = "sha256:9876e0c90dfc419862eeb70b235999a6fdad032646a75afd37b07b497854cc97"
+size = 22962
+mtime_ms = 1796513811717
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/18f125d0-7e93-487a-9f21-6b97ee0a6c72/38d6b092-2dff-4f76-a5e4-33fd22dd8175"
+storage_version_token = "1796513844058528"
+content_type = "text/csv"
+
+[[outputs]]
+id = "rzVCyp1zbVzJhJFN9ARBa"
+uri = "file://generated-artifacts/location-accuracy/incorrect-location-references.csv"
+type = "table"
+title = "Location corrections — Affected URLs and values"
+description = "Exact affected page URLs, original and corrected operating-hour values, authoritative source files and resolution status."
+logical_id = "bed63785-4099-401b-95fd-237629ce322b"
+content_hash = "sha256:eb02573c117d7dd0b4fd1f926e4e4536510f787cbc296fbee28ef6c45f73f771"
+size = 98181
+mtime_ms = 1796513811721
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/bed63785-4099-401b-95fd-237629ce322b/03bd463f-fad3-4ee8-858f-36b22f8fcbc9"
+storage_version_token = "1796513844915495"
+content_type = "text/csv"
+
+[[outputs]]
+id = "_kMnALczQ-obWWxPOltyX"
+uri = "file://generated-artifacts/location-accuracy/booking-purchase-links.csv"
+type = "table"
+title = "Booking and purchase link inventory"
+description = "3,820 rendered link occurrences with destinations, provider identities, HTTP results, limitations and manual-review requirements."
+logical_id = "31ab8a7e-4b7d-4530-a978-ef7083268ddb"
+content_hash = "sha256:e65bd2e06fb6a7a86134fb8eba8c5a3cd1e8aed60ba8c55338240e45430f746b"
+size = 1634253
+mtime_ms = 1796513811825
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/31ab8a7e-4b7d-4530-a978-ef7083268ddb/608724ec-d67c-4e17-9a4e-2414d3522c3e"
+storage_version_token = "1796513845562770"
+content_type = "text/csv"

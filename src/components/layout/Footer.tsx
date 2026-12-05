@@ -43,8 +43,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link className="hover:text-[var(--zivel-gold)] transition-colors duration-300" href="/memberships">
-                  Memberships
+                <Link className="hover:text-[var(--zivel-gold)] transition-colors duration-300" href="/locations">
+                  Find a Location
                 </Link>
               </li>
             </ul>

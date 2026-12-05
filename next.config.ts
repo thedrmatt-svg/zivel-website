@@ -110,6 +110,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Corporate memberships are location-specific; keep retired links useful.
+      { source: "/memberships", destination: "/locations", permanent: true },
+      { source: "/es/memberships", destination: "/locations", permanent: true },
       // ── Buckhead fighter campaign moved to a shorter URL ───────────────
       { source: "/ads/american-top-team-sandy-springs", destination: "/ads/buckhead/fighter", permanent: true },
       { source: "/ads/american-top-team-sandy-springs-thank-you", destination: "/ads/buckhead/fighter/thank-you", permanent: true },

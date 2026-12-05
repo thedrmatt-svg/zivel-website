@@ -91,7 +91,7 @@ export const cryoSoothe: Service = {
     ],
   },
   relatedServices: { headline: "Related Services", slugs: ["cryotherapy", "compression-therapy", "red-light-therapy", "cryo-toning", "cryo-slimming"] },
-  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Book Now", href: "#book" }, secondaryCTA: { label: "View Memberships", href: "/memberships" } },
+  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Book Now", href: "#book" }, secondaryCTA: { label: "Find a Location", href: "/locations" } },
   seo: {
     title: "Cryo Soothe | Localized Comfort Cryotherapy | Zivel",
     description: "Cryo Soothe at Zivel uses localized Neveskin cryotherapy for comfort in a specific area without a full-body chamber or body-contouring protocol.",

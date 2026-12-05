@@ -38,7 +38,7 @@ export const zivel_riverton_location: Location = {
     thursday: "10am – 8pm",
     friday: "8am – 8pm",
     saturday: "9am – 8pm",
-    sunday: "10am – 2pm",
+    sunday: "10am – 3pm",
   },
 
   booking: {

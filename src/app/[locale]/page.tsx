@@ -536,8 +536,8 @@ export default async function HomePage({
               <a href="https://zivel.myperformanceiq.com/book-appointment?set_location=11417" target="_blank" rel="noopener noreferrer" className="zv-btn-luxury zv-btn-gold">
                 Book Now
               </a>
-              <Link href="/memberships" className="zv-btn-luxury zv-btn-outline">
-                View Memberships
+              <Link href="/locations" className="zv-btn-luxury zv-btn-outline">
+                Find a Location
               </Link>
             </div>
           </ScrollReveal>

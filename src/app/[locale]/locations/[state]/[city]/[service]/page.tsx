@@ -1339,7 +1339,15 @@ export default async function LocalServicePage({ params }: Props) {
   const svc = getServiceBySlug(service);
   if (!location || !svc || !hasLocalServicePage(state, city, service)) return notFound();
   const key = `${state}/${city}/${service}`;
-  const local = LOCAL_CONTENT[key] ?? generateLocalContent(location, svc, state, city);
+  const content = LOCAL_CONTENT[key] ?? generateLocalContent(location, svc, state, city);
+  // Custom service copy must not keep a second, stale copy of studio hours.
+  // Clone overrides because subsequent page-specific transformations mutate them.
+  const local = {
+    ...content,
+    faqs: content.faqs.map(faq => /\bhours\b/i.test(faq.q)
+      ? { ...faq, a: formatHoursAsText(location.hours) }
+      : { ...faq }),
+  };
   if (state === "florida" && city === "coral-gables" && service === "red-light-therapy") {
     const image = getLocationServiceImage(city, service);
     local.heroImage = image;

@@ -88,7 +88,7 @@ export const oxygenBar: Service = {
     ],
   },
   relatedServices: { headline: "Related Services", slugs: ["compression-therapy", "dry-float", "infrared-sauna", "red-light-therapy", "cryotherapy"] },
-  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Book Now", href: "#book" }, secondaryCTA: { label: "View Memberships", href: "/memberships" } },
+  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Book Now", href: "#book" }, secondaryCTA: { label: "Find a Location", href: "/locations" } },
   seo: {
     title: "Oxygen Bar | Calm Reset & Recovery Add-On | Zivel",
     description: "Zivel’s Oxygen Bar is a short seated wellness session using concentrated oxygen through a nasal cannula for a calm reset between recovery services.",
