@@ -1,8 +1,10 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { getLocationCity, getLocationDisplayPrices, getPriorityLocationServices, hasUnavailableServiceMention } from "@/lib/location-presentation";
 import { getLocationBookingHref } from "@/lib/location-booking";
 import { phoneHref } from "@/lib/contact-links";
 import LocationBookingLink from "@/components/location/LocationBookingLink";
+import ServiceSchedulingNotice from "@/components/location/ServiceSchedulingNotice";
 import { isBrecksvilleLocation } from "@/lib/location-availability";
 import Image from "next/image";
 import Link from "next/link";
@@ -147,7 +149,7 @@ export default async function LocationPricingPage({
 }: {
   params: Promise<{ state: string; city: string; locale: string; standardPresentation?: boolean }>;
 }) {
-  const { state, city, standardPresentation = false } = await params;
+  const { state, city, locale = "en", standardPresentation = false } = await params;
   const location = getLocationByPath(state, city);
   if (!location) notFound();
   // Keep the independent mock reference stable when its source studio rolls out.
@@ -296,7 +298,7 @@ export default async function LocationPricingPage({
     <main id="main-content" tabIndex={-1} className="space-y-0">
       {holidayEnabled && <HolidayPricingSnowfall />}
       <meta name="description" content={metaDescription} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
       {/* HERO */}
       <section
         className={holidayEnabled
@@ -347,6 +349,18 @@ export default async function LocationPricingPage({
         </div>
       </section>
 
+      {location.services.some(service => service.scheduling && service.scheduling !== "online") && (
+        <section className="mx-auto max-w-6xl px-6 py-8" aria-label={locale === "es" ? "Programación de servicios" : "Service scheduling"}>
+          <div className="grid gap-6 md:grid-cols-3">
+            {location.services.filter(service => service.scheduling && service.scheduling !== "online").map(service => (
+              <div key={service.slug}>
+                <h2 className="font-serif text-xl">{service.name}</h2>
+                <ServiceSchedulingNotice location={location} service={service.slug} locale={locale} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {/* SECTION NAV */}
       <nav
         aria-label="Pricing sections"

@@ -92,18 +92,10 @@ export default function ServicesIndexPage() {
               <div className="flex flex-wrap gap-3 pt-3">
                 <Link
                   href="/locations"
-                  className="zv-btn-luxury zv-btn-outline"
-                >
-                  View Locations
-                </Link>
-                <a
-                  href="https://zivel.myperformanceiq.com/book-appointment?set_location=11417"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="zv-btn-luxury zv-btn-gold"
                 >
-                  Book Now
-                </a>
+                  Find a Location
+                </Link>
               </div>
             </ScrollReveal>
           </div>

@@ -18,8 +18,8 @@ export const cryotherapy: Service = {
     subheadline:
       "A fast, controlled cold exposure experience designed to support recovery, reduce soreness, and boost mental clarity.",
     primaryCTA: {
-      label: "Book Now",
-      href: "#book",
+      label: "Find a Location",
+      href: "/locations",
     },
     secondaryCTA: {
       label: "View Locations",
@@ -221,7 +221,6 @@ export const cryotherapy: Service = {
   booking: {
     headline: "Book Your Cryotherapy Session",
     subheadline: "Choose a time below. You can also open the scheduler directly if needed.",
-    locationIdDefault: 11417,
     badges: ["Secure", "Fast", "No membership required"],
   },
 
@@ -272,8 +271,8 @@ export const cryotherapy: Service = {
   finalCTA: {
     headline: "Ready to Feel Better?",
     primaryCTA: {
-      label: "Book Now",
-      href: "#book",
+      label: "Find a Location",
+      href: "/locations",
     },
     secondaryCTA: {
       label: "Find a Location",

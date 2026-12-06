@@ -56,11 +56,13 @@ export const zivel_bentonville_location: Location = {
   },
   {
     "name": "Cryo Slimming",
-    "slug": "cryo-slimming"
+    "slug": "cryo-slimming",
+    "scheduling": "consultation"
   },
   {
     "name": "Cryo Toning",
-    "slug": "cryo-toning"
+    "slug": "cryo-toning",
+    "scheduling": "consultation"
   },
   {
     "name": "CryoLift Facial",
@@ -76,7 +78,8 @@ export const zivel_bentonville_location: Location = {
   },
   {
     "name": "Cryo Soothe",
-    "slug": "cryo-soothe"
+    "slug": "cryo-soothe",
+    "scheduling": "consultation"
   }
 ],
 

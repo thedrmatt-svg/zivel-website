@@ -10,7 +10,7 @@ export const oxygenBar: Service = {
   hero: {
     media: { type: "image", src: "/images/services/oxygen-bar/hero.jpg", alt: "Zivel Oxygen Bar equipment for a seated wellness session" },
     subheadline: "A quiet, low-effort session using concentrated oxygen through a nasal cannula—often with an optional light aroma—for a simple mid-visit reset.",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
   intro: {
@@ -75,7 +75,7 @@ export const oxygenBar: Service = {
       { title: "Service Stacks", priceLine: "Contact Your Studio", details: ["Pairs with recovery services", "Ask about packages"] },
     ],
   },
-  booking: { headline: "Book Your Oxygen Bar Session", subheadline: "Choose a location and ask the local studio about availability.", locationIdDefault: 11417, badges: ["Secure", "Fast", "Availability varies"] },
+  booking: { headline: "Book Your Oxygen Bar Session", subheadline: "Choose a location and ask the local studio about availability.", badges: ["Secure", "Fast", "Availability varies"] },
   faqs: {
     headline: "Oxygen Bar FAQs",
     items: [
@@ -88,7 +88,7 @@ export const oxygenBar: Service = {
     ],
   },
   relatedServices: { headline: "Related Services", slugs: ["compression-therapy", "dry-float", "infrared-sauna", "red-light-therapy", "cryotherapy"] },
-  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Book Now", href: "#book" }, secondaryCTA: { label: "Find a Location", href: "/locations" } },
+  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Find a Location", href: "/locations" }, secondaryCTA: { label: "Find a Location", href: "/locations" } },
   seo: {
     title: "Oxygen Bar | Calm Reset & Recovery Add-On | Zivel",
     description: "Zivel’s Oxygen Bar is a short seated wellness session using concentrated oxygen through a nasal cannula for a calm reset between recovery services.",

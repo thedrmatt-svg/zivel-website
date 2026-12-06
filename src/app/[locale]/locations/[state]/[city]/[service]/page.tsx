@@ -7,7 +7,7 @@ import { getLocationServiceImage, getLocationServiceImagePosition } from "@/lib/
 import ContactText from "@/components/ui/ContactText";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
+import { serializeJsonLd } from "@/lib/structured-data";
 import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { getLocationByPath } from "@/lib/data/locations";
@@ -17,6 +17,8 @@ import type { Service } from "@/types/service";
 import rawPlacesCache from "@/data/places-cache.json";
 import { LOCAL_SERVICE_COMBOS, hasLocalServicePage } from "@/lib/data/local-service-pages";
 import LocationBookingLink from "@/components/location/LocationBookingLink";
+import ServiceSchedulingNotice from "@/components/location/ServiceSchedulingNotice";
+import { getServiceScheduling } from "@/lib/service-scheduling";
 import { isBrecksvilleLocation } from "@/lib/location-availability";
 
 const SITE_URL = "https://www.zivel.com";
@@ -1403,9 +1405,18 @@ export default async function LocalServicePage({ params }: Props) {
   const stateDisplay = state.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   const pageDesc = (await generateMetadata({ params })).description ?? "";
 
+  const scheduling = getServiceScheduling(location, service, locale);
+  const contactScheduling = scheduling.mode !== "online";
+  if (contactScheduling) {
+    local.bookingCtaLabel = scheduling.label!;
+    local.ctaHeadline = locale === "es" ? `Programa ${svc.name} en ${location.name}` : `Schedule ${svc.name} at ${location.name}`;
+    local.faqs = local.faqs.map(faq => /^Do I need to book/i.test(faq.q)
+      ? { ...faq, q: locale === "es" ? `¿Cómo programo ${svc.name}?` : faq.q, a: [scheduling.notice, `${scheduling.label}: ${scheduling.phone}.`].filter(Boolean).join(" ") }
+      : faq);
+  }
   const bookingUrl = comingSoon
     ? `/locations/${state}/${city}#contact`
-    : getLocationBookingHref(location);
+    : contactScheduling ? scheduling.href! : getLocationBookingHref(location);
   const locationPageUrl = `/locations/${state}/${city}`;
   const breadcrumbCity = getLocationCity(location);
   const servicePageUrl = `/services/${service}`;
@@ -1458,20 +1469,20 @@ export default async function LocalServicePage({ params }: Props) {
   return (
     <main id="main-content" tabIndex={-1} className="overflow-x-hidden">
       <meta name="description" content={pageDesc} />
-      <Script
+      <script
         id="schema-local-business"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(localBusinessSchema) }}
       />
-      <Script
+      <script
         id="schema-breadcrumb"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
-      <Script
+      <script
         id="schema-faq"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
 
       {/* ========== BREADCRUMB ========== */}
@@ -1518,10 +1529,11 @@ export default async function LocalServicePage({ params }: Props) {
             <p className="mt-6 text-lg md:text-xl text-white/75 leading-relaxed max-w-3xl zv-hero-animate-3">
               {local.subtitle}
             </p>
+            <ServiceSchedulingNotice location={location} service={service} locale={locale} showAction={false} />
             <div className="flex flex-wrap gap-4 mt-8 zv-hero-animate-4" data-location-hero-actions={!isBrecksvilleLocation(state, city) ? "" : undefined}>
               <LocationBookingLink state={state} city={city}
                 href={bookingUrl}
-                target={comingSoon ? undefined : "_blank"}
+                target={comingSoon || contactScheduling ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 className="zv-btn-luxury zv-btn-gold"
               >
@@ -1717,12 +1729,12 @@ export default async function LocalServicePage({ params }: Props) {
                     <span className="text-[var(--zivel-gold-dark)] font-semibold text-lg">{s.price}</span>
                     <LocationBookingLink state={state} city={city}
                       href={bookingUrl}
-                      target={comingSoon ? undefined : "_blank"}
+                      target={comingSoon || contactScheduling ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       className="zv-btn-luxury zv-btn-gold text-sm px-5 py-2"
-                      aria-label={comingSoon ? `Contact ${location.name} for ${s.name} updates` : `Book your ${s.name} session`}
+                      aria-label={contactScheduling ? `${scheduling.label}: ${s.name}` : comingSoon ? `Contact ${location.name} for ${s.name} updates` : `Book your ${s.name} session`}
                     >
-                      {comingSoon ? "Contact for Updates" : "Book Now"}
+                      {contactScheduling ? scheduling.label : comingSoon ? "Contact for Updates" : "Book Now"}
                     </LocationBookingLink>
                   </div>
                 </div>
@@ -1864,7 +1876,7 @@ export default async function LocalServicePage({ params }: Props) {
                     </span>
                   </summary>
                   <div className="px-6 pb-5 text-white/60 leading-relaxed border-t border-white/10 pt-4">
-                    {faq.a}
+                    {contactScheduling ? <ContactText>{faq.a}</ContactText> : faq.a}
                   </div>
                 </details>
               </ScrollReveal>
@@ -1943,10 +1955,11 @@ export default async function LocalServicePage({ params }: Props) {
             <p className="text-white/65 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
               {local.ctaBody}
             </p>
+            <ServiceSchedulingNotice location={location} service={service} locale={locale} showAction={false} />
             <div className="flex flex-wrap justify-center gap-4">
               <LocationBookingLink state={state} city={city}
                 href={bookingUrl}
-                target={comingSoon ? undefined : "_blank"}
+                target={comingSoon || contactScheduling ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 className="zv-btn-luxury zv-btn-gold"
               >

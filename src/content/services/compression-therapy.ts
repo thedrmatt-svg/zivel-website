@@ -20,7 +20,7 @@ export const compressionTherapy: Service = {
       src: "/images/services/compression-therapy/hero.jpg",
       alt: "Compression therapy pneumatic boots in recovery lounge at Zivel",
     },
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
 
@@ -207,7 +207,6 @@ export const compressionTherapy: Service = {
     subheadline:
       "Choose a location and time that works for you. Relax, recover, and get back to your day.",
     badges: ["Secure", "Fast", "No membership required"],
-    locationIdDefault: 11417,
   },
 
   faqs: {
@@ -253,7 +252,7 @@ export const compressionTherapy: Service = {
 
   finalCTA: {
     headline: "Ready to Feel Better?",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };

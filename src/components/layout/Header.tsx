@@ -237,12 +237,12 @@ export default function Header({
             </a>
 
             <div className="flex items-center gap-3 ml-2">
-              <Link
+              {bookingAction.href !== "/locations" && <Link
                 href="/locations"
                 className="rounded-none border border-white/20 bg-transparent px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-white hover:border-[var(--zivel-gold)] hover:text-[var(--zivel-gold)] transition-all duration-300"
               >
                 Find a Location
-              </Link>
+              </Link>}
               {!bookingDisabled && <a
                 href={bookingAction.href}
                 target={bookingAction.external ? "_blank" : undefined}
@@ -407,13 +407,13 @@ export default function Header({
               </a>
 
               <div className="grid gap-2 pt-3">
-                <Link
+                {bookingAction.href !== "/locations" && <Link
                   href="/locations"
                   className="border border-white/20 bg-transparent px-4 py-3 text-xs font-medium tracking-wider uppercase text-white text-center hover:border-[var(--zivel-gold)] transition-all duration-300"
                   onClick={() => setMobileOpen(false)}
                 >
                   Find a Location
-                </Link>
+                </Link>}
                 {!bookingDisabled && <a
                   href={bookingAction.href}
                   target={bookingAction.external ? "_blank" : undefined}

@@ -162,7 +162,7 @@ export type Service = {
   booking: {
     headline: string; // "Book Your Cryotherapy Session"
     subheadline?: string;
-    locationIdDefault: number; // fallback default
+    locationIdDefault?: number; // optional explicit studio; no generic fallback
     badges?: string[]; // "Secure • Fast • No membership required"
   };
 

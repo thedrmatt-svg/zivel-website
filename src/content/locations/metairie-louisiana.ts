@@ -72,7 +72,8 @@ export const zivel_metairie_location: Location = {
   },
   {
     "name": "Oxygen Bar",
-    "slug": "oxygen-bar"
+    "slug": "oxygen-bar",
+    "scheduling": "contact"
   },
   {
     "name": "Cryo Soothe",

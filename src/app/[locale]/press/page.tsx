@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -92,7 +93,7 @@ export default function PressPage() {
     <main id="main-content" tabIndex={-1} className="pt-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       {/* ── HERO (DARK) ── */}

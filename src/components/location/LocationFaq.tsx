@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { LocationFaqItem } from "@/lib/location-faqs";
 import { buildLocationFaqSchema } from "@/lib/location-faqs";
 
@@ -11,7 +12,7 @@ type LocationFaqProps = {
 export default function LocationFaq({ cityName, businessName = `Zivel ${cityName}`, items, exclusive = true }: LocationFaqProps) {
   if (items.length === 0) return null;
 
-  const schemaJson = JSON.stringify(buildLocationFaqSchema(items)).replace(/</g, "\\u003c");
+  const schemaJson = serializeJsonLd(buildLocationFaqSchema(items));
 
   return (
     <>

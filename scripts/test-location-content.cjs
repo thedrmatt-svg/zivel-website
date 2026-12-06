@@ -100,7 +100,8 @@ test("desktop/mobile booking mirrors the hero on both locales and every child-ro
   assert.equal(href, "/locations/example/missing");
   const items = faq.buildLocationFaqs(noId, { cityName: p.getLocationCity(noId), groupedHours: [], bookingUrl: "wrong-11417" });
   assert(!JSON.stringify(items).includes("11417"));
-  assert.equal(booking.getHeaderBookingAction("/", {}).href.includes("11417"), true);
+  assert.equal(booking.getHeaderBookingAction("/", {}).href, "/locations");
+  assert.equal(booking.getHeaderBookingAction("/", {}).label, "Find a Location");
 });
 
 test("18 main pages: exact metadata, city H1, eligible services, concise matching FAQ/schema, protected fields and section backgrounds", async () => {

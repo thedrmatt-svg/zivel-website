@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { phoneHref } from "@/lib/contact-links";
@@ -28,6 +29,7 @@ import PricingSection from "@/components/location/PricingSection";
 // import StoreSection from "@/components/location/StoreSection"; // hidden until ready
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ServiceImageCard from "@/components/location/ServiceImageCard";
+import ServiceSchedulingNotice from "@/components/location/ServiceSchedulingNotice";
 import CherryWidget from "@/components/widgets/CherryWidget";
 import { getLocationByPath, locations } from "@/lib/data/locations";
 import { getLocalServiceHref } from "@/lib/data/local-service-pages";
@@ -306,17 +308,17 @@ export default async function LocationPage({
       <meta name="description" content={presentation.description} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
         />
       )}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       {/* Google Ads tag — Riverton only, consent-gated */}
       {location.slug === "riverton" && (
@@ -1005,6 +1007,7 @@ export default async function LocationPage({
                     imageAlt={s.imageAlt ? getLocationAltText(location, s.imageAlt) : undefined}
                     comingSoon={s.comingSoon}
                   />
+                  <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
                 </ScrollReveal>
               ))}
             </div>
@@ -1032,6 +1035,7 @@ export default async function LocationPage({
                     imageAlt={s.imageAlt ? getLocationAltText(location, s.imageAlt) : undefined}
                     comingSoon={s.comingSoon}
                   />
+                  <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
                 </ScrollReveal>
               ))}
             </div>

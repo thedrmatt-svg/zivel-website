@@ -61,7 +61,8 @@ export const zivel_parker_location: Location = {
   },
   {
     "name": "Cryo Toning",
-    "slug": "cryo-toning"
+    "slug": "cryo-toning",
+    "scheduling": "consultation"
   },
   {
     "name": "CryoLift Facial",

@@ -7,6 +7,7 @@ const r = createLocationRenderer();
 const { locations } = r.source("src/lib/data/locations");
 const { buildOpeningHoursSpec } = r.source("src/lib/location-business-schema");
 const { getLocationBookingHref } = r.source("src/lib/location-booking");
+const { getServiceScheduling } = r.source("src/lib/service-scheduling");
 const servicePage = "src/app/[locale]/locations/[state]/[city]/[service]/page";
 const config = fs.readFileSync("next.config.ts", "utf8");
 const hoursCorrections = {
@@ -66,8 +67,14 @@ test("every location service page has its own booking identity and matching busi
     assert.equal(business.telephone, location.contact.phone);
     if (location.citySlug !== "brecksville" && !service.comingSoon) {
       const bookings = doc.querySelectorAll("a[href]").filter(a => /book-appointment/.test(a.getAttribute("href")));
-      assert(bookings.length > 0);
-      for (const anchor of bookings) assert.equal(anchor.getAttribute("href"), getLocationBookingHref(location));
+      const scheduling = getServiceScheduling(location, service.slug, locale);
+      if (scheduling.mode !== "online") {
+        assert.equal(bookings.length, 0);
+        assert(doc.querySelectorAll("a[href]").some(a => a.getAttribute("href") === scheduling.href && a.text === scheduling.label));
+      } else {
+        assert(bookings.length > 0);
+        for (const anchor of bookings) assert.equal(anchor.getAttribute("href"), getLocationBookingHref(location));
+      }
     }
     const faqs = jsonld.find(s => s["@type"] === "FAQPage").mainEntity;
     const hours = faqs.find(faq => /\bhours\b/i.test(faq.name));

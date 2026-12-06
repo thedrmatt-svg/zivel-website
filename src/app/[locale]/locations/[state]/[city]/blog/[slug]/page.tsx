@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { getLocationByPath } from "@/lib/data/locations";
 import { getLocationCity } from "@/lib/location-presentation";
@@ -313,11 +314,11 @@ export default async function LocationBlogPostPage({ params }: PageProps) {
     <div className="space-y-0 -mt-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* HEADER (DARK) */}

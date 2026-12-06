@@ -18,7 +18,7 @@ export const redLightTherapy: Service = {
   hero: {
     subheadline:
       "Boost cellular energy, support recovery, and improve skin health with targeted red and near-infrared light.",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
     media: {
       type: "image",
@@ -209,7 +209,6 @@ export const redLightTherapy: Service = {
     subheadline:
       "Choose a location and time that works for you. Sessions are quick, comfortable, and easy to fit into your routine.",
     badges: ["Secure", "Fast", "No membership required"],
-    locationIdDefault: 11417,
   },
 
   faqs: {
@@ -255,7 +254,7 @@ export const redLightTherapy: Service = {
 
   finalCTA: {
     headline: "Ready to Feel Better?",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };

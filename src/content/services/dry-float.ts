@@ -20,7 +20,7 @@ export const dryFloat: Service = {
       src: "/images/services/dry-float/hero.jpg",
       alt: "Client relaxing on Starpool dry float bed with green ambient lighting at Zivel",
     },
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
 
@@ -204,7 +204,6 @@ export const dryFloat: Service = {
     subheadline:
       "Choose a time that works for you. You'll stay dry and comfortable—no shower required.",
     badges: ["Secure", "Fast", "No membership required"],
-    locationIdDefault: 11417,
   },
 
   faqs: {
@@ -250,7 +249,7 @@ export const dryFloat: Service = {
 
   finalCTA: {
     headline: "Ready to Feel Better?",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };

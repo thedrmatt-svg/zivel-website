@@ -60,6 +60,8 @@ function loadLocal(base) {
 const { LOCAL_SERVICE_COMBOS } = loadLocal(path.join(root, "src/lib/data/local-service-pages"));
 const { getLocationByPath } = loadLocal(path.join(root, "src/lib/data/locations"));
 const { getServiceBySlug } = loadLocal(path.join(root, "src/lib/data/services"));
+const { getServiceScheduling } = loadLocal(path.join(root, "src/lib/service-scheduling"));
+const { getLocationBookingHref } = loadLocal(path.join(root, "src/lib/location-booking"));
 const { isBrecksvilleLocationPath } = loadLocal(path.join(root, "src/lib/location-availability"));
 const { default: Page, generateMetadata } = loadLocal(
   path.join(root, "src/app/[locale]/locations/[state]/[city]/[service]/page")
@@ -126,10 +128,15 @@ test("every registered location-service page retains its own studio identity", a
       assert.doesNotMatch(html, /book-appointment|Book Now|Book Your Red Light Therapy Session/);
       assert.ok(html.includes(`/locations/${combo.state}/${combo.city}#contact`));
     } else {
+      const scheduling = getServiceScheduling(location, combo.service, combo.locale);
       assert.ok(
-        html.includes(`set_location=${location.booking?.locationId ?? 11417}`),
+        html.includes(scheduling.mode === "online" ? getLocationBookingHref(location) : scheduling.href),
         `${label}: incorrect page-specific booking destination`
       );
+      if (scheduling.mode !== "online") {
+        assert.doesNotMatch(html, /book-appointment/);
+        assert.ok(html.includes(scheduling.label));
+      }
     }
 
     const metadata = await generateMetadata({ params });

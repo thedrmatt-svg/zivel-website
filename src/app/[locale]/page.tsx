@@ -144,9 +144,9 @@ export default async function HomePage({
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a href="https://zivel.myperformanceiq.com/book-appointment?set_location=11417" target="_blank" rel="noopener noreferrer" className="zv-btn-luxury zv-btn-gold">
-              Book Your Session
-            </a>
+            <Link href="/locations" className="zv-btn-luxury zv-btn-gold">
+              Find a Location
+            </Link>
             <a href="#services" className="zv-btn-luxury zv-btn-outline">
               Explore Services
             </a>
@@ -186,21 +186,19 @@ export default async function HomePage({
           <ScrollReveal variant="fade-up">
             <div className="text-center mb-12">
               <span className="zv-tagline mb-4 block">Reserve Your Experience</span>
-              <h2 id="home-booking-title">Book Your Session</h2>
+              <h2 id="home-booking-title">Find Your Local Studio</h2>
               <span className="zv-gold-line mt-6" />
             </div>
           </ScrollReveal>
 
           <ScrollReveal variant="scale" delay={200}>
             <div className="flex justify-center my-12">
-              <a
-                href="https://zivel.myperformanceiq.com/book-appointment?set_location=11417"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/locations"
                 className="inline-block bg-[#FFD700] hover:bg-[#E6C200] text-black font-semibold text-xl px-12 py-5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95"
               >
-                Book Now
-              </a>
+                Find a Location
+              </Link>
             </div>
           </ScrollReveal>
         </div>
@@ -533,10 +531,7 @@ export default async function HomePage({
               Book a session today—or build a routine with memberships designed for consistency.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="https://zivel.myperformanceiq.com/book-appointment?set_location=11417" target="_blank" rel="noopener noreferrer" className="zv-btn-luxury zv-btn-gold">
-                Book Now
-              </a>
-              <Link href="/locations" className="zv-btn-luxury zv-btn-outline">
+              <Link href="/locations" className="zv-btn-luxury zv-btn-gold">
                 Find a Location
               </Link>
             </div>

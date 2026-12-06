@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import type { LocationEnhancementCopy } from "@/lib/location-enhancement-copy";
 import { phoneHref } from "@/lib/contact-links";
 
-export default function LocationMobileActions({ basePath, bookingUrl, phone, mapsUrl, copy }: {
+export default function LocationMobileActions({ basePath, bookingUrl, phone, mapsUrl, copy, serviceActions = {} }: {
   basePath: string; bookingUrl?: string; phone?: string; mapsUrl?: string | null; copy: LocationEnhancementCopy;
+  serviceActions?: Record<string, { href: string; label: string; notice?: string; phone?: string }>;
 }) {
   const pathname = usePathname();
   const bar = useRef<HTMLElement>(null);
@@ -99,9 +100,11 @@ export default function LocationMobileActions({ basePath, bookingUrl, phone, map
   }, [shown, height, pathname]);
 
   if (!onLocation) return null;
+  const serviceAction = serviceActions[route.replace(/\/$/, "")];
   const actions = [
-    ...(bookingUrl ? [{ label: copy.bookNow, href: bookingUrl, primary: true, external: true }] : []),
-    ...(phone ? [{ label: copy.call, href: phoneHref(phone), primary: false, external: false }] : []),
+    ...(serviceAction ? [{ label: serviceAction.label, href: serviceAction.href, primary: true, external: false }]
+      : bookingUrl ? [{ label: copy.bookNow, href: bookingUrl, primary: true, external: true }] : []),
+    ...(!serviceAction && phone ? [{ label: copy.call, href: phoneHref(phone), primary: false, external: false }] : []),
     ...(mapsUrl ? [{ label: copy.directions, href: mapsUrl, primary: false, external: true }] : []),
   ];
   if (!actions.length) return null;
@@ -110,11 +113,12 @@ export default function LocationMobileActions({ basePath, bookingUrl, phone, map
       hidden={!shown}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-black px-3 pt-3 text-white md:hidden"
       style={{ display: shown ? undefined : "none", paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
+      {serviceAction?.notice && <p className="mb-2 text-center text-sm font-semibold">{serviceAction.notice}</p>}
       <div className="mx-auto grid max-w-6xl gap-2" style={{ gridTemplateColumns: `repeat(${actions.length}, minmax(0, 1fr))` }}>
         {actions.map(action => <a key={action.label} href={action.href}
           target={action.external ? "_blank" : undefined} rel={action.external ? "noopener noreferrer" : undefined}
           className={`flex min-h-11 items-center justify-center rounded-full px-2 py-3 text-center text-sm font-semibold ${action.primary ? "bg-[var(--zivel-gold)] text-black" : "border border-white/30 text-white"}`}>
-          {action.label}
+          <span>{action.label}{serviceAction && action.primary && <span className="block text-xs font-normal">{serviceAction.phone}</span>}</span>
         </a>)}
       </div>
     </nav>

@@ -350,3 +350,59 @@ mtime_ms = 1796513811825
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/31ab8a7e-4b7d-4530-a978-ef7083268ddb/608724ec-d67c-4e17-9a4e-2414d3522c3e"
 storage_version_token = "1796513845562770"
 content_type = "text/csv"
+
+[[outputs]]
+id = "oKs6M0ZXkY2_PB3ElsI8j"
+uri = "file://generated-artifacts/location-accuracy/corporate-approved-corrections-report.html"
+type = "html"
+title = "Zivel — Final corporate-approved corrections report"
+description = "Implementation, every modified file, CTA inventory, scheduling rules, raw-HTML/schema checks, Payhip findings, preserved exceptions and downloadable evidence."
+logical_id = "8b13e1f5-6822-4569-b906-9b101c69d8dd"
+content_hash = "sha256:128a9948d4a1387310ee72ad7d73e49b61cf7ac57fadfe2a8c137bc5dba0a63b"
+size = 175200
+mtime_ms = 1796518026028
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/8b13e1f5-6822-4569-b906-9b101c69d8dd/18823bac-9dc9-46a2-b07c-e0532e0b0848"
+storage_version_token = "1796518068695052"
+content_type = "text/html"
+
+[[outputs]]
+id = "L9z43jvNfdJA6OH-Wlkdc"
+uri = "file://generated-artifacts/location-accuracy/corporate-national-cta-inventory.csv"
+type = "table"
+title = "Updated national CTA inventory"
+description = "Every updated national service, homepage, services-index and corporate-header CTA, including English and Spanish URL variants."
+logical_id = "420facfb-9bec-4f62-820f-71f693f11a7a"
+content_hash = "sha256:313ea8a20390ad4bebfac36aa081b877d2e25d67960e5e9d63fb02c036d8c79c"
+size = 11551
+mtime_ms = 1796518025827
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/420facfb-9bec-4f62-820f-71f693f11a7a/7e6805ac-6221-4c23-9497-86c4a527e753"
+storage_version_token = "1796518069272359"
+content_type = "text/csv"
+
+[[outputs]]
+id = "IPx0xF42cVHXkGlAkmJ6x"
+uri = "file://generated-artifacts/location-accuracy/corporate-service-scheduling.csv"
+type = "table"
+title = "Approved service scheduling configurations"
+description = "The ten premium consultation cases and two Oxygen Bar contact-scheduling cases, with their studio-specific phone numbers and URLs."
+logical_id = "e3925f82-a02b-456e-87d6-35551ecafd08"
+content_hash = "sha256:39fef48897972b2a6911975efb4890d7bb5ce204d34fca7ab0734fd61bc9e6c8"
+size = 1592
+mtime_ms = 1796518026015
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/e3925f82-a02b-456e-87d6-35551ecafd08/a9d7b89e-92b9-4fdb-9337-24e04f82707e"
+storage_version_token = "1796518069832524"
+content_type = "text/csv"
+
+[[outputs]]
+id = "O1dEDa-buMbJnQLbADj2y"
+uri = "file://generated-artifacts/location-accuracy/corporate-raw-html-verification.csv"
+type = "table"
+title = "Initial HTML and redirect verification"
+description = "113 scoped checks covering server-rendered schema, canonical/indexing directives, preserved redirects and the unpublished Buckhead pilot."
+logical_id = "5438c284-71d0-4591-be65-d10c171754af"
+content_hash = "sha256:30546519b4954e1039c4d7bbb9adc94148082f0e0f36b1566fcf48b0e57470c8"
+size = 21529
+mtime_ms = 1796518025829
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/5438c284-71d0-4591-be65-d10c171754af/2a5e6273-99e6-4416-aadc-7eeea029b742"
+storage_version_token = "1796518070423054"
+content_type = "text/csv"

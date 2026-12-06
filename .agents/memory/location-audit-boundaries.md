@@ -34,3 +34,24 @@ location-specific and retired the standalone corporate membership page.
 
 **How to apply:** Preserve local membership content and purchase destinations.
 Do not reintroduce a national membership page without explicit approval.
+
+Advertised service availability and direct online scheduling availability are
+different. Some premium services intentionally require consultation/contact,
+and some Oxygen Bar services use telephone scheduling while remaining offered.
+
+**Why:** Corporate confirmed that missing public-scheduler entries are
+intentional in these cases, not evidence the service should be removed.
+
+**How to apply:** Preserve offerings, purchases, pathways and schema. Respect
+the existing per-service scheduling configuration. Check shared header and
+sticky mobile actions as well as the page body when changing scheduling.
+
+Corporate booking must start with location selection, never generic booking
+identifier 11417 or a fallback to another studio.
+
+**Why:** Corporate rejected the extra generic-store selection steps and
+explicitly prohibited this identifier in active customer booking workflows.
+
+**How to apply:** National CTAs lead directly to the location directory.
+Missing studio booking data uses an existing location/contact fallback;
+rejection checks may retain the prohibited identifier.

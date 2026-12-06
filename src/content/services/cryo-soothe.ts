@@ -10,7 +10,7 @@ export const cryoSoothe: Service = {
   hero: {
     media: { type: "image", src: "/images/services/cryo-soothe/hero.avif", alt: "Localized Cryo Soothe treatment with a Neveskin wand" },
     subheadline: "Targeted, non-invasive cold-and-contrast work on the Neveskin wand for comfort in a specific area—not slimming, not a facial, not whole-body cryo.",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
   intro: {
@@ -77,7 +77,7 @@ export const cryoSoothe: Service = {
       { title: "Service Stacks", priceLine: "Contact Your Studio", details: ["Pairs with recovery services", "Ask about packages"] },
     ],
   },
-  booking: { headline: "Book Your Cryo Soothe Session", subheadline: "Choose a location and ask the local studio about availability.", locationIdDefault: 11417, badges: ["Secure", "Fast", "Availability varies"] },
+  booking: { headline: "Book Your Cryo Soothe Session", subheadline: "Choose a location and ask the local studio about availability.", badges: ["Secure", "Fast", "Availability varies"] },
   faqs: {
     headline: "Cryo Soothe FAQs",
     items: [
@@ -91,7 +91,7 @@ export const cryoSoothe: Service = {
     ],
   },
   relatedServices: { headline: "Related Services", slugs: ["cryotherapy", "compression-therapy", "red-light-therapy", "cryo-toning", "cryo-slimming"] },
-  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Book Now", href: "#book" }, secondaryCTA: { label: "Find a Location", href: "/locations" } },
+  finalCTA: { headline: "Ready to Feel Better?", primaryCTA: { label: "Find a Location", href: "/locations" }, secondaryCTA: { label: "Find a Location", href: "/locations" } },
   seo: {
     title: "Cryo Soothe | Localized Comfort Cryotherapy | Zivel",
     description: "Cryo Soothe at Zivel uses localized Neveskin cryotherapy for comfort in a specific area without a full-body chamber or body-contouring protocol.",

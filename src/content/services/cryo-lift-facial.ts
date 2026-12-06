@@ -20,7 +20,7 @@ export const cryoLiftFacial: Service = {
       src: "/images/services/cryo-lift-facial/hero.avif",
       alt: "CryoLift facial treatment in progress at Zivel wellness studio",
     },
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
 
@@ -221,7 +221,6 @@ export const cryoLiftFacial: Service = {
     subheadline:
       "Choose a location and time that fits your schedule. Most clients return to normal activity immediately.",
     badges: ["Secure", "Fast", "No membership required"],
-    locationIdDefault: 11417,
   },
 
   faqs: {
@@ -267,7 +266,7 @@ export const cryoLiftFacial: Service = {
 
   finalCTA: {
     headline: "Ready to Feel Better?",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };

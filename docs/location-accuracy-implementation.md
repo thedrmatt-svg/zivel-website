@@ -1,5 +1,9 @@
 # Location accuracy implementation and verification
 
+> Historical initial-audit snapshot. Later corporate decisions and their
+> implementation are recorded in `docs/corporate-approved-location-corrections.md`.
+> Its resolved/deferred exceptions supersede the open recommendations below.
+
 ## Release status
 
 Workspace changes only. Do not push, merge, deploy or publish until corporate

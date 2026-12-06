@@ -1,7 +1,9 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { getLocationCity, getPriorityLocationServices, hasUnavailableServiceMention } from "@/lib/location-presentation";
 import { getLocationBookingHref } from "@/lib/location-booking";
 import LocationBookingLink from "@/components/location/LocationBookingLink";
+import ServiceSchedulingNotice from "@/components/location/ServiceSchedulingNotice";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -72,9 +74,9 @@ export async function generateMetadata({
 export default async function LocationPathwaysPage({
   params,
 }: {
-  params: Promise<{ state: string; city: string }>;
+  params: Promise<{ state: string; city: string; locale?: string }>;
 }) {
-  const { state, city } = await params;
+  const { state, city, locale = "en" } = await params;
   const location = getLocationByPath(state, city);
   if (!location) notFound();
 
@@ -96,7 +98,7 @@ export default async function LocationPathwaysPage({
 
   return (
     <main id="main-content" tabIndex={-1} className="space-y-0 pt-20">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
 
       {/* ── HERO (DARK) ── */}
       <section className="zv-bleed zv-hero-bg zv-noise relative overflow-hidden">
@@ -229,6 +231,9 @@ export default async function LocationPathwaysPage({
                         </div>
                       </div>
 
+                      {serviceSlugs.map(slug => (
+                        <ServiceSchedulingNotice key={slug} location={location} service={slug} locale={locale} showServiceName />
+                      ))}
                       {/* Buttons */}
                       <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-black/[0.07]">
                         <Link

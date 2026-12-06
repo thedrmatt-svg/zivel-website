@@ -5,6 +5,7 @@ import MetaPixelHollywood from "@/components/consent/MetaPixelHollywood";
 import LocationMobileActions from "@/components/location/LocationMobileActions";
 import { getLocationByPath } from "@/lib/data/locations";
 import { getLocationBookingAction } from "@/lib/location-booking";
+import { getServiceScheduling } from "@/lib/service-scheduling";
 import { isBrecksvilleLocation } from "@/lib/location-availability";
 import { getLocationEnhancementCopy } from "@/lib/location-enhancement-copy";
 import placesCache from "@/data/places-cache.json";
@@ -32,6 +33,14 @@ export default async function CityLayout({
     : undefined;
   const mapsUrl = entry?.locationPath === `${state}/${city}` ? entry.googleMapsUri : null;
   const action = location ? getLocationBookingAction(location) : null;
+  const serviceActions = Object.fromEntries((location?.services ?? [])
+    .filter(service => service.scheduling && service.scheduling !== "online")
+    .map(service => {
+      const scheduling = getServiceScheduling(location!, service.slug, locale);
+      return [`/locations/${state}/${city}/${service.slug}`, {
+        href: scheduling.href!, label: scheduling.label!, notice: scheduling.notice, phone: scheduling.phone,
+      }];
+    }));
 
   return (
     <>
@@ -47,6 +56,7 @@ export default async function CityLayout({
         phone={location.contact?.phone}
         mapsUrl={mapsUrl}
         copy={getLocationEnhancementCopy(locale)}
+        serviceActions={serviceActions}
       />}
     </>
   );

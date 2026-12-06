@@ -80,7 +80,8 @@ export const zivel_riverton_location: Location = {
   },
   {
     "name": "Oxygen Bar",
-    "slug": "oxygen-bar"
+    "slug": "oxygen-bar",
+    "scheduling": "contact"
   },
   {
     "name": "Cryo Soothe",

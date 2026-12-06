@@ -20,7 +20,7 @@ export const infraredSauna: Service = {
       src: "/images/services/infrared-sauna/hero.jpg",
       alt: "Private infrared sauna room at Zivel wellness studio",
     },
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
 
@@ -142,7 +142,6 @@ export const infraredSauna: Service = {
     headline: "Book Your Infrared Sauna Session",
     subheadline: "Choose a location and time that works for you.",
     badges: ["Secure", "Fast", "No membership required"],
-    locationIdDefault: 11417,
   },
 
   faqs: {
@@ -164,7 +163,7 @@ export const infraredSauna: Service = {
 
   finalCTA: {
     headline: "Ready to feel better?",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };

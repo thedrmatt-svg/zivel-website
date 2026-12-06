@@ -76,6 +76,7 @@ export type Location = {
     cardImage?: string;
     imageAlt?: string;
     comingSoon?: boolean;
+    scheduling?: "online" | "consultation" | "contact";
   }[];
 
   owners?: {

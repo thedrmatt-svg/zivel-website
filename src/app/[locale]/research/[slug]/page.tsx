@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -66,8 +67,8 @@ export default async function ResearchSourcePage({ params }: Props) {
 
   return (
     <div className="section space-y-8 max-w-3xl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
       <nav aria-label="Breadcrumb" className="mb-2">
         <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/50">
           <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>

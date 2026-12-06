@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/structured-data";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -163,9 +164,9 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <main id="main-content" tabIndex={-1} style={serviceStyle} data-zivel-service={__zivelSlug} className="space-y-0 zivel-service-page -mt-20" aria-labelledby="service-hero-title">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
 
       {/* ========== SECTION 1 — FULL-SCREEN HERO (DARK) ========== */}
       <section className="zv-bleed relative min-h-[70vh] flex items-center" style={{ overflow: 'clip' }} aria-labelledby="service-hero-title">
@@ -243,12 +244,12 @@ export default async function ServicePage({ params }: PageProps) {
             >
               {service.hero.primaryCTA.label}
             </a>
-            <Link
+            {service.hero.secondaryCTA.href !== service.hero.primaryCTA.href && <Link
               href={service.hero.secondaryCTA.href}
               className="zv-btn-outline"
             >
               {service.hero.secondaryCTA.label}
-            </Link>
+            </Link>}
           </div>
         </div>
 
@@ -691,18 +692,15 @@ export default async function ServicePage({ params }: PageProps) {
       <div className="zv-divider-dark-to-light zv-bleed" />
 
       {/* ========== SECTION 10 — BOOKING WIDGET (DARK) ========== */}
-      <section id="book" className="zv-bleed zv-immersive-section zv-section-gradient">
+      <section className="zv-bleed zv-immersive-section zv-section-gradient">
         <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-12">
           <ScrollReveal variant="fade-up">
             <div className="max-w-3xl">
-              <p className="zv-tagline" style={{ color: accentRGB }}>Book Now</p>
-              <h2 className="mt-3 font-serif text-4xl md:text-5xl font-light tracking-tight">{service.booking.headline}</h2>
-              {service.booking.subheadline ? (
-                <p className="mt-4 text-lg text-white/60">{service.booking.subheadline}</p>
-              ) : null}
+              <p className="zv-tagline" style={{ color: accentRGB }}>Find a Location</p>
+              <h2 className="mt-3 font-serif text-4xl md:text-5xl font-light tracking-tight">Find Your Local Studio</h2>
             </div>
 
-            <BookingWidget className="mt-10" locationId={service.booking.locationIdDefault} />
+            <BookingWidget className="mt-10" bookingUrl="/locations" label="Find a Location" />
           </ScrollReveal>
         </div>
       </section>

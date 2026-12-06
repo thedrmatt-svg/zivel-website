@@ -20,7 +20,7 @@ export const cryoSlimming: Service = {
       src: "/images/services/cryo-slimming/hero.avif",
       alt: "Cryo slimming body contouring treatment at Zivel wellness studio",
     },
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "View Locations", href: "/locations" },
   },
 
@@ -223,7 +223,6 @@ export const cryoSlimming: Service = {
     subheadline:
       "Choose a location and time that fits your goals and schedule.",
     badges: ["Secure", "Fast", "No membership required"],
-    locationIdDefault: 11417,
   },
 
   faqs: {
@@ -269,7 +268,7 @@ export const cryoSlimming: Service = {
 
   finalCTA: {
     headline: "Ready to Feel Better?",
-    primaryCTA: { label: "Book Now", href: "#book" },
+    primaryCTA: { label: "Find a Location", href: "/locations" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
 };
