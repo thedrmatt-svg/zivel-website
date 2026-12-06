@@ -406,3 +406,17 @@ mtime_ms = 1796518025829
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/5438c284-71d0-4591-be65-d10c171754af/2a5e6273-99e6-4416-aadc-7eeea029b742"
 storage_version_token = "1796518070423054"
 content_type = "text/csv"
+
+[[outputs]]
+id = "f9dWRY3IhdkcZi6hQkdaR"
+uri = "file://generated-artifacts/location-accuracy/production-release-report.html"
+type = "html"
+title = "Item 01 — Final production-release report"
+description = "Live verification at www.zivel.com, deployment version/date, all 17 requirements, preserved decisions, evidence downloads and remaining limitations."
+logical_id = "01201f50-6e14-47c6-be44-c00a27249068"
+content_hash = "sha256:9bf5dd557e8d292fe01259cbf076ca34a67981df37dd050d2c31feef6b56c3a7"
+size = 401262
+mtime_ms = 1796572462770
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/01201f50-6e14-47c6-be44-c00a27249068/4b228b7d-bb68-48c5-9d1c-f033783b2967"
+storage_version_token = "1796572472181146"
+content_type = "text/html"

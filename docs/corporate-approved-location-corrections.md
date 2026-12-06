@@ -2,8 +2,10 @@
 
 ## Release boundary
 
-Workspace implementation and verification only. Corporate approval is still
-required before any push, merge, deployment or publication. No bookings,
+Corporate subsequently approved production release of Item 01 and the previously
+approved robots corrections. GitHub records successful Vercel production
+deployment of revision `ba5c5c8a279b0484317726fe2e0cfb4d8c1eb23b` on
+2026-12-06 at 15:41:54 UTC. Release verification is read-only; no bookings,
 purchases, financing applications, OTP verifications or lead forms were submitted.
 
 This document supersedes unresolved recommendations in the initial location
@@ -95,8 +97,9 @@ No inspected existing schema required a larger architectural migration.
   The new scoped raw-HTML check reconfirmed this Spanish-page exposure.
 - The prior automated external GET received HTTP 403. No actual products,
   checkout or ownership were verified, and no order was attempted.
-- The destination, card and Belmont configuration were left unchanged. Corporate
-  must decide its intended future treatment.
+- Corporate approved preserving the destination, card and all Belmont
+  configuration. The English/Spanish redirect inconsistency is recorded for the
+  future Spanish-language audit, not authorized for correction in this release.
 
 ## Preserved hours and exceptions
 

@@ -55,3 +55,12 @@ explicitly prohibited this identifier in active customer booking workflows.
 **How to apply:** National CTAs lead directly to the location directory.
 Missing studio booking data uses an existing location/contact fallback;
 rejection checks may retain the prohibited identifier.
+
+Preserve the Spanish Belmont Payhip card and existing English/Spanish redirect
+behavior until separately authorized.
+
+**Why:** Corporate explicitly approved retaining Payhip and deferred the
+redirect inconsistency to a future Spanish-language website audit.
+
+**How to apply:** Do not remove or replace Payhip, harmonize Belmont redirects,
+or alter Spanish indexing during unrelated location or release work.
