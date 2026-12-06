@@ -10,7 +10,7 @@ const { getLocationBookingHref } = r.source("src/lib/location-booking");
 const servicePage = "src/app/[locale]/locations/[state]/[city]/[service]/page";
 const config = fs.readFileSync("next.config.ts", "utf8");
 const hoursCorrections = {
-  buckhead: { tuesday: "8am – 8pm", thursday: "8am – 8pm" },
+  buckhead: { tuesday: "8am – 7pm", thursday: "8am – 7pm" },
   "cool-springs": { sunday: "Closed" },
   metairie: { friday: "9am – 5pm", sunday: "Closed" },
   murfreesboro: { monday: "10am – 5:30pm", tuesday: "10am – 5:30pm", wednesday: "10am – 5:30pm", thursday: "10am – 5:30pm", friday: "10am – 5:30pm", saturday: "Closed", sunday: "Closed" },

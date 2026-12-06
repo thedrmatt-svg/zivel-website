@@ -6,6 +6,20 @@ Workspace changes only. Do not push, merge, deploy or publish until corporate
 reviews and approves the implementation report. No Google profile changes,
 bookings, purchases, lead submissions or payment attempts were performed.
 
+## Owner corrections after the initial audit
+
+- Buckhead Tuesday and Thursday are **8am–7pm**, explicitly confirmed by the
+  owner. This supersedes the initial Google-derived 8pm closing in the delivered
+  audit snapshot. The two days were restored in the central location record.
+- The owner reported updating the Google booking links for Buckhead and Cool
+  Springs. Those external-profile issues are no longer awaiting owner action;
+  their live propagation has not been independently rechecked. The already
+  correct website booking links remain unchanged.
+- The initial downloadable report, CSVs and production-build evidence below
+  describe the earlier snapshot. After the Buckhead correction, the net hours
+  changes versus the original baseline cover five studios and thirteen day
+  values, rather than six studios and fifteen day values.
+
 ## Authorized implementation
 
 - Corrected verified regular hours for Buckhead, Cool Springs, Metairie,
@@ -119,10 +133,10 @@ payment or final checkout eligibility was tested.
 4. **Franchise scheduling:** the existing Calendly
    `matto-zivel/zivel-franchise-intro-zoom` URL returned 404. Supply an approved
    replacement calendar.
-5. **Google booking links:** Buckhead's profile uses generic 11417 instead of
-   verified Buckhead 11537. Cool Springs' profile uses Rogers 11442 instead of
-   verified Franklin 11436. Website studio links were retained; profile managers
-   must review Google independently.
+5. **Google booking links — owner-reported resolved:** the owner updated the
+   Buckhead and Cool Springs Google booking links after the initial audit.
+   Website studio links were retained. Live propagation was not independently
+   rechecked.
 6. **Corporate generic booking:** 11417 selects generic Zivel/store 14802.
    Confirm the intended national routing behavior.
 7. **Service scheduling:** sixteen advertised service/location combinations
