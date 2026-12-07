@@ -3,18 +3,19 @@ import type { Pathway } from "@/types/pathway";
 export const travelResetJetLagRecovery: Pathway = {
   slug: "travel-reset-jet-lag-recovery",
   name: "Travel Reset & Jet Lag Recovery",
+  updatedAt: "2026-12-07",
 
   seo: {
     title: "Travel Reset & Jet Lag Recovery Pathway",
     description:
-      "A recovery pathway to support circulation and recovery after flights, long drives, and demanding travel schedules. Book your reset session today.",
+      "Reset after travel with Compression Therapy, Red Light Therapy, and Cryotherapy—a three-step routine for circulation support, recovery, and renewed energy.",
     canonical: "/pathways/travel-reset-jet-lag-recovery",
   },
 
   hero: {
     headline: "Travel Reset & Jet Lag Recovery",
     subheadline:
-      "Travel stress is real. Recovery routines help clients reset faster and feel better sooner.",
+      "Support circulation after sitting, recharge with red light, and finish feeling refreshed with cryotherapy.",
     primaryCTA: { label: "Book Now", href: "/#book" },
     secondaryCTA: { label: "Find a Location", href: "/locations" },
   },
@@ -39,7 +40,7 @@ export const travelResetJetLagRecovery: Pathway = {
   goal: {
     headline: "Primary Goal",
     body: [
-      "The goal of this pathway is to support a faster reset to baseline after travel by promoting circulation routines, recovery comfort, and restorative habits.",
+      "The goal of this pathway is to help you reset after travel: start with circulation and lymphatic support, follow with cellular energy and mental recovery support, and finish with a refreshing cold session.",
       "Rather than waiting for travel fatigue to linger, it provides a clear plan that fits into a busy schedule and supports consistency.",
     ],
   },
@@ -47,26 +48,22 @@ export const travelResetJetLagRecovery: Pathway = {
   services: {
     headline: "Services Commonly Used",
     intro:
-      "This pathway combines a short, structured sequence designed to support circulation and recovery comfort after travel:",
+      "A three-step travel reset: Compression Therapy first, Red Light Therapy next, and Cryotherapy to finish.",
     orderedServiceSlugs: [
-      "cryotherapy",
       "compression-therapy",
-      "cryo-soothe",
-      "oxygen-bar",
       "red-light-therapy",
-      "infrared-sauna",
+      "cryotherapy",
     ],
     note:
-      "If time is limited, many clients use Cryotherapy plus Compression as a compact reset option, then add Red Light and Sauna when schedule allows.",
+      "Ask your local team to help tailor the sequence to your travel schedule, comfort, and service suitability.",
   },
 
   howItWorks: {
     headline: "Recommended Sequence (How It Works)",
     bullets: [
-      "Cryotherapy is used early as a short, structured stimulus that many clients use to feel refreshed and more alert after travel.",
-      "Compression Therapy is commonly used next to support circulation routines after long periods of sitting.",
-      "Red Light Therapy can follow as a whole-body session many clients incorporate for recovery habits and a calmer reset routine.",
-      "Infrared Sauna is optional and commonly used when time allows to support relaxation and restorative recovery habits.",
+      "Start with Compression Therapy to support lymphatic flow and circulation after long periods of sitting during flights or drives.",
+      "Follow with Red Light Therapy to support cellular energy production and a sense of mental recovery after travel.",
+      "Finish with Cryotherapy for an invigorating reset that helps you feel more awake, refreshed, and mentally alert.",
     ],
   },
 
@@ -94,7 +91,7 @@ export const travelResetJetLagRecovery: Pathway = {
   finalCTA: {
     headline: "Reset the Body After Travel",
     body: [
-      "Travel can disrupt comfort, energy, and rhythm. This pathway provides a structured recovery plan that helps clients feel better sooner and return to a stronger baseline.",
+      "Travel can leave you feeling stiff, sluggish, and mentally drained. Start with Compression Therapy, recharge with Red Light Therapy, and finish with Cryotherapy for a refreshing body-and-mind reset.",
       "Book a session and build a reset routine that fits travel life.",
     ],
     primaryCTA: { label: "Book Now", href: "/#book" },
