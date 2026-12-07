@@ -518,3 +518,31 @@ mtime_ms = 1796665933847
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/9f8d88e9-f0ba-4515-aa9c-c19e80c12e8e/dc56a0e1-3076-4516-84e1-91e08af9ad53"
 storage_version_token = "1796665960400477"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "jECRkBjNiYbM141at84Mx"
+uri = "file://generated-artifacts/editor-retirement/release-readiness-report.html"
+type = "html"
+title = "Production release readiness and technical debt report"
+description = "Verified release inputs, rollback revision, current live article/sitemap comparison, remaining infrastructure, and all dependency findings. Publication and post-release verification remain pending."
+logical_id = "0e69765c-ef72-47ed-b51d-84622d93cecc"
+content_hash = "sha256:ea089eb83a3aec3c0e0850d486ff9b295a342cb2d6d5da998f71551c9f00b2ac"
+size = 24313
+mtime_ms = 1796672041750
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/0e69765c-ef72-47ed-b51d-84622d93cecc/5e9d950c-edc0-4896-a8f6-587bddf65619"
+storage_version_token = "1796672077533407"
+content_type = "text/html"
+
+[[outputs]]
+id = "-q3vibDYErst87iFXDNzY"
+uri = "file://generated-artifacts/editor-retirement/advisory-assessment.csv"
+type = "table"
+title = "Complete dependency advisory assessment"
+description = "34 unique package/version/advisory findings, with runtime/tooling classification, exposure conditions, priority, remediation and risk."
+logical_id = "fc97bcef-4821-400f-b122-02773bdc8dce"
+content_hash = "sha256:4a22085f77f223c55f3e3ce7452f8a8d93c481b1fe9099b260e3c0e7b4a18eb7"
+size = 23352
+mtime_ms = 1796672041458
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/fc97bcef-4821-400f-b122-02773bdc8dce/a25ee354-2135-45a7-8d35-d67259d4ad87"
+storage_version_token = "1796672078157095"
+content_type = "text/csv"
