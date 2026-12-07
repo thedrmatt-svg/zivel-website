@@ -448,3 +448,31 @@ mtime_ms = 1796661335091
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/2e1bd0c7-6c70-4b2a-992a-e24677b082b5/52746798-8f11-4e8a-8250-cd7551147eb5"
 storage_version_token = "1796661359762903"
 content_type = "text/csv"
+
+[[outputs]]
+id = "oYZ_f1reMxAbHMPlTX1YG"
+uri = "file://generated-artifacts/indexing-safeguards/task04-production-release-report.html"
+type = "html"
+title = "Task 04 — Production release verification"
+description = "Live indexing passed. Includes deployment evidence, three unresolved admin/editor errors and required Vercel confirmations."
+logical_id = "9b43e515-d73f-4931-873b-2698a378bd7c"
+content_hash = "sha256:d7b1c506a9c3d97e6b653b66b33582723ed8c5e1f6620bc888d9d043e7861156"
+size = 11456
+mtime_ms = 1796664356599
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/9b43e515-d73f-4931-873b-2698a378bd7c/9f957339-8ff7-4658-955b-be5e0b94a11a"
+storage_version_token = "1796664375753274"
+content_type = "text/html"
+
+[[outputs]]
+id = "8z7wLHpvenzENklwvve4Y"
+uri = "file://generated-artifacts/indexing-safeguards/task04-production-evidence.json"
+type = "unspecified"
+title = "Task 04 — Hosted verification evidence"
+description = "Read-only live indexing, regression, generated-host, hours, phone and transaction-link results."
+logical_id = "ec3ce1f4-f983-4c8f-9673-a451ba5f5ccf"
+content_hash = "sha256:9c6f918db1c274f2ece13d39daf049087f740d5139ca1b62f41f287c0ae1e9ac"
+size = 116091
+mtime_ms = 1796664375043
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/ec3ce1f4-f983-4c8f-9673-a451ba5f5ccf/428d761a-e73b-46cc-a51f-5290f6b29dd5"
+storage_version_token = "1796664376419833"
+content_type = "application/octet-stream"
