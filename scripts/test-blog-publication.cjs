@@ -298,23 +298,18 @@ test("Blog #2 appears at November 11 8 AM Central, never before", async () => {
   }
 });
 
-test("local draft creation is explicit, linked and unpublished, with verified location data", () => {
+test("existing local database records retain publication timing and formatting", () => {
   const model = load(path.join(root, "src/lib/local-blog-model"));
-  const draft = model.createLocalDraft(newYearPost.slug, "georgia/windermere", "test-draft");
-  assert.equal(draft.parentPostId, newYearPost.slug);
-  assert.equal(draft.locationId, "georgia/windermere");
-  assert.equal(draft.status, "draft");
-  assert.equal(draft.localIntro, "");
-  assert.equal(draft.localClosing, "");
-  assert.equal(draft.unique, false);
-  assert(draft.bookingUrl.includes("set_location="));
-  assert(draft.body.includes("## The January 1 Trap"));
+  const draft = {
+    id: "fixture", parentPostId: newYearPost.slug, locationId: "georgia/windermere",
+    slug: "existing-local-article", title: "Existing local article", description: "Retained record",
+    body: "## Existing heading\n\nExisting article body.", localIntro: "", localClosing: "",
+    status: "draft", unique: false, publishAt: newYearPost.publishAt,
+    locationName: "Zivel Windermere", address: "", phone: "", bookingUrl: "https://example.com/book",
+    revision: 1, updatedAt: newYearPost.publishAt,
+  };
   assert.equal(model.isLocalVersionPublished(draft, Date.parse("2027-01-01")), false);
-  assert.throws(() => model.createLocalDraft(newYearPost.slug, "ohio/brecksville", "test"), /does not have/);
-  const earlier = { ...draft, publishAt: "2026-11-10T08:00:00-06:00" };
-  assert.throws(() => model.validateLocalVersion(earlier, draft), /cannot publish before/);
-  assert.throws(() => model.validateLocalVersion({ ...draft, bookingUrl: "javascript:alert(1)" }, draft), /HTTPS/);
-  const published = model.validateLocalVersion({ ...draft, status: "published", localIntro: "Individually authored introduction.", unique: true }, draft);
+  const published = { ...draft, status: "published", localIntro: "Individually authored introduction.", unique: true };
   assert.equal(model.isLocalVersionPublished(published, Date.parse(newYearPost.publishAt) - 1), false);
   assert.equal(model.isLocalVersionPublished(published, Date.parse(newYearPost.publishAt)), true);
   assert.equal(model.localVersionToPost(published).content[0].text, "Individually authored introduction.");

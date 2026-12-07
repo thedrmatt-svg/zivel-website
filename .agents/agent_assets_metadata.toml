@@ -476,3 +476,45 @@ mtime_ms = 1796664375043
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/ec3ce1f4-f983-4c8f-9673-a451ba5f5ccf/428d761a-e73b-46cc-a51f-5290f6b29dd5"
 storage_version_token = "1796664376419833"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "6iENM3_xNa2to-EVZL2fO"
+uri = "file://generated-artifacts/editor-retirement/retirement-report.html"
+type = "html"
+title = "Private editor retirement — Implementation report"
+description = "Workspace-only changes, 25-article and sitemap parity, retired-route statuses, tests and later environment cleanup."
+logical_id = "c85798e0-b22f-4e0d-83f2-500edebeb940"
+content_hash = "sha256:cb72d3439fb9ebd5728eaf903cff604edf09856d86f1271d72fe7e09c6a4df95"
+size = 89494
+mtime_ms = 1796665933647
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/c85798e0-b22f-4e0d-83f2-500edebeb940/5792ce88-dbfa-457f-8258-f7bd9151a3d5"
+storage_version_token = "1796665959107127"
+content_type = "text/html"
+
+[[outputs]]
+id = "na7qOPBk4stShEwStS55t"
+uri = "file://generated-artifacts/editor-retirement/article-inventory.csv"
+type = "table"
+title = "Published article inventory — Before and after"
+description = "All 25 public articles with URLs, titles, canonicals and matching before/after body hashes."
+logical_id = "f9b2e246-a87a-429f-80b0-1b8005997b49"
+content_hash = "sha256:323797009b7d114c29a05cbc90a518f0613c36aa6bfc05aa95aa8a5bddc619c1"
+size = 11254
+mtime_ms = 1796665933499
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/f9b2e246-a87a-429f-80b0-1b8005997b49/da85f412-eac1-4cde-ad28-1c7c7cda31cc"
+storage_version_token = "1796665959761035"
+content_type = "text/csv"
+
+[[outputs]]
+id = "qOEB6zoNYmFg4o4GA-w_Z"
+uri = "file://generated-artifacts/editor-retirement/verification-evidence.json"
+type = "unspecified"
+title = "Editor retirement — Verification evidence"
+description = "Public baseline, metadata, 216 isolated HTTP/parity checks and the unchanged historical test failure."
+logical_id = "9f8d88e9-f0ba-4515-aa9c-c19e80c12e8e"
+content_hash = "sha256:fb1523c3f18cc0a053e63d5d470a3a625d824efe236a75eda127b4ab6feb6988"
+size = 429002
+mtime_ms = 1796665933847
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/9f8d88e9-f0ba-4515-aa9c-c19e80c12e8e/dc56a0e1-3076-4516-84e1-91e08af9ad53"
+storage_version_token = "1796665960400477"
+content_type = "application/octet-stream"

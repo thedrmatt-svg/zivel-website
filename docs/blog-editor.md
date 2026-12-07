@@ -1,5 +1,13 @@
 # Private local-blog editor
 
+> **Retired in the workspace by corporate authorization, December 7, 2026.**
+> The private interface and Clerk integration below are historical documentation,
+> not current setup instructions. Do not recreate these routes or configure new
+> editor credentials. Public database reading is retained; see
+> [editor retirement](editor-retirement.md) for the current architecture and
+> publication/cleanup boundary. The previous implementation is retained below
+> for audit history only.
+
 The editor is at `/admin/blog`. It uses Clerk sign-in and only grants access
 when a verified email matches `BLOG_EDITOR_EMAILS` (comma-separated). There is
 no first-user-is-admin rule. Public website pages do not mount Clerk.

@@ -106,7 +106,10 @@ errors = []
 payhip = []
 for path in sorted(paths):
     try:
-        with opener.open(urllib.request.Request(ORIGIN + path, headers={"User-Agent": "ZivelCorporateVerification/1.0"}), timeout=90) as response:
+        # Task 04 intentionally applies noindex to loopback/generated hosts.
+        # Send the canonical Host explicitly when checking the public policy
+        # through an isolated localhost connection.
+        with opener.open(urllib.request.Request(ORIGIN + path, headers={"User-Agent": "ZivelCorporateVerification/1.0", "Host": "www.zivel.com"}), timeout=90) as response:
             body = response.read().decode()
             assert response.status == 200
             headers = response.headers

@@ -14,14 +14,19 @@ pages and request an editor action that creates a draft only when selected.
 creation action, leave local intro/closing empty, and populate studio contact
 fields only from existing verified location data.
 
-Keep private-editor authentication isolated from public website routes.
+Corporate and franchisees do not use the private editor. Corporate manages
+website content directly through Replit. The unused private editor and its
+exclusive Clerk integration are approved for retirement, but public database
+article reading and all database records must remain.
 
-**Why:** The public site already has carefully scoped locale metadata,
-tracking, and cookie consent, and is deployed externally by the user.
-Editor authentication must not gate visitors or alter those public behaviors.
+**Why:** Corporate explicitly confirmed that the browser editor is not part of
+current operations. Production database contents have not been independently
+verified, so unused authoring functionality does not establish that all
+database-backed published content can be retired.
 
-**How to apply:** Restrict auth providers/middleware to private editor/API
-routes. Treat external-host production auth/database configuration as a
-separate manual release requirement, not something Replit preview setup
-automatically provides. Preserve Brecksville's no-blog restriction and the
-external Belmont/Palm Coast redirects.
+**How to apply:** Do not recreate the private editor or Clerk setup without new
+approval. Complete retirement of database-backed publishing requires a separate
+corporate decision after production inventory. Preserve shared article
+formatting, Brecksville's no-blog restriction and external Belmont/Palm Coast
+redirects. Do not remove hosting environment variables until separately
+authorized after successful publication and verification.
