@@ -420,3 +420,31 @@ mtime_ms = 1796572462770
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/01201f50-6e14-47c6-be44-c00a27249068/4b228b7d-bb68-48c5-9d1c-f033783b2967"
 storage_version_token = "1796572472181146"
 content_type = "text/html"
+
+[[outputs]]
+id = "T6M5qH806oyFOPW8QhhZE"
+uri = "file://generated-artifacts/indexing-safeguards/final-indexing-safeguards-report.html"
+type = "html"
+title = "Final indexing safeguards — review report"
+description = "Implementation, modified files, 23-scenario matrix, 47 passing tests, two clean builds, Vercel settings, limitations and post-publication checklist."
+logical_id = "8ce13eec-9a20-4629-9bff-843d07737f76"
+content_hash = "sha256:6afec28d807273176e73d1a1b495964c263dae9d1a3111ff34e937f9c785e272"
+size = 115885
+mtime_ms = 1796661335100
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/8ce13eec-9a20-4629-9bff-843d07737f76/3b068e26-8f7b-451d-ad2c-e4e79783ec9c"
+storage_version_token = "1796661359161391"
+content_type = "text/html"
+
+[[outputs]]
+id = "GyVQOcwzziVJRtwu2fdRW"
+uri = "file://generated-artifacts/indexing-safeguards/environment-matrix.csv"
+type = "table"
+title = "Indexing environment matrix"
+description = "Detailed deployment and hostname scenarios, indexing outcomes and test evidence."
+logical_id = "2e1bd0c7-6c70-4b2a-992a-e24677b082b5"
+content_hash = "sha256:4666e8e1b2139b5ecff0f09bf76c446aac817cf6f086de523de48714cb897332"
+size = 7585
+mtime_ms = 1796661335091
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/2e1bd0c7-6c70-4b2a-992a-e24677b082b5/52746798-8f11-4e8a-8250-cd7551147eb5"
+storage_version_token = "1796661359762903"
+content_type = "text/csv"

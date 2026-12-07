@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { isPublicProduction } from "./src/lib/indexing-policy";
+import {
+  assertProductionIndexingConfiguration,
+  isPublicProduction,
+  PUBLIC_INDEXING_HOST_PATTERN,
+} from "./src/lib/indexing-policy";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const isDevelopment = process.env.NODE_ENV === "development";
+assertProductionIndexingConfiguration();
 
 const nextConfig: NextConfig = {
   async headers() {
@@ -40,14 +45,20 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Vercel routes verified custom domains before Next.js. Match its
+        // actual Host, never x-forwarded-host, Forwarded, Origin or query input.
+        // In an unauthorized environment the rule applies to every host.
+        // In authorized production it applies to every NON-canonical host,
+        // including generated *.vercel.app deployment/branch/project URLs.
+        source: "/:path*",
+        ...(isPublicProduction() ? {
+          missing: [{ type: "host" as const, value: PUBLIC_INDEXING_HOST_PATTERN }],
+        } : {}),
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/:path*",
         headers: [
-          // Independent of production page metadata; also covers static assets
-          // and production-mode Vercel preview deployments.
-          ...(!isPublicProduction() ? [{
-            key: "X-Robots-Tag",
-            value: "noindex, nofollow",
-          }] : []),
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains",
