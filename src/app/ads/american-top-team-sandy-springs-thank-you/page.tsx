@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Request Received | Zivel × American Top Team Sandy Springs",
-  description: "Your Zivel recovery information request has been received.",
+  title: "Request Received | Zivel Buckhead Fighter Recovery",
+  description: "Your Zivel Buckhead fighter recovery information request has been received.",
   robots: { index: false, follow: false },
 };
 

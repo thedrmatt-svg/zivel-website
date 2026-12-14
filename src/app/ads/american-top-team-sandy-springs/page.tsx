@@ -5,8 +5,8 @@ import AdsLeadForm from "../_shared/AdsLeadForm";
 import FighterRecoveryFaq from "./FighterRecoveryFaq";
 
 export const metadata: Metadata = {
-  title: "Recovery Built for the Work | Zivel × American Top Team Sandy Springs",
-  description: "Performance recovery for the people who train at American Top Team Sandy Springs.",
+  title: "Recovery Built for the Work | Zivel Buckhead Fighter Recovery",
+  description: "Performance recovery for fighters at Zivel Buckhead.",
   robots: { index: false, follow: false },
 };
 
