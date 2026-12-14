@@ -6,7 +6,7 @@ export const BRIARGATE_HOLIDAY_OFFERS: readonly HolidayOffer[] = [
   {
     id: "briargate-recovery-special",
     title: "Recovery Special",
-    description: "Day Pass - 3 Services",
+    description: "Day Pass - 4 Services",
     price: "$59",
     purchaseUrl: "https://app.clubready.com/JoinUs/15196/647159",
     image: getLocationServiceImage("briargate", "red-light-therapy"),
