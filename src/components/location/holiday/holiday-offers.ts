@@ -371,7 +371,7 @@ export function getHolidayPricingOffers(stateSlug: string, citySlug: string): re
         title: "5 Pack Body Contouring",
         price: undefined,
         description: "50% OFF",
-        additionalDescription: "use code blackfriday at checkout",
+        additionalDescription: "use code holiday at checkout",
         imageAlt: "Cryo slimming treatment at Zivel Riverton",
         purchaseUrl: "https://app.clubready.com/JoinUs/14841/644442",
       } : {}),

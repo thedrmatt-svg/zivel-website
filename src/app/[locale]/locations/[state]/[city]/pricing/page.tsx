@@ -245,7 +245,7 @@ export default async function LocationPricingPage({
               : { 0: "Gift Cards", 3: "Service Specials", [holidayMembershipStart]: "Membership Specials" }
             : undefined}
           groupDescriptions={groupedHolidayPricing && !(state === "kentucky" && city === "newport")
-            ? { [holidayMembershipStart]: '50% Off Membership 1st Month: Code "blackfriday" at checkout' } : undefined}
+            ? { [holidayMembershipStart]: '50% Off Membership 1st Month: Code "holiday" at checkout' } : undefined}
         />
       ) : (
       <ScrollReveal variant="fade-up" delay={80}>
