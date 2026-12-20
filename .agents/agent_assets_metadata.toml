@@ -546,3 +546,31 @@ mtime_ms = 1796672041458
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/fc97bcef-4821-400f-b122-02773bdc8dce/a25ee354-2135-45a7-8d35-d67259d4ad87"
 storage_version_token = "1796672078157095"
 content_type = "text/csv"
+
+[[outputs]]
+id = "aSOgl3geXmxOKzTYfJn61"
+uri = "file://generated-artifacts/seo-audit/production-url-inventory.csv"
+type = "table"
+title = "Zivel Production URL Inventory (365 Routes)"
+description = "Complete exportable inventory of all 340 production sitemap URLs plus 25 non-indexed/unlisted routes with page type, intended indexability, canonical, HTTP status, robots directives, and internal linking notes."
+logical_id = "88eefe6a-5e07-4597-ba2d-ac82d50cfc14"
+content_hash = "sha256:8b2e58b0115ba541e8e93b1701209ab97de31620fd8fb5a357c2a3751aed484e"
+size = 119752
+mtime_ms = 1797807186477
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/88eefe6a-5e07-4597-ba2d-ac82d50cfc14/ba4b2d6b-2dd5-4dea-8152-1191303a3d08"
+storage_version_token = "1797807195736902"
+content_type = "text/csv"
+
+[[outputs]]
+id = "A24nEIQal3RsbxUW88j6a"
+uri = "file://generated-artifacts/seo-audit/location-issue-matrix.csv"
+type = "table"
+title = "Zivel Location-by-Location Issue Matrix (19 Studios)"
+description = "Audit matrix across all 19 Zivel franchise locations covering H1 status, local service pages, sitemap completeness, indexability, geo coordinates, structured data, internal linking, tracking, and performance."
+logical_id = "7cbe5a92-3f69-473d-805f-7bb1f7b4263f"
+content_hash = "sha256:f7575bbbfaae24125c2804307b481884259354fbcde2b93faf151c5f3d740475"
+size = 8666
+mtime_ms = 1797807186481
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:ba8ee83f-a41c-4dac-8dfd-4ad41b4d9c43/7cbe5a92-3f69-473d-805f-7bb1f7b4263f/63b814aa-bfdb-4199-a245-675c50bd8b3c"
+storage_version_token = "1797807196390223"
+content_type = "text/csv"
