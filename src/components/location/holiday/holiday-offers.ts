@@ -166,7 +166,7 @@ export const RIVERTON_HOLIDAY_OFFERS: readonly HolidayOffer[] =
   BUCKHEAD_HOLIDAY_OFFERS.map((offer, index): HolidayOffer => ({
     ...offer,
     ...(index === 0 ? {
-      title: "Black Friday Great Eight",
+      title: "Holiday Great Eight",
       description: "8 Recovery Services",
     } : {}),
     id: offer.id.replace("buckhead", "riverton"),
