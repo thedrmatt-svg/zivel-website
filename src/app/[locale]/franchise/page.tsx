@@ -75,7 +75,8 @@ const jsonLd = {
 const STATS = [
   { value: "19", label: "Locations Nationwide" },
   { value: "1,500+", label: "5-Star Reviews" },
-  { value: "100,000+", label: "Services Delivered" },
+  { value: "400,000+", label: "Services Delivered" },
+  { value: "20,000+", label: "People Helped" },
   { value: "2018", label: "Founded" },
 ];
 
@@ -274,9 +275,9 @@ export default function FranchisePage() {
           </ScrollReveal>
 
           <ScrollReveal variant="fade-up" delay={400}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-px bg-white/10 rounded-2xl overflow-hidden max-w-5xl mx-auto">
               {STATS.map((s) => (
-                <div key={s.label} className="bg-black/40 backdrop-blur-sm px-6 py-6 text-center">
+                <div key={s.label} className="bg-black/40 backdrop-blur-sm px-3 py-6 text-center last:col-span-2 md:last:col-span-1">
                   <p className="text-3xl md:text-4xl font-serif font-light text-[var(--zivel-gold)] leading-none mb-2">
                     {s.value}
                   </p>
