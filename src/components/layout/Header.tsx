@@ -7,6 +7,7 @@ import { useMemo, useState, useEffect, useRef, type MouseEvent } from "react";
 import { services } from "@/lib/data/services";
 import { pathways } from "@/lib/data/pathways";
 import type { getLocationNav } from "@/lib/data/locationNav";
+import { getBlogHref } from "@/lib/blog-href";
 import { isBrecksvilleLocationPath } from "@/lib/location-availability";
 import { getHeaderBookingAction, type LocationBookingActions } from "@/lib/location-booking";
 
@@ -26,6 +27,7 @@ export default function Header({
   const bookingAction = getHeaderBookingAction(pathname, bookingActions);
   const isBrecksville = isBrecksvilleLocationPath(pathname);
   const bookingDisabled = isBrecksville;
+  const blogHref = getBlogHref(pathname, LOCATIONS_NAV.studioBlogs);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileLocationsOpen, setMobileLocationsOpen] = useState(false);
@@ -226,7 +228,7 @@ export default function Header({
             <Link href="/science" className={`${navLinkClass} ${isActive("/science") ? "text-[var(--zivel-gold)]" : ""}`}>
               Science
             </Link>
-            {!isBrecksville && <Link href="/blog" className={`${navLinkClass} ${isActive("/blog") ? "text-[var(--zivel-gold)]" : ""}`}>
+            {!isBrecksville && <Link href={blogHref} className={`${navLinkClass} ${isActive(blogHref) ? "text-[var(--zivel-gold)]" : ""}`}>
               Blog
             </Link>}
             <Link href="/press" className={`${navLinkClass} ${isActive("/press") ? "text-[var(--zivel-gold)]" : ""}`}>
@@ -383,7 +385,7 @@ export default function Header({
                 Science
               </Link>
               {!isBrecksville && <Link
-                href="/blog"
+                href={blogHref}
                 className="block px-3 py-3 text-sm font-medium tracking-wide uppercase text-white hover:text-[var(--zivel-gold)] transition-colors"
                 onClick={() => setMobileOpen(false)}
               >

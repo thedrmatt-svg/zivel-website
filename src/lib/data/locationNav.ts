@@ -1,4 +1,5 @@
 import { locations } from "@/lib/data/locations";
+import { getLocationBlogPosts } from "@/lib/data/locationBlog";
 import type { Location } from "@/types/location";
 
 export type LocationNavCity = { label: string; href: string };
@@ -19,6 +20,11 @@ function titleCase(slug: string) {
 export function getLocationFinderCity(location: Location): string {
   if (location.stateSlug === "georgia" && location.citySlug === "windermere") return "Cumming";
   return location.city ?? titleCase(location.citySlug);
+}
+
+/** Studio paths that have their own blog page. */
+export function getStudioBlogPaths(): string[] {
+  return locations.filter((loc) => getLocationBlogPosts(loc.citySlug).length > 0).map(getLocationHref);
 }
 
 export function getLocationNav(options?: { featuredCount?: number }) {
@@ -49,5 +55,5 @@ export function getLocationNav(options?: { featuredCount?: number }) {
       } as LocationNavFeatured;
     });
 
-  return { cities, featured };
+  return { cities, featured, studioBlogs: getStudioBlogPaths() };
 }

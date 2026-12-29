@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import HideForBrecksville from "@/components/location/HideForBrecksville";
+import BlogLink from "@/components/layout/BlogLink";
+import { getStudioBlogPaths } from "@/lib/data/locationNav";
 
 export default function Footer() {
   return (
@@ -59,9 +61,7 @@ export default function Footer() {
                 </Link>
               </li>
               <HideForBrecksville><li>
-                <Link className="hover:text-[var(--zivel-gold)] transition-colors duration-300" href="/blog">
-                  Blog
-                </Link>
+                <BlogLink className="hover:text-[var(--zivel-gold)] transition-colors duration-300" studioBlogs={getStudioBlogPaths()} />
               </li></HideForBrecksville>
               <li>
                 <Link className="hover:text-[var(--zivel-gold)] transition-colors duration-300" href="/press">
