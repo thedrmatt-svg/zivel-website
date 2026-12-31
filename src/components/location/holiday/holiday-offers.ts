@@ -212,12 +212,12 @@ export const BENTONVILLE_HOLIDAY_OFFERS: readonly HolidayOffer[] =
 // Parker-specific offer details and owner-supplied checkout destinations.
 const PARKER_RECOVERY_PACK: HolidayOffer = {
   id: "parker-recovery-pack",
-  title: "Recovery Pack",
-  price: "$179",
-  description: "10 Recovery Sessions",
+  title: "7-Day Recovery Pass",
+  price: "$129",
+  description: "8 Recovery Sessions",
   image: getLocationServiceImage("parker", "cryotherapy"),
   imageAlt: "Cryotherapy at Zivel Parker",
-  purchaseUrl: "https://app.clubready.com/JoinUs/15044/657188",
+  purchaseUrl: "https://app.clubready.com/JoinUs/15044/659436",
   action: "Buy Now",
 };
 
@@ -226,7 +226,7 @@ export const PARKER_HOLIDAY_OFFERS: readonly HolidayOffer[] =
     ...offer,
     id: offer.id.replace("buckhead", "parker"),
     ...(index === 0 ? {
-      title: "BOGO DAY PASS",
+      title: "DAY PASS",
       description: "3 Recovery Services/Day Pass",
       price: "$69",
     } : {}),
@@ -234,7 +234,7 @@ export const PARKER_HOLIDAY_OFFERS: readonly HolidayOffer[] =
       : offer.image,
     imageAlt: offer.imageAlt.replace("Zivel Buckhead", "Zivel Parker"),
     purchaseUrl: index === 2 ? "/locations/colorado/parker/pricing"
-      : "https://app.clubready.com/JoinUs/15044/656923",
+      : "https://app.clubready.com/JoinUs/15044/646659",
   }));
 
 export function getHolidayPricingOffers(stateSlug: string, citySlug: string): readonly HolidayOffer[] {

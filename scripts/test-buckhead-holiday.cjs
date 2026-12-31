@@ -1075,10 +1075,10 @@ test("Parker shows approved custom holiday offers and checkout links while prese
   for (const getter of ["getHolidayOffers", "getHolidayPricingOffers"]) {
     const expected = fields(data[getter]("georgia", "buckhead"));
     expected[getter === "getHolidayOffers" ? 0 : 3] = {
-      title: "BOGO DAY PASS", price: "$69", description: "3 Recovery Services/Day Pass", action: "Buy Now",
+      title: "DAY PASS", price: "$69", description: "3 Recovery Services/Day Pass", action: "Buy Now",
     };
     const recoveryPack = {
-      title: "Recovery Pack", price: "$179", description: "10 Recovery Sessions", action: "Buy Now",
+      title: "7-Day Recovery Pass", price: "$129", description: "8 Recovery Sessions", action: "Buy Now",
     };
     if (getter === "getHolidayOffers") expected[1] = recoveryPack;
     if (getter === "getHolidayPricingOffers") {
@@ -1111,21 +1111,21 @@ test("Parker shows approved custom holiday offers and checkout links while prese
     assert(!offers.text.includes("BOGO SOOTHE"));
     assert(!links(page).includes("https://app.clubready.com/JoinUs/15044/656928"));
     const pack = cards[file === mainFile ? 1 : 4];
-    assert.equal(pack.querySelector("h2").text, "Recovery Pack");
+    assert.equal(pack.querySelector("h2").text, "7-Day Recovery Pass");
     assert(!offers.text.includes("Double Chin"));
-    assert.equal(pack.querySelector(".price").text, "$179");
-    assert.equal(pack.querySelector(".description").text, "10 Recovery Sessions");
+    assert.equal(pack.querySelector(".price").text, "$129");
+    assert.equal(pack.querySelector(".description").text, "8 Recovery Sessions");
     assert.equal(pack.querySelector("img").getAttribute("src"),
       r.source("src/lib/data/location-service-images").getLocationServiceImage("parker", "cryotherapy"));
     assert.equal(pack.querySelector("a").getAttribute("href"),
-      "https://app.clubready.com/JoinUs/15044/657188");
+      "https://app.clubready.com/JoinUs/15044/659436");
     assert(pack.querySelector("a").text.includes("Buy Now"));
     const recovery = cards[file === mainFile ? 0 : 3];
-    assert.equal(recovery.querySelector("h2").text, "BOGO DAY PASS");
+    assert.equal(recovery.querySelector("h2").text, "DAY PASS");
     assert.equal(recovery.querySelector(".price").text, "$69");
     assert.equal(recovery.querySelector(".description").text, "3 Recovery Services/Day Pass");
     assert.equal(recovery.querySelector("a").getAttribute("href"),
-      "https://app.clubready.com/JoinUs/15044/656923");
+      "https://app.clubready.com/JoinUs/15044/646659");
     assert(!offers.text.includes("6 Pack Recovery"));
     assert.equal(recovery.querySelector("img").getAttribute("src"),
       r.source("src/lib/data/location-service-images").getLocationServiceImage("parker", "red-light-therapy"));
