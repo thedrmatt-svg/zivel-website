@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 const SITE_URL = "https://www.zivel.com";
 
@@ -255,9 +256,9 @@ export default function PrivacyPolicyPage() {
           <div>Attn: Privacy Officer</div>
           <div>
             Please contact your{" "}
-            <a className="text-gold underline" href="/locations">
+            <Link className="text-gold underline" href="/locations">
               local Zivel studio
-            </a>{" "}
+            </Link>{" "}
             by email or phone.
           </div>
         </div>
