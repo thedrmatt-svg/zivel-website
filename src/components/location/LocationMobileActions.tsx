@@ -1,5 +1,6 @@
 "use client";
 
+import { locationButtonClass } from "@/components/location/location-button";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { LocationEnhancementCopy } from "@/lib/location-enhancement-copy";
@@ -117,7 +118,8 @@ export default function LocationMobileActions({ basePath, bookingUrl, phone, map
       <div className="mx-auto grid max-w-6xl gap-2" style={{ gridTemplateColumns: `repeat(${actions.length}, minmax(0, 1fr))` }}>
         {actions.map(action => <a key={action.label} href={action.href}
           target={action.external ? "_blank" : undefined} rel={action.external ? "noopener noreferrer" : undefined}
-          className={`flex min-h-11 items-center justify-center rounded-full px-2 py-3 text-center text-sm font-semibold ${action.primary ? "bg-[var(--zivel-gold)] text-black" : "border border-white/30 text-white"}`}>
+          className={action.primary && !basePath.endsWith("/brecksville") ? `${locationButtonClass} !min-w-0 min-h-11 text-center`
+            : `flex min-h-11 items-center justify-center rounded-full px-2 py-3 text-center text-sm font-semibold ${action.primary ? "bg-[var(--zivel-gold)] text-black" : "border border-white/30 text-white"}`}>
           <span>{action.label}{serviceAction && action.primary && <span className="block text-xs font-normal">{serviceAction.phone}</span>}</span>
         </a>)}
       </div>

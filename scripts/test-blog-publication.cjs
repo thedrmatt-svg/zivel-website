@@ -20,6 +20,7 @@ function load(base) {
     .find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   assert.ok(filename, base);
   if (filename.endsWith(".json")) return require(filename);
+  if (filename.endsWith(".module.css")) return new Proxy({}, { get: (_, key) => key === "__esModule" ? false : String(key) });
   if (cache.has(filename)) return cache.get(filename).exports;
   const mod = new Module(filename, module);
   mod.paths = Module._nodeModulePaths(path.dirname(filename));

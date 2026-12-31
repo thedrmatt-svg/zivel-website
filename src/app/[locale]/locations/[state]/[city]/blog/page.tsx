@@ -1,4 +1,5 @@
 import { serializeJsonLd } from "@/lib/structured-data";
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import { getLocationByPath } from "@/lib/data/locations";
 import { getLocationCity } from "@/lib/location-presentation";
@@ -433,11 +434,11 @@ export default async function LocationBlogPage({
                 href={cfg.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="zv-btn-luxury zv-btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium tracking-wider uppercase"
+                className={locationButtonClass}
               >
                 Book Now — {cfg.cityName}
                 <svg
-                  className="w-4 h-4"
+                  className={locationButtonClass}
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={2}

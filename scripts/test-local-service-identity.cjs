@@ -32,6 +32,7 @@ function loadLocal(base) {
   assert.ok(filename, `Cannot resolve ${base}`);
   if (cache.has(filename)) return cache.get(filename).exports;
   if (filename.endsWith(".json")) return require(filename);
+  if (filename.endsWith(".module.css")) return new Proxy({}, { get: (_, key) => key === "__esModule" ? false : String(key) });
 
   const compiled = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
     compilerOptions: {

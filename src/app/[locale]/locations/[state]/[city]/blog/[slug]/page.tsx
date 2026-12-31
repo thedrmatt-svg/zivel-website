@@ -1,4 +1,6 @@
 import { serializeJsonLd } from "@/lib/structured-data";
+import { isBrecksvilleLocation } from "@/lib/location-availability";
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import { getLocationByPath } from "@/lib/data/locations";
 import { getLocationCity } from "@/lib/location-presentation";
@@ -415,7 +417,7 @@ export default async function LocationBlogPostPage({ params }: PageProps) {
                   href={bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="zv-btn-luxury zv-btn-gold"
+                  className={locationButtonClass}
                 >
                   Book a Session
                 </LocationBookingLink>
@@ -427,7 +429,7 @@ export default async function LocationBlogPostPage({ params }: PageProps) {
                 </Link>
                 <Link
                   href={`/locations/${state}/${city}/blog`}
-                  className="zv-btn-luxury zv-btn-outline"
+                  className={isBrecksvilleLocation(state, city) ? "zv-btn-luxury zv-btn-outline" : locationButtonClass}
                 >
                   More from the Blog
                 </Link>

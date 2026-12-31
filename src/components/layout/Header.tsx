@@ -1,5 +1,6 @@
 "use client";
 
+import { locationButtonClass } from "@/components/location/location-button";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,6 +26,8 @@ export default function Header({
   const currentPathname = usePathname();
   const pathname = pathnameOverride ?? currentPathname;
   const bookingAction = getHeaderBookingAction(pathname, bookingActions);
+  // Studio pages use the studio button style; the rest of the site is unchanged.
+  const onStudioPage = /\/locations\/[^/]+\/(?!brecksville(?:\/|$))[^/]+/.test(pathname);
   const isBrecksville = isBrecksvilleLocationPath(pathname);
   const bookingDisabled = isBrecksville;
   const blogHref = getBlogHref(pathname, LOCATIONS_NAV.studioBlogs);
@@ -249,7 +252,7 @@ export default function Header({
                 href={bookingAction.href}
                 target={bookingAction.external ? "_blank" : undefined}
                 rel={bookingAction.external ? "noopener noreferrer" : undefined}
-                className="rounded-none bg-[var(--zivel-gold)] px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-black hover:bg-[var(--zivel-gold-light)] transition-all duration-300"
+                className={onStudioPage ? `${locationButtonClass} !min-h-0 !min-w-0 !px-4 !py-2 whitespace-nowrap` : "rounded-none bg-[var(--zivel-gold)] px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-black hover:bg-[var(--zivel-gold-light)] transition-all duration-300"}
               >
                 {bookingAction.label}
               </a>}
@@ -420,7 +423,7 @@ export default function Header({
                   href={bookingAction.href}
                   target={bookingAction.external ? "_blank" : undefined}
                   rel={bookingAction.external ? "noopener noreferrer" : undefined}
-                  className="bg-[var(--zivel-gold)] px-4 py-3 text-xs font-medium tracking-wider uppercase text-black text-center hover:bg-[var(--zivel-gold-light)] transition-all duration-300"
+                  className={onStudioPage ? locationButtonClass : "bg-[var(--zivel-gold)] px-4 py-3 text-xs font-medium tracking-wider uppercase text-black text-center hover:bg-[var(--zivel-gold-light)] transition-all duration-300"}
                   onClick={() => setMobileOpen(false)}
                 >
                   {bookingAction.label}

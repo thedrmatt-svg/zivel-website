@@ -1,4 +1,6 @@
 import { serializeJsonLd } from "@/lib/structured-data";
+import { isBrecksvilleLocation } from "@/lib/location-availability";
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import { getLocationCity, getPriorityLocationServices, hasUnavailableServiceMention } from "@/lib/location-presentation";
 import { getLocationBookingHref } from "@/lib/location-booking";
@@ -137,7 +139,7 @@ export default async function LocationPathwaysPage({
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-8 py-3.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                className={locationButtonClass}
               >
                 Book a Session →
               </LocationBookingLink>
@@ -238,7 +240,7 @@ export default async function LocationPathwaysPage({
                       <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-black/[0.07]">
                         <Link
                           href={`/pathways/${pathway.slug}`}
-                          className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--zivel-gold)] px-5 py-2.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                          className={isBrecksvilleLocation(state, city) ? "flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--zivel-gold)] px-5 py-2.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]" : `${locationButtonClass} flex-1`}
                         >
                           Learn More →
                         </Link>
@@ -321,13 +323,13 @@ export default async function LocationPathwaysPage({
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-8 py-3.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                className={locationButtonClass}
               >
                 Book a Session →
               </LocationBookingLink>
               <Link
                 href="/pathways"
-                className="inline-flex items-center gap-2 rounded-full border border-black/20 px-8 py-3.5 text-sm font-semibold tracking-wide text-black/70 transition-all duration-200 hover:border-[var(--zivel-gold-dark)] hover:text-[var(--zivel-gold-dark)]"
+                className={isBrecksvilleLocation(state, city) ? "inline-flex items-center gap-2 rounded-full border border-black/20 px-8 py-3.5 text-sm font-semibold tracking-wide text-black/70 transition-all duration-200 hover:border-[var(--zivel-gold-dark)] hover:text-[var(--zivel-gold-dark)]" : locationButtonClass}
               >
                 View All Pathways
               </Link>

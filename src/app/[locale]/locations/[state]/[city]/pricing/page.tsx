@@ -1,4 +1,5 @@
 import { serializeJsonLd } from "@/lib/structured-data";
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import { getLocationCity, getLocationDisplayPrices, getPriorityLocationServices, hasUnavailableServiceMention } from "@/lib/location-presentation";
 import { getLocationBookingHref } from "@/lib/location-booking";
@@ -270,7 +271,7 @@ export default async function LocationPricingPage({
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-6 py-2.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                className={locationButtonClass}
               >
                 Book a Session
               </LocationBookingLink>
@@ -691,7 +692,7 @@ export default async function LocationPricingPage({
                           href={bookingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-6 py-2.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                          className={locationButtonClass}
                         >
                           Book a Session
                         </LocationBookingLink>
@@ -747,7 +748,7 @@ export default async function LocationPricingPage({
                       href={bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-8 py-3.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                      className={locationButtonClass}
                     >
                       Book Appointment
                     </LocationBookingLink>

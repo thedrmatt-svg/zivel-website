@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { locationButtonClass } from "@/components/location/location-button";
 import { getLocationBusinessLabel, getLocationCity, getLocationAltText, getAccurateLocalStackCopy } from "@/lib/location-presentation";
 import { getLocationBookingHref } from "@/lib/location-booking";
 import { phoneHref } from "@/lib/contact-links";
@@ -1535,7 +1536,7 @@ export default async function LocalServicePage({ params }: Props) {
                 href={bookingUrl}
                 target={comingSoon || contactScheduling ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="zv-btn-luxury zv-btn-gold"
+                className={locationButtonClass}
               >
                 {local.bookingCtaLabel}
               </LocationBookingLink>
@@ -1731,7 +1732,7 @@ export default async function LocalServicePage({ params }: Props) {
                       href={bookingUrl}
                       target={comingSoon || contactScheduling ? undefined : "_blank"}
                       rel="noopener noreferrer"
-                      className="zv-btn-luxury zv-btn-gold text-sm px-5 py-2"
+                      className={locationButtonClass}
                       aria-label={contactScheduling ? `${scheduling.label}: ${s.name}` : comingSoon ? `Contact ${location.name} for ${s.name} updates` : `Book your ${s.name} session`}
                     >
                       {contactScheduling ? scheduling.label : comingSoon ? "Contact for Updates" : "Book Now"}
@@ -1768,10 +1769,10 @@ export default async function LocalServicePage({ params }: Props) {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap gap-4">
-            <Link href="/pathways/recovery-pain-support" className="zv-btn-luxury zv-btn-outline text-sm">
+            <Link href="/pathways/recovery-pain-support" className={isBrecksvilleLocation(state, city) ? "zv-btn-luxury zv-btn-outline text-sm" : locationButtonClass}>
               Recovery Pathways
             </Link>
-            <Link href="/pathways/performance-athletic-optimization" className="zv-btn-luxury zv-btn-outline text-sm">
+            <Link href="/pathways/performance-athletic-optimization" className={isBrecksvilleLocation(state, city) ? "zv-btn-luxury zv-btn-outline text-sm" : locationButtonClass}>
               Performance Pathways
             </Link>
           </div>
@@ -1961,7 +1962,7 @@ export default async function LocalServicePage({ params }: Props) {
                 href={bookingUrl}
                 target={comingSoon || contactScheduling ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="zv-btn-luxury zv-btn-gold"
+                className={locationButtonClass}
               >
                 {local.bookingCtaLabel}
               </LocationBookingLink>

@@ -1,4 +1,5 @@
 import { serializeJsonLd } from "@/lib/structured-data";
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { phoneHref } from "@/lib/contact-links";
@@ -305,9 +306,9 @@ export default async function LocationPage({
 
   const locationFaqItems = buildLocationFaqs(location, { cityName, groupedHours, bookingUrl, locale });
   let sectionParity = 0;
-  // Parker's Pathways and Blog buttons match its Book Now button.
-  const sectionButtonClass = keepHolidayInfo
-    ? `${holidayStyles.bookButton} gap-2`
+  // Brecksville is exiting the brand and keeps its existing buttons.
+  const sectionButtonClass = enhancements
+    ? locationButtonClass
     : "zv-btn-luxury zv-btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium tracking-wider uppercase";
 
   return (
@@ -403,7 +404,7 @@ export default async function LocationPage({
               {presentation.neighborhoodLine && <p className="mt-4 text-base text-white/70 leading-relaxed max-w-2xl">{presentation.neighborhoodLine}</p>}
 
               <div className="flex flex-wrap gap-4 pt-6 zv-hero-animate-4" data-location-hero-actions={enhancements ? "" : undefined}>
-                {bookingAction && <LocationBookingLink state={state} city={city} href={bookingUrl} target={bookingAction.external ? "_blank" : undefined} rel={bookingAction.external ? "noopener noreferrer" : undefined} className="zv-btn-luxury zv-btn-gold">
+                {bookingAction && <LocationBookingLink state={state} city={city} href={bookingUrl} target={bookingAction.external ? "_blank" : undefined} rel={bookingAction.external ? "noopener noreferrer" : undefined} className={locationButtonClass}>
                   {bookingAction.label}
                 </LocationBookingLink>}
                 <Link href="/services" className="zv-btn-luxury zv-btn-outline">
@@ -1575,7 +1576,7 @@ export default async function LocationPage({
           <ScrollReveal variant="fade-up" delay={100}>
             <div className="zv-luxury-card rounded-2xl p-10">
               {location.booking?.locationId ? (
-                <BookingWidget bookingUrl={bookingUrl} />
+                <BookingWidget bookingUrl={bookingUrl} buttonClassName={locationButtonClass} />
               ) : location.contact?.phone ? (
                 <p className="text-black/60 text-lg">
                   Booking coming soon. Call{" "}
@@ -1688,7 +1689,7 @@ export default async function LocationPage({
                 <div className="text-center max-w-3xl mx-auto space-y-6">
                   <h2 className="font-serif text-5xl md:text-6xl font-light tracking-tight">{location.finalCTA.headline}</h2>
                   <div className="mt-8">
-                    <LocationBookingLink state={state} city={city} href={bookingUrl} target="_blank" rel="noopener noreferrer" className="zv-btn-luxury zv-btn-gold">
+                    <LocationBookingLink state={state} city={city} href={bookingUrl} target="_blank" rel="noopener noreferrer" className={locationButtonClass}>
                       Book Your Visit
                     </LocationBookingLink>
                   </div>
