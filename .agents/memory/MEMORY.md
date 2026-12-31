@@ -24,3 +24,4 @@
 - [Red-light pilot boundaries](red-light-pilot-scope.md) — Buckhead preview approval excludes pushing, publishing, live transactions and automatic rollout to other studios.
 - [Location audit boundaries](location-audit-boundaries.md) — preserve founder-owned frequency guidance; resolve owner/Google conflicts explicitly; memberships remain location-specific.
 - [Indexing release boundary](indexing-release-boundary.md) — require a fresh production build after the indexing opt-in; preview artifact promotion can retain compiled noindex.
+- [Lint gate before pushing](pre-push-lint-gate.md) — preview and typecheck miss lint errors that fail the Vercel build; verify live after push.
