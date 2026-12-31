@@ -1,12 +1,12 @@
 import type { Location } from "@/types/location";
-import { getServiceScheduling } from "@/lib/service-scheduling";
+import { getLocationBookingHref } from "@/lib/location-booking";
 
 export type ServiceCardActions = { bookHref: string; buyHref: string };
 
 /**
  * Studios whose service cards show Book Now and Buy Now buttons. Add the
  * owner-supplied links per service. Until then, Book Now uses the studio's
- * existing booking (or phone) link and Buy Now opens its pricing page.
+ * booking link and Buy Now opens its pricing page.
  */
 const SERVICE_CARD_LINKS: Record<string, Record<string, Partial<ServiceCardActions>>> = {
   "colorado/parker": {},
@@ -17,7 +17,7 @@ export function getServiceCardActions(location: Location, slug: string): Service
   if (!links) return undefined;
   const pricing = `/locations/${location.stateSlug}/${location.citySlug}/pricing`;
   return {
-    bookHref: links[slug]?.bookHref ?? getServiceScheduling(location, slug).href ?? pricing,
+    bookHref: links[slug]?.bookHref ?? getLocationBookingHref(location),
     buyHref: links[slug]?.buyHref ?? pricing,
   };
 }

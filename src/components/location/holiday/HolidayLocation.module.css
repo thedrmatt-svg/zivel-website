@@ -341,6 +341,11 @@
   color: #85651f !important;
 }
 
+/* Consultation notice and its phone links sit on the light services surface. */
+.holidayMain .servicesSurface :global([data-service-scheduling]) :is(p, a) {
+  color: #35322d !important;
+}
+
 .holidayMain .trustBar {
   background:
     radial-gradient(ellipse at 48% 0%, rgba(29, 58, 87, .3), transparent 55%),
