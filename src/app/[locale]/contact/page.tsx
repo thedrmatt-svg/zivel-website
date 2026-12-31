@@ -14,7 +14,7 @@ export async function generateMetadata({
   const canonicalUrl = locale === "es" ? esUrl : enUrl;
   return {
     title: "Contact",
-    description: "Get in touch with Zivel. Find your local studio or reach out to our team.",
+    description: "Get in touch with Zivel. Find your local studio and contact them by email or phone.",
     alternates: {
       canonical: canonicalUrl,
       languages: { en: enUrl, es: esUrl, "x-default": enUrl },
@@ -30,18 +30,10 @@ export default function ContactPage() {
         Contact Us
       </h1>
       <span className="zv-gold-line mb-8 mx-auto" />
-      <p className="text-white/60 text-lg md:text-xl max-w-xl leading-relaxed mb-4">
-        A full contact page is on the way. For now, the best way to reach us
-        is through your local studio or via email.
+      <p className="text-white/60 text-lg md:text-xl max-w-xl leading-relaxed mb-12">
+        A full contact page is on the way. For now, please contact your local
+        studio by email or phone.
       </p>
-      <div className="mb-12">
-        <a
-          href="mailto:contact@zivel.com"
-          className="text-[var(--zivel-gold)] hover:underline text-lg font-medium"
-        >
-          contact@zivel.com
-        </a>
-      </div>
       <div className="flex flex-wrap justify-center gap-4">
         <Link href="/locations" className="zv-btn-luxury zv-btn-gold">
           Find Your Studio

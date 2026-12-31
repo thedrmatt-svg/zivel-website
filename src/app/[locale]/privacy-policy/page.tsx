@@ -254,10 +254,11 @@ export default function PrivacyPolicyPage() {
           <div>Zivel Franchise, LLC</div>
           <div>Attn: Privacy Officer</div>
           <div>
-            Email:{" "}
-            <a className="text-gold underline" href="mailto:contact@zivel.com">
-              contact@zivel.com
-            </a>
+            Please contact your{" "}
+            <a className="text-gold underline" href="/locations">
+              local Zivel studio
+            </a>{" "}
+            by email or phone.
           </div>
         </div>
       </section>
