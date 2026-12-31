@@ -364,7 +364,7 @@ export default async function LocationPage({
         {keepHolidayInfo ? (
           <HolidayLocationHero
             infoOnly
-            heroText={presentation.subhead}
+            heroText={`Recovery, Longevity & Anti-Aging Services in ${cityName}, ${location.state}`}
             location={location}
             bookingAction={bookingAction}
             mapsUrl={googleMapsUrl ?? null}
@@ -733,7 +733,7 @@ export default async function LocationPage({
 
       {/* ========== TRUST BAR ========== */}
       <section
-        className={holidayLocation ? `zv-bleed border-y border-white/10 ${holidayStyles.trustBar}` : "zv-bleed bg-[#0a0a0a] border-y border-white/10"}
+        className={holidayEnabled ? `zv-bleed border-y border-white/10 ${holidayStyles.trustBar}` : keepHolidayInfo ? "zv-bleed bg-black border-y border-white/10" : "zv-bleed bg-[#0a0a0a] border-y border-white/10"}
         style={{ position: "relative", width: "100vw", left: "50%", transform: "translateX(-50%)" }}
       >
         <div className="mx-auto max-w-6xl px-6 py-8">
