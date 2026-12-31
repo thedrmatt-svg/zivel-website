@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import buttonStyles from "./holiday/HolidayLocation.module.css";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import type { ServiceCardActions } from "@/lib/data/service-card-links";
@@ -49,10 +50,11 @@ export default function ServiceImageCard({
     ) : (
       children
     );
-  const buttonBase = "flex-1 whitespace-nowrap rounded-full border px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider transition-colors";
+  // Same gold style as the studio's main Book Now button.
+  const buttonClass = `${buttonStyles.bookButton} !min-w-0 flex-1 whitespace-nowrap`;
   const buttons = actions && [
-    { label: "Book Now", to: actions.bookHref, style: "border-[var(--zivel-gold)] bg-[var(--zivel-gold)] text-black hover:bg-[var(--zivel-gold-light)]" },
-    { label: "Buy Now", to: actions.buyHref, style: "border-[var(--zivel-gold)] bg-[#14110b] text-[var(--zivel-gold-light)] hover:bg-black" },
+    { label: "Book Now", to: actions.bookHref },
+    { label: "Buy Now", to: actions.buyHref },
   ];
 
   const image = (
@@ -127,8 +129,8 @@ export default function ServiceImageCard({
         )}
         {buttons && (
           <div className="mb-5 flex flex-wrap gap-3">
-            {buttons.map(({ label, to, style }) => {
-              const props = { className: `${buttonBase} ${style}`, "aria-label": `${label}: ${name}` };
+            {buttons.map(({ label, to }) => {
+              const props = { className: buttonClass, "aria-label": `${label}: ${name}` };
               return to.startsWith("/") ? (
                 <Link key={label} href={to} {...props}>{label}</Link>
               ) : (

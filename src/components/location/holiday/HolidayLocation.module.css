@@ -155,6 +155,7 @@
 }
 
 .bookButton:hover {
+  color: #171a20;
   transform: translateY(-1px);
   background: linear-gradient(110deg, #efc46b, #fff0b8 48%, #ecc167);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .54), 0 6px 18px rgba(0, 0, 0, .28);
