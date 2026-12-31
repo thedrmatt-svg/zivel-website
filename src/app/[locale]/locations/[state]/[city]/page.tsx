@@ -305,6 +305,10 @@ export default async function LocationPage({
 
   const locationFaqItems = buildLocationFaqs(location, { cityName, groupedHours, bookingUrl, locale });
   let sectionParity = 0;
+  // Parker's Pathways and Blog buttons match its Book Now button.
+  const sectionButtonClass = keepHolidayInfo
+    ? `${holidayStyles.bookButton} gap-2`
+    : "zv-btn-luxury zv-btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium tracking-wider uppercase";
 
   return (
     <>
@@ -1099,7 +1103,7 @@ export default async function LocationPage({
                 <div className="mt-10">
                   <Link
                     href={`/locations/${location.stateSlug}/${location.citySlug}/pathways`}
-                    className="zv-btn-luxury zv-btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium tracking-wider uppercase"
+                    className={sectionButtonClass}
                   >
                     Explore Local Pathways
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -1148,7 +1152,7 @@ export default async function LocationPage({
                 <div className="mt-10">
                   <Link
                     href={`/locations/${location.stateSlug}/${location.citySlug}/pathways`}
-                    className="zv-btn-luxury zv-btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium tracking-wider uppercase"
+                    className={sectionButtonClass}
                   >
                     Explore Local Pathways
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -1200,7 +1204,7 @@ export default async function LocationPage({
                     <div className="mt-10">
                       <Link
                         href={blog.href}
-                        className="zv-btn-luxury zv-btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-medium tracking-wider uppercase"
+                        className={sectionButtonClass}
                       >
                         Read the {cityName} Blog
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
