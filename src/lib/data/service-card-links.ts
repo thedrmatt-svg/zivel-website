@@ -9,7 +9,14 @@ export type ServiceCardActions = { bookHref: string; buyHref: string };
  * booking link and Buy Now opens its pricing page.
  */
 const SERVICE_CARD_LINKS: Record<string, Record<string, Partial<ServiceCardActions>>> = {
-  "colorado/parker": {},
+  "colorado/parker": {
+    "cryotherapy": { buyHref: "https://app.clubready.com/JoinUs/15044/659421" },
+    "infrared-sauna": { buyHref: "https://app.clubready.com/JoinUs/15044/659422" },
+    "red-light-therapy": { buyHref: "https://app.clubready.com/JoinUs/15044/659423" },
+    "dry-float": { buyHref: "https://app.clubready.com/JoinUs/15044/659424" },
+    "compression-therapy": { buyHref: "https://app.clubready.com/JoinUs/15044/659425" },
+    "oxygen-bar": { buyHref: "https://app.clubready.com/JoinUs/15044/659426" },
+  },
 };
 
 export function getServiceCardActions(location: Location, slug: string): ServiceCardActions | undefined {
