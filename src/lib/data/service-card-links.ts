@@ -19,6 +19,21 @@ const SERVICE_CARD_LINKS: Record<string, Record<string, Partial<ServiceCardActio
   },
 };
 
+const PREMIUM_SLUGS = ["cryo-slimming", "cryo-toning", "cryo-lift-facial", "cryo-soothe"];
+
+/** Studios with service cards split under the pricing page's two headings. */
+const GROUPED_STUDIOS = ["colorado/parker"];
+
+export function getServiceCardGroups<T extends { slug: string }>(location: Location, services: T[]) {
+  if (!GROUPED_STUDIOS.includes(`${location.stateSlug}/${location.citySlug}`)) {
+    return [{ label: undefined, tagline: undefined, services }];
+  }
+  return [
+    { label: "Recovery & Longevity Services", tagline: "Single Sessions", services: services.filter((s) => !PREMIUM_SLUGS.includes(s.slug)) },
+    { label: "Premium & Anti-Aging Services", tagline: "Aesthetics & Body", services: services.filter((s) => PREMIUM_SLUGS.includes(s.slug)) },
+  ].filter((group) => group.services.length > 0);
+}
+
 export function getServiceCardActions(location: Location, slug: string): ServiceCardActions | undefined {
   const links = SERVICE_CARD_LINKS[`${location.stateSlug}/${location.citySlug}`];
   if (!links) return undefined;

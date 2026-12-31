@@ -29,7 +29,7 @@ import PricingSection from "@/components/location/PricingSection";
 // import StoreSection from "@/components/location/StoreSection"; // hidden until ready
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ServiceImageCard from "@/components/location/ServiceImageCard";
-import { getServiceCardActions } from "@/lib/data/service-card-links";
+import { getServiceCardActions, getServiceCardGroups } from "@/lib/data/service-card-links";
 import ServiceSchedulingNotice from "@/components/location/ServiceSchedulingNotice";
 import CherryWidget from "@/components/widgets/CherryWidget";
 import { getLocationByPath, locations } from "@/lib/data/locations";
@@ -993,26 +993,36 @@ export default async function LocationPage({
               <p className="zv-tagline">What We Offer</p>
               <h2 className="mt-3 mb-14 font-serif text-4xl md:text-5xl font-light tracking-tight">Services Available</h2>
             </ScrollReveal>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {displayServices.map((s, idx) => (
-                <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className={getServiceCardActions(location, s.slug) ? "flex flex-col" : undefined}>
-                  <ServiceImageCard
-                    slug={s.slug}
-                    name={s.name}
-                    description={s.description}
-                    citySlug={location.citySlug}
-                    cityName={cityName}
-                    variant="light"
-                    localHref={getLocalServiceHref(location.stateSlug, location.citySlug, s.slug)}
-                    cardImage={s.cardImage}
-                    imageAlt={s.imageAlt ? getLocationAltText(location, s.imageAlt) : undefined}
-                    comingSoon={s.comingSoon}
-                    actions={getServiceCardActions(location, s.slug)}
-                  />
-                  <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
-                </ScrollReveal>
-              ))}
-            </div>
+            {getServiceCardGroups(location, displayServices).map((group, groupIndex) => (
+              <div key={group.label ?? "all"} className={groupIndex > 0 ? "mt-16" : undefined}>
+                {group.label && (
+                  <ScrollReveal variant="fade-up">
+                    <p className="zv-tagline">{group.tagline}</p>
+                    <h3 className="mt-3 mb-8 font-serif text-2xl md:text-3xl font-light tracking-tight">{group.label}</h3>
+                  </ScrollReveal>
+                )}
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {group.services.map((s, idx) => (
+                    <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className={getServiceCardActions(location, s.slug) ? "flex flex-col" : undefined}>
+                      <ServiceImageCard
+                        slug={s.slug}
+                        name={s.name}
+                        description={s.description}
+                        citySlug={location.citySlug}
+                        cityName={cityName}
+                        variant="light"
+                        localHref={getLocalServiceHref(location.stateSlug, location.citySlug, s.slug)}
+                        cardImage={s.cardImage}
+                        imageAlt={s.imageAlt ? getLocationAltText(location, s.imageAlt) : undefined}
+                        comingSoon={s.comingSoon}
+                        actions={getServiceCardActions(location, s.slug)}
+                      />
+                      <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       ) : (
@@ -1022,26 +1032,36 @@ export default async function LocationPage({
               <p className="zv-tagline">What We Offer</p>
               <h2 className="mt-3 mb-14 font-serif text-4xl md:text-5xl font-light tracking-tight">Services Available</h2>
             </ScrollReveal>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {displayServices.map((s, idx) => (
-                <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className={getServiceCardActions(location, s.slug) ? "flex flex-col" : undefined}>
-                  <ServiceImageCard
-                    slug={s.slug}
-                    name={s.name}
-                    description={s.description}
-                    citySlug={location.citySlug}
-                    cityName={cityName}
-                    variant="dark"
-                    localHref={getLocalServiceHref(location.stateSlug, location.citySlug, s.slug)}
-                    cardImage={s.cardImage}
-                    imageAlt={s.imageAlt ? getLocationAltText(location, s.imageAlt) : undefined}
-                    comingSoon={s.comingSoon}
-                    actions={getServiceCardActions(location, s.slug)}
-                  />
-                  <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
-                </ScrollReveal>
-              ))}
-            </div>
+            {getServiceCardGroups(location, displayServices).map((group, groupIndex) => (
+              <div key={group.label ?? "all"} className={groupIndex > 0 ? "mt-16" : undefined}>
+                {group.label && (
+                  <ScrollReveal variant="fade-up">
+                    <p className="zv-tagline">{group.tagline}</p>
+                    <h3 className="mt-3 mb-8 font-serif text-2xl md:text-3xl font-light tracking-tight">{group.label}</h3>
+                  </ScrollReveal>
+                )}
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {group.services.map((s, idx) => (
+                    <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className={getServiceCardActions(location, s.slug) ? "flex flex-col" : undefined}>
+                      <ServiceImageCard
+                        slug={s.slug}
+                        name={s.name}
+                        description={s.description}
+                        citySlug={location.citySlug}
+                        cityName={cityName}
+                        variant="dark"
+                        localHref={getLocalServiceHref(location.stateSlug, location.citySlug, s.slug)}
+                        cardImage={s.cardImage}
+                        imageAlt={s.imageAlt ? getLocationAltText(location, s.imageAlt) : undefined}
+                        comingSoon={s.comingSoon}
+                        actions={getServiceCardActions(location, s.slug)}
+                      />
+                      <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}
