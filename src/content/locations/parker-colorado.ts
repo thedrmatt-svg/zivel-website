@@ -10,6 +10,7 @@ export const zivel_parker_location: Location = {
   stateSlug: "colorado",
   citySlug: "parker",
   openedYear: 2026,
+  sessionsDelivered: "15,000+",
 
   seo: {
     title: "Zivel Parker",

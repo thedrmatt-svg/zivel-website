@@ -91,6 +91,8 @@ export type Location = {
   };
 
   openedYear?: number;
+  /** Owner-supplied figure for the trust bar; defaults to "1,000s". */
+  sessionsDelivered?: string;
   newClientOffer?: string;
 
   google?: {
