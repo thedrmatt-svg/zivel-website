@@ -23,6 +23,26 @@ export function HolidayPricingIntro({ cityDisplay }: { cityDisplay: string }) {
   );
 }
 
+export function NewYearPricingIntro({ cityDisplay }: { cityDisplay: string }) {
+  return (
+    <>
+      <p className="zv-tagline mb-4">Investment</p>
+      <h1 className="font-serif text-4xl md:text-6xl font-light tracking-tight text-white">
+        New Year Specials, Pricing &amp; Memberships
+      </h1>
+      <p className="mt-4 text-lg font-semibold text-white/90 max-w-xl leading-relaxed">
+        New Year, New Norm.
+      </p>
+      <p className="mt-4 text-lg text-white/60 max-w-xl leading-relaxed">
+        This is the time to set yourself to a new normal—one that carries you into and through
+        this year so you can achieve your goals. Bring renewed effort to your self-care: recover
+        well, stay consistent, and make time for yourself. Zivel {cityDisplay} is here to help you
+        start strong and keep going.
+      </p>
+    </>
+  );
+}
+
 export function HolidayPricingBow() {
   return (
     <div className={styles.bow} aria-hidden="true">

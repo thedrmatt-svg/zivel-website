@@ -90,8 +90,8 @@ test("main pages, pricing and applicable pathways disclose restrictions without 
       const doc = await r.render(base + page, params(location, locale));
       const href = booking.getLocationBookingHref(location);
       assert(doc.querySelectorAll("a[href]").some(a => a.getAttribute("href") === href));
-      // Owner asked for Parker's main-page cards to match; its pricing page still discloses.
-      const ownerExempt = page === "page" && location.stateSlug === "colorado" && location.citySlug === "parker";
+      // Owner asked for the consultation notice to be removed from Parker's main and pricing pages.
+      const ownerExempt = page !== "pathways/page" && location.stateSlug === "colorado" && location.citySlug === "parker";
       if (page !== "pathways/page" && !ownerExempt) {
         for (const service of location.services.filter(s => s.scheduling)) {
           const a = getServiceScheduling(location, service.slug, locale);

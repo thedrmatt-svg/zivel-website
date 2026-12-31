@@ -19,6 +19,7 @@ import {
   HolidayPricingBow,
   HolidayPricingIntro,
   HolidayPricingSnowfall,
+  NewYearPricingIntro,
 } from "@/components/location/holiday/HolidayPricingPresentation";
 import { isHolidayLocation, HOLIDAY_PRICING_SIGNUP_PAUSED } from "@/components/location/holiday/holiday-location-config";
 import HolidayOfferCards from "@/components/location/holiday/HolidayOfferCards";
@@ -161,6 +162,10 @@ export default async function LocationPricingPage({
   );
   const compactHolidayPricing = groupedHolidayPricing ||
     (holidayEnabled && state === "colorado" && (city === "parker" || city === "highlands-ranch"));
+  // Parker shows New Year wording on a black page, with the same offers.
+  const newYear = holidayEnabled && state === "colorado" && city === "parker";
+  const winterTheme = holidayEnabled && !newYear;
+  const specialsLabel = newYear ? "New Year Specials" : "Holiday Specials";
   const holidayOffers = getHolidayPricingOffers(location.stateSlug, location.citySlug);
   const holidayMembershipStart = state === "kentucky" && city === "newport" ? 9 : 6;
 
@@ -180,7 +185,7 @@ export default async function LocationPricingPage({
   );
   const sectionNavItems = holidayEnabled
     ? [
-        ...navItems.filter((item) => item.href === "#specials").map((item) => ({ ...item, label: "Holiday Specials" })),
+        ...navItems.filter((item) => item.href === "#specials").map((item) => ({ ...item, label: specialsLabel })),
         ...navItems.filter((item) => item.href !== "#specials"),
       ]
     : navItems;
@@ -233,7 +238,7 @@ export default async function LocationPricingPage({
       <ScrollReveal variant="fade-up">
         <p className="zv-tagline mb-3">Limited Time</p>
         <h2 className={`font-serif text-3xl md:text-4xl font-light tracking-tight text-white ${groupedHolidayPricing ? "mb-1" : "mb-10"}`}>
-          {holidayEnabled ? "Holiday Specials" : "Current Specials"}
+          {holidayEnabled ? specialsLabel : "Current Specials"}
         </h2>
       </ScrollReveal>
       {holidayEnabled && holidayOffers.length > 0 ? (
@@ -297,16 +302,18 @@ export default async function LocationPricingPage({
 
   return (
     <main id="main-content" tabIndex={-1} className="space-y-0">
-      {holidayEnabled && <HolidayPricingSnowfall />}
+      {winterTheme && <HolidayPricingSnowfall />}
       <meta name="description" content={metaDescription} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
       {/* HERO */}
       <section
-        className={holidayEnabled
+        className={newYear
+          ? "zv-bleed bg-black pt-20 pb-8 md:pt-28 md:pb-10"
+          : holidayEnabled
           ? `zv-bleed pt-20 pb-8 md:pt-28 md:pb-10 ${holidayPricingStyles.pricingHero}`
           : "zv-bleed py-20 md:py-28 zv-hero-bg zv-noise"}
       >
-        {holidayEnabled && <HolidayPricingBow />}
+        {winterTheme && <HolidayPricingBow />}
         <div className="mx-auto max-w-6xl px-6">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/50">
@@ -322,7 +329,9 @@ export default async function LocationPricingPage({
             </ol>
           </nav>
           <ScrollReveal variant="fade-up">
-            {holidayEnabled ? (
+            {newYear ? (
+              <NewYearPricingIntro cityDisplay={cityDisplay} />
+            ) : holidayEnabled ? (
               <HolidayPricingIntro cityDisplay={cityDisplay} />
             ) : (
               <>
@@ -350,7 +359,7 @@ export default async function LocationPricingPage({
         </div>
       </section>
 
-      {location.services.some(service => service.scheduling && service.scheduling !== "online") && (
+      {!newYear && location.services.some(service => service.scheduling && service.scheduling !== "online") && (
         <section className="mx-auto max-w-6xl px-6 py-8" aria-label={locale === "es" ? "Programación de servicios" : "Service scheduling"}>
           <div className="grid gap-6 md:grid-cols-3">
             {location.services.filter(service => service.scheduling && service.scheduling !== "online").map(service => (
@@ -365,7 +374,7 @@ export default async function LocationPricingPage({
       {/* SECTION NAV */}
       <nav
         aria-label="Pricing sections"
-        className={`zv-bleed sticky top-[64px] z-10 border-b border-white/8 backdrop-blur-md ${holidayEnabled ? holidayPricingStyles.sectionNav : "bg-black/90"}`}
+        className={`zv-bleed sticky top-[64px] z-10 border-b border-white/8 backdrop-blur-md ${winterTheme ? holidayPricingStyles.sectionNav : "bg-black/90"}`}
       >
         <div className="mx-auto max-w-6xl px-6">
           <ol className="flex items-center gap-0 overflow-x-auto">
@@ -389,7 +398,7 @@ export default async function LocationPricingPage({
 
       {/* GATED CONTENT */}
       <section
-        className={`zv-bleed ${compactHolidayPricing ? "pt-6 md:pt-8 pb-16 md:pb-24" : "py-16 md:py-24"} ${holidayEnabled ? holidayPricingStyles.contentSurface : "zv-section-elevated"}`}
+        className={`zv-bleed ${compactHolidayPricing ? "pt-6 md:pt-8 pb-16 md:pb-24" : "py-16 md:py-24"} ${newYear ? "bg-black" : holidayEnabled ? holidayPricingStyles.contentSurface : "zv-section-elevated"}`}
       >
         <div className="mx-auto max-w-6xl px-6">
           <PricingGateModal citySlug={location.citySlug} cityDisplay={cityDisplay} locationEmail={location.contact?.email} bypass={location.citySlug === "windermere" || (holidayEnabled && HOLIDAY_PRICING_SIGNUP_PAUSED)}>
