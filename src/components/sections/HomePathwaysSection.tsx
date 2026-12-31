@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import Link from "next/link";
 import { pathways } from "@/lib/data/pathways";
 
@@ -15,7 +16,7 @@ export default function HomePathwaysSection() {
             </p>
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <Link href="/pathways" className="zv-btn-luxury zv-btn-outline">
+            <Link href="/pathways" className={locationButtonClass}>
               View All Pathways
             </Link>
           </div>

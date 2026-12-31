@@ -1,5 +1,6 @@
 "use client";
 
+import { locationButtonClass } from "@/components/location/location-button";
 import {
   createContext,
   useContext,
@@ -302,7 +303,7 @@ export default function InvestmentGateProvider({ children }: { children: React.R
               <button
                 type="submit"
                 disabled={isPending}
-                className="mt-2 w-full rounded-full bg-[var(--zivel-gold)] py-3.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)] disabled:opacity-60 disabled:cursor-not-allowed"
+                className={`${locationButtonClass} mt-2 w-full disabled:opacity-60 disabled:cursor-not-allowed`}
               >
                 {isPending ? "Unlocking…" : "View Investment Details"}
               </button>

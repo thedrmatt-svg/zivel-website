@@ -12,6 +12,7 @@
  * class-based or hook-based client lifecycle to intercept thrown errors.
  */
 
+import { locationButtonClass } from "@/components/location/location-button";
 import Link from "next/link";
 
 export default function LocaleError({
@@ -56,13 +57,13 @@ export default function LocaleError({
             {/* Primary — retry the failed render */}
             <button
               onClick={reset}
-              className="zv-btn-luxury zv-btn-gold"
+              className={locationButtonClass}
             >
               Try Again
             </button>
 
             {/* Secondary — go home */}
-            <Link href="/" className="zv-btn-luxury zv-btn-outline">
+            <Link href="/" className={locationButtonClass}>
               Return Home
             </Link>
           </div>

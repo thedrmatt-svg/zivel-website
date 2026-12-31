@@ -1,4 +1,5 @@
 "use client";
+import { locationButtonClass } from "@/components/location/location-button";
 import ContactText from "@/components/ui/ContactText";
 
 import { useActionState, useEffect, useRef } from "react";
@@ -76,13 +77,13 @@ export default function FranchiseLeadForm() {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="zv-btn-gold px-8 py-4 text-sm font-semibold tracking-widest uppercase"
+            className={locationButtonClass}
           >
             Schedule My Intro Call →
           </a>
           <button
             onClick={() => window.location.reload()}
-            className="zv-btn-outline px-8 py-4 text-sm font-semibold tracking-widest uppercase"
+            className={locationButtonClass}
           >
             Submit Another Inquiry
           </button>
@@ -246,7 +247,7 @@ export default function FranchiseLeadForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full zv-btn-gold py-4 text-sm font-semibold tracking-widest uppercase disabled:opacity-50 disabled:cursor-not-allowed"
+        className={`${locationButtonClass} w-full disabled:opacity-50 disabled:cursor-not-allowed`}
       >
         {isPending ? "Submitting…" : "Request Franchise Info →"}
       </button>

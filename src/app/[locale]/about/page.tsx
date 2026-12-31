@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -34,10 +35,10 @@ export default function AboutPage() {
         We&apos;re crafting something worth reading. Our full story is coming soon.
       </p>
       <div className="flex flex-wrap justify-center gap-4">
-        <Link href="/locations" className="zv-btn-luxury zv-btn-gold">
+        <Link href="/locations" className={locationButtonClass}>
           Find a Studio
         </Link>
-        <Link href="/" className="zv-btn-luxury zv-btn-outline">
+        <Link href="/" className={locationButtonClass}>
           Back to Home
         </Link>
       </div>

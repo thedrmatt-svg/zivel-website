@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -233,7 +234,7 @@ export default function PressPage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-8 py-3.5 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                  className={locationButtonClass}
                 >
                   Send a Media Request →
                 </Link>
@@ -256,13 +257,13 @@ export default function PressPage() {
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/about"
-                className="rounded-full border border-white/20 px-7 py-3 text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:border-[var(--zivel-gold)] hover:text-[var(--zivel-gold)]"
+                className={locationButtonClass}
               >
                 About Zivel
               </Link>
               <Link
                 href="/science"
-                className="rounded-full border border-white/20 px-7 py-3 text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:border-[var(--zivel-gold)] hover:text-[var(--zivel-gold)]"
+                className={locationButtonClass}
               >
                 The Science
               </Link>
@@ -270,7 +271,7 @@ export default function PressPage() {
                 href="https://www.zivelfranchise.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-[var(--zivel-gold)] px-7 py-3 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                className={locationButtonClass}
               >
                 Franchise Opportunities →
               </a>

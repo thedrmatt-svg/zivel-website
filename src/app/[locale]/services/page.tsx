@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -92,7 +93,7 @@ export default function ServicesIndexPage() {
               <div className="flex flex-wrap gap-3 pt-3">
                 <Link
                   href="/locations"
-                  className="zv-btn-luxury zv-btn-gold"
+                  className={locationButtonClass}
                 >
                   Find a Location
                 </Link>

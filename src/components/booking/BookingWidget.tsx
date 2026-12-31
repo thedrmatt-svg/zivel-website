@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 type BookingWidgetProps = {
   className?: string;
   title?: string;
@@ -27,7 +28,7 @@ export default function BookingWidget({
           href={resolvedBookingUrl}
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}
-          className={buttonClassName ?? "inline-block bg-[#FFD700] hover:bg-[#E6C200] text-black font-semibold text-xl px-12 py-5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95"}
+          className={buttonClassName ?? locationButtonClass}
         >
           {label ?? (resolvedBookingUrl === "/locations" ? "Find a Location" : "Book Now")}
         </a>

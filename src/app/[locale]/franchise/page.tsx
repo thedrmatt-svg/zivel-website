@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -259,7 +260,7 @@ export default function FranchisePage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-20">
               <a
                 href="#franchise-form"
-                className="zv-btn-gold px-10 py-4 text-sm font-semibold tracking-widest uppercase"
+                className={locationButtonClass}
               >
                 Request Franchise Info
               </a>
@@ -267,7 +268,7 @@ export default function FranchisePage() {
                 href="/franchise-brochure.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="zv-btn-outline px-10 py-4 text-sm font-semibold tracking-widest uppercase"
+                className={locationButtonClass}
               >
                 Download Brochure
               </a>
@@ -332,10 +333,10 @@ export default function FranchisePage() {
                 </p>
               </div>
               <div className="flex-shrink-0 flex flex-col sm:flex-row gap-3">
-                <a href="#franchise-form" className="zv-btn-gold px-6 py-3 text-xs font-semibold tracking-widest uppercase whitespace-nowrap">
+                <a href="#franchise-form" className={`${locationButtonClass} whitespace-nowrap`}>
                   Request Info →
                 </a>
-                <a href="/franchise-brochure.pdf" target="_blank" rel="noopener noreferrer" className="zv-btn-outline px-6 py-3 text-xs font-semibold tracking-widest uppercase whitespace-nowrap">
+                <a href="/franchise-brochure.pdf" target="_blank" rel="noopener noreferrer" className={`${locationButtonClass} whitespace-nowrap`}>
                   Download Brochure
                 </a>
               </div>
@@ -506,10 +507,10 @@ export default function FranchisePage() {
                 proven membership economics, and consumer demand for science-backed results.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#franchise-form" className="zv-btn-gold px-10 py-4 text-sm font-semibold tracking-widest uppercase">
+                <a href="#franchise-form" className={locationButtonClass}>
                   Explore Ownership →
                 </a>
-                <ViewInvestmentDetailsButton className="zv-btn-outline px-10 py-4 text-sm font-semibold tracking-widest uppercase">
+                <ViewInvestmentDetailsButton className={locationButtonClass}>
                   View Investment Details
                 </ViewInvestmentDetailsButton>
               </div>
@@ -540,7 +541,7 @@ export default function FranchisePage() {
             <div className="mt-8 text-center">
               <a
                 href="#franchise-form"
-                className="zv-btn-gold inline-block px-10 py-4 text-sm font-semibold tracking-widest uppercase"
+                className={locationButtonClass}
               >
                 Request Full Investment Details →
               </a>
@@ -613,7 +614,7 @@ export default function FranchisePage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
                   href="#franchise-form"
-                  className="inline-block bg-[#1a1a1a] text-white text-sm font-semibold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-black transition-colors duration-200"
+                  className={locationButtonClass}
                 >
                   Request Franchise Info →
                 </a>
@@ -621,7 +622,7 @@ export default function FranchisePage() {
                   href={CALENDLY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block border border-[#1a1a1a]/25 text-[#1a1a1a] text-sm font-semibold tracking-widest uppercase px-10 py-4 rounded-full hover:border-[#1a1a1a]/60 transition-colors duration-200"
+                  className={locationButtonClass}
                 >
                   Schedule a Call
                 </a>
@@ -686,10 +687,10 @@ export default function FranchisePage() {
             <div className="text-center mt-16">
               <p className="text-white/40 text-sm mb-6">Ready to start with Step 1?</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#franchise-form" className="zv-btn-gold px-10 py-4 text-sm font-semibold tracking-widest uppercase">
+                <a href="#franchise-form" className={locationButtonClass}>
                   Begin the Conversation →
                 </a>
-                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="zv-btn-outline px-10 py-4 text-sm font-semibold tracking-widest uppercase">
+                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={locationButtonClass}>
                   Schedule Intro Call
                 </a>
               </div>
@@ -777,7 +778,7 @@ export default function FranchisePage() {
             <div className="mt-12 text-center">
               <a
                 href="#franchise-form"
-                className="zv-btn-gold inline-block px-10 py-4 text-sm font-semibold tracking-widest uppercase"
+                className={locationButtonClass}
               >
                 Learn More — Request Franchise Info →
               </a>
@@ -822,13 +823,13 @@ export default function FranchisePage() {
             <div className="mt-14 flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="#franchise-form"
-                className="inline-block bg-[#1a1a1a] text-white text-sm font-semibold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-black transition-colors duration-200"
+                className={locationButtonClass}
               >
                 Request Franchise Info →
               </a>
               <Link
                 href="/locations"
-                className="inline-block border border-[#1a1a1a]/25 text-[#1a1a1a] text-sm font-semibold tracking-widest uppercase px-10 py-4 rounded-full hover:border-[#1a1a1a]/60 transition-colors duration-200 text-center"
+                className={`${locationButtonClass} text-center`}
               >
                 Explore Our Studios
               </Link>

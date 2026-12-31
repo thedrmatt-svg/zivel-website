@@ -26,8 +26,8 @@ export default function Header({
   const currentPathname = usePathname();
   const pathname = pathnameOverride ?? currentPathname;
   const bookingAction = getHeaderBookingAction(pathname, bookingActions);
-  // Studio pages use the studio button style; the rest of the site is unchanged.
-  const onStudioPage = /\/locations\/[^/]+\/(?!brecksville(?:\/|$))[^/]+/.test(pathname);
+  // Brecksville is exiting the brand and keeps its original header button.
+  const brecksville = /\/locations\/[^/]+\/brecksville(?:\/|$)/.test(pathname);
   const isBrecksville = isBrecksvilleLocationPath(pathname);
   const bookingDisabled = isBrecksville;
   const blogHref = getBlogHref(pathname, LOCATIONS_NAV.studioBlogs);
@@ -244,7 +244,7 @@ export default function Header({
             <div className="flex items-center gap-3 ml-2">
               {bookingAction.href !== "/locations" && <Link
                 href="/locations"
-                className="rounded-none border border-white/20 bg-transparent px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-white hover:border-[var(--zivel-gold)] hover:text-[var(--zivel-gold)] transition-all duration-300"
+                className={brecksville ? "border border-white/20 bg-transparent px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-white text-center" : `${locationButtonClass} !min-h-0 !min-w-0 !px-4 !py-2 whitespace-nowrap`}
               >
                 Find a Location
               </Link>}
@@ -252,7 +252,7 @@ export default function Header({
                 href={bookingAction.href}
                 target={bookingAction.external ? "_blank" : undefined}
                 rel={bookingAction.external ? "noopener noreferrer" : undefined}
-                className={onStudioPage ? `${locationButtonClass} !min-h-0 !min-w-0 !px-4 !py-2 whitespace-nowrap` : "rounded-none bg-[var(--zivel-gold)] px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-black hover:bg-[var(--zivel-gold-light)] transition-all duration-300"}
+                className={brecksville ? "rounded-none bg-[var(--zivel-gold)] px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-black hover:bg-[var(--zivel-gold-light)] transition-all duration-300" : `${locationButtonClass} !min-h-0 !min-w-0 !px-4 !py-2 whitespace-nowrap`}
               >
                 {bookingAction.label}
               </a>}
@@ -414,7 +414,7 @@ export default function Header({
               <div className="grid gap-2 pt-3">
                 {bookingAction.href !== "/locations" && <Link
                   href="/locations"
-                  className="border border-white/20 bg-transparent px-4 py-3 text-xs font-medium tracking-wider uppercase text-white text-center hover:border-[var(--zivel-gold)] transition-all duration-300"
+                  className={brecksville ? "border border-white/20 bg-transparent px-4 py-2.5 text-xs font-medium tracking-wider uppercase text-white text-center" : `${locationButtonClass} !min-h-0 !min-w-0 !px-4 !py-2 whitespace-nowrap`}
                   onClick={() => setMobileOpen(false)}
                 >
                   Find a Location
@@ -423,7 +423,7 @@ export default function Header({
                   href={bookingAction.href}
                   target={bookingAction.external ? "_blank" : undefined}
                   rel={bookingAction.external ? "noopener noreferrer" : undefined}
-                  className={onStudioPage ? locationButtonClass : "bg-[var(--zivel-gold)] px-4 py-3 text-xs font-medium tracking-wider uppercase text-black text-center hover:bg-[var(--zivel-gold-light)] transition-all duration-300"}
+                  className={brecksville ? "bg-[var(--zivel-gold)] px-4 py-3 text-xs font-medium tracking-wider uppercase text-black text-center hover:bg-[var(--zivel-gold-light)] transition-all duration-300" : locationButtonClass}
                   onClick={() => setMobileOpen(false)}
                 >
                   {bookingAction.label}

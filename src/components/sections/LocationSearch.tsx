@@ -1,5 +1,6 @@
 "use client";
 
+import { locationButtonClass } from "@/components/location/location-button";
 import { useState, useCallback } from "react";
 import Link from "next/link";
 
@@ -154,11 +155,7 @@ export default function LocationSearch({ locations, variant = "dark" }: { locati
           type="button"
           onClick={search}
           disabled={loading}
-          className={
-            isLight
-              ? "h-12 rounded-2xl bg-black px-5 text-sm font-semibold text-white transition hover:bg-black/85 disabled:opacity-50"
-              : "h-12 rounded-2xl bg-white px-5 text-sm font-semibold text-black transition hover:bg-white/90 disabled:opacity-50"
-          }
+          className={`${locationButtonClass} !rounded-2xl !min-h-12 disabled:opacity-50`}
         >
           {loading ? "Searching..." : "Search"}
         </button>

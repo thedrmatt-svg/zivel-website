@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -144,10 +145,10 @@ export default async function HomePage({
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/locations" className="zv-btn-luxury zv-btn-gold">
+            <Link href="/locations" className={locationButtonClass}>
               Find a Location
             </Link>
-            <a href="#services" className="zv-btn-luxury zv-btn-outline">
+            <a href="#services" className={locationButtonClass}>
               Explore Services
             </a>
           </div>
@@ -199,7 +200,7 @@ export default async function HomePage({
             <div className="flex justify-center my-12">
               <Link
                 href="/locations"
-                className="inline-block bg-[#FFD700] hover:bg-[#E6C200] text-black font-semibold text-xl px-12 py-5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95"
+                className={locationButtonClass}
               >
                 Find a Location
               </Link>
@@ -227,7 +228,7 @@ export default async function HomePage({
 
             <div className="lg:col-span-4 lg:text-right">
               <ScrollReveal variant="fade-left" delay={200}>
-                <Link href="/services" className="zv-btn-luxury zv-btn-outline">
+                <Link href="/services" className={locationButtonClass}>
                   View All Services
                 </Link>
               </ScrollReveal>
@@ -322,7 +323,7 @@ export default async function HomePage({
 
             <div className="lg:col-span-4 lg:text-right">
               <ScrollReveal variant="fade-left" delay={200}>
-                <Link href="/locations" className="zv-btn-luxury zv-btn-outline">
+                <Link href="/locations" className={locationButtonClass}>
                   Browse Locations
                 </Link>
               </ScrollReveal>
@@ -374,7 +375,7 @@ export default async function HomePage({
                 <p className="text-white/60 text-lg leading-relaxed mb-8">
                   Zivel brings modern wellness technology to local communities through a network of independently operated studios. We focus on evidence-informed modalities, clean environments, and personalized guidance—so you can feel better and recover smarter.
                 </p>
-                <Link href="/about" className="zv-btn-luxury zv-btn-outline">
+                <Link href="/about" className={locationButtonClass}>
                   Learn More About Zivel
                 </Link>
               </div>
@@ -440,7 +441,7 @@ export default async function HomePage({
 
             <div className="lg:col-span-4 lg:text-right">
               <ScrollReveal variant="fade-left" delay={200}>
-                <Link href="/science" className="zv-btn-luxury zv-btn-outline">
+                <Link href="/science" className={locationButtonClass}>
                   Explore the Science Hub
                 </Link>
               </ScrollReveal>
@@ -535,7 +536,7 @@ export default async function HomePage({
               Book a session today—or build a routine with memberships designed for consistency.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/locations" className="zv-btn-luxury zv-btn-gold">
+              <Link href="/locations" className={locationButtonClass}>
                 Find a Location
               </Link>
             </div>

@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import Link from "next/link";
 
 /**
@@ -41,10 +42,10 @@ export default function NotFound() {
 
           {/* CTAs */}
           <div className="zv-hero-animate-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/" className="zv-btn-luxury zv-btn-gold">
+            <Link href="/" className={locationButtonClass}>
               Return Home
             </Link>
-            <Link href="/locations" className="zv-btn-luxury zv-btn-outline">
+            <Link href="/locations" className={locationButtonClass}>
               View Locations
             </Link>
           </div>

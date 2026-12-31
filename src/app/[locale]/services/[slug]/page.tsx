@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import { serializeJsonLd } from "@/lib/structured-data";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
@@ -236,7 +237,7 @@ export default async function ServicePage({ params }: PageProps) {
           <div className="mt-10 flex flex-wrap gap-4 zv-hero-animate-4">
             <a
               href={service.hero.primaryCTA.href}
-              className="zv-btn-luxury"
+              className={locationButtonClass}
               style={{
                 backgroundColor: accentRGB,
                 boxShadow: `0 0 40px rgba(${__zivelRGB[0]}, ${__zivelRGB[1]}, ${__zivelRGB[2]}, 0.3)`,
@@ -246,7 +247,7 @@ export default async function ServicePage({ params }: PageProps) {
             </a>
             {service.hero.secondaryCTA.href !== service.hero.primaryCTA.href && <Link
               href={service.hero.secondaryCTA.href}
-              className="zv-btn-outline"
+              className={locationButtonClass}
             >
               {service.hero.secondaryCTA.label}
             </Link>}
@@ -469,7 +470,7 @@ export default async function ServicePage({ params }: PageProps) {
                 {service.science.cta ? (
                   <Link
                     href={service.science.cta.href}
-                    className="zv-btn-outline inline-flex mt-4"
+                    className={`${locationButtonClass} mt-4`}
                   >
                     {service.science.cta.label}
                   </Link>
@@ -671,7 +672,7 @@ export default async function ServicePage({ params }: PageProps) {
                     <div className="mt-5">
                       <Link
                         href={card.cta.href}
-                        className="zv-btn-outline inline-flex text-sm"
+                        className={locationButtonClass}
                       >
                         {card.cta.label}
                       </Link>
@@ -854,7 +855,7 @@ export default async function ServicePage({ params }: PageProps) {
               <div className="mt-10 flex flex-wrap justify-center gap-4">
                 <a
                   href={service.finalCTA.primaryCTA.href}
-                  className="zv-btn-luxury"
+                  className={locationButtonClass}
                   style={{
                     backgroundColor: accentRGB,
                     boxShadow: `0 0 50px rgba(${__zivelRGB[0]}, ${__zivelRGB[1]}, ${__zivelRGB[2]}, 0.3)`,

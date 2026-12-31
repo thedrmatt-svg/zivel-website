@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { BlogImage, BlogListText, BlogParagraph, BlogRichText, BlogTable } from "@/components/blog/BlogContent";
@@ -271,10 +272,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                 Zivel offers modern recovery and wellness modalities built for consistency.
               </p>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link href="/services" className="zv-btn-luxury zv-btn-gold">
+                <Link href="/services" className={locationButtonClass}>
                   View Services
                 </Link>
-                <Link href="/locations" className="zv-btn-luxury zv-btn-outline">
+                <Link href="/locations" className={locationButtonClass}>
                   Find a Location
                 </Link>
               </div>

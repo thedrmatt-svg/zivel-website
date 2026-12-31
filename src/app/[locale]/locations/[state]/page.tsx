@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -157,10 +158,10 @@ export default async function StateLocationsPage({ params }: { params: Promise<{
                 direct booking experience.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link href="/services" className="zv-btn-luxury zv-btn-gold">
+                <Link href="/services" className={locationButtonClass}>
                   View Services
                 </Link>
-                <Link href="/locations" className="zv-btn-luxury zv-btn-outline">
+                <Link href="/locations" className={locationButtonClass}>
                   All Locations
                 </Link>
               </div>

@@ -1,4 +1,4 @@
 import styles from "./holiday/HolidayLocation.module.css";
 
-/** Gold style for Book Now, Blog and Pathways buttons on studio pages. */
+/** The site's gold button style (same as the studio Book Now button). */
 export const locationButtonClass = `${styles.bookButton} gap-2`;

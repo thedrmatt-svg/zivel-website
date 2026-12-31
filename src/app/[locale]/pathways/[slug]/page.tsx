@@ -1,3 +1,4 @@
+import { locationButtonClass } from "@/components/location/location-button";
 import { serializeJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -75,13 +76,13 @@ export default async function PathwayPage({ params }: PageProps) {
               <div className="flex flex-wrap gap-4 pt-2 zv-hero-animate-4">
                 <Link
                   href={pathway.hero.primaryCTA.href}
-                  className="zv-btn-luxury zv-btn-gold"
+                  className={locationButtonClass}
                 >
                   {pathway.hero.primaryCTA.label}
                 </Link>
                 <Link
                   href={pathway.hero.secondaryCTA.href}
-                  className="zv-btn-luxury zv-btn-outline"
+                  className={locationButtonClass}
                 >
                   {pathway.hero.secondaryCTA.label}
                 </Link>
@@ -246,7 +247,7 @@ export default async function PathwayPage({ params }: PageProps) {
               </div>
               <Link
                 href={pathway.science.cta.href}
-                className="zv-btn-outline inline-flex mt-4"
+                className={`${locationButtonClass} mt-4`}
               >
                 {pathway.science.cta.label}
               </Link>
@@ -308,13 +309,13 @@ export default async function PathwayPage({ params }: PageProps) {
               <div className="flex flex-wrap justify-center gap-4 pt-4">
                 <Link
                   href={pathway.finalCTA.primaryCTA.href}
-                  className="zv-btn-luxury zv-btn-gold"
+                  className={locationButtonClass}
                 >
                   {pathway.finalCTA.primaryCTA.label}
                 </Link>
                 <Link
                   href={pathway.finalCTA.secondaryCTA.href}
-                  className="zv-btn-luxury zv-btn-outline"
+                  className={locationButtonClass}
                 >
                   {pathway.finalCTA.secondaryCTA.label}
                 </Link>
