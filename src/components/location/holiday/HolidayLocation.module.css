@@ -181,6 +181,15 @@
     linear-gradient(135deg, #061629, #041426 55%, #081b31);
 }
 
+/* The same layout used as a page hero, inside the already full-width section. */
+.locationInfo.plainHero {
+  left: auto;
+  width: 100%;
+  transform: none;
+  border-top: 0;
+  background: #000;
+}
+
 .infoInner {
   display: flex;
   width: min(100%, 1190px);
@@ -206,6 +215,7 @@
   text-transform: uppercase;
 }
 
+.locationDetails h1,
 .locationDetails h2 {
   margin: 0;
   color: var(--gold-pale);

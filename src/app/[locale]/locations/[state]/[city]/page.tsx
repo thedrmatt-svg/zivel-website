@@ -361,69 +361,70 @@ export default async function LocationPage({
           </div>
         </div>
 
-        <div className="bg-black text-white px-6 pt-6 md:pt-8 pb-6 md:pb-8">
-          <div className="mx-auto max-w-6xl">
-            <nav aria-label="Breadcrumb" className="mb-4">
-              <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/50">
-                <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-                <li aria-hidden="true" className="text-white/30">/</li>
-                <li><Link href="/locations" className="hover:text-white transition-colors">Locations</Link></li>
-                <li aria-hidden="true" className="text-white/30">/</li>
-                <li><Link href={`/locations/${location.stateSlug}`} className="hover:text-white transition-colors">{location.state}</Link></li>
-                <li aria-hidden="true" className="text-white/30">/</li>
-                <li className="text-white/70">{cityName}</li>
-              </ol>
-            </nav>
-            {location.hero?.note && (
-              <div className="mb-6 zv-hero-animate-1">
-                <p className="zv-tagline">{location.hero.note.headline}</p>
-                <p className="mt-2 text-base text-white/70 leading-relaxed max-w-2xl">{location.hero.note.body}</p>
-              </div>
-            )}
-            <h1 id="location-hero-title" className="font-serif text-5xl md:text-7xl font-light tracking-tight max-w-4xl zv-hero-animate-2">
-              {businessLabel}
-            </h1>
-            <p className="mt-6 text-lg text-white/75 leading-relaxed max-w-3xl zv-hero-animate-3">{presentation.subhead}</p>
-            {presentation.neighborhoodLine && <p className="mt-4 text-base text-white/70 leading-relaxed max-w-2xl">{presentation.neighborhoodLine}</p>}
+        {keepHolidayInfo ? (
+          <HolidayLocationHero
+            infoOnly
+            heroText={presentation.subhead}
+            location={location}
+            bookingAction={bookingAction}
+            mapsUrl={googleMapsUrl ?? null}
+            locale={locale}
+            zone={getLocationTimezone(location).zone}
+            copy={copy}
+          />
+        ) : (
+          <div className="bg-black text-white px-6 pt-6 md:pt-8 pb-6 md:pb-8">
+            <div className="mx-auto max-w-6xl">
+              <nav aria-label="Breadcrumb" className="mb-4">
+                <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/50">
+                  <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+                  <li aria-hidden="true" className="text-white/30">/</li>
+                  <li><Link href="/locations" className="hover:text-white transition-colors">Locations</Link></li>
+                  <li aria-hidden="true" className="text-white/30">/</li>
+                  <li><Link href={`/locations/${location.stateSlug}`} className="hover:text-white transition-colors">{location.state}</Link></li>
+                  <li aria-hidden="true" className="text-white/30">/</li>
+                  <li className="text-white/70">{cityName}</li>
+                </ol>
+              </nav>
+              {location.hero?.note && (
+                <div className="mb-6 zv-hero-animate-1">
+                  <p className="zv-tagline">{location.hero.note.headline}</p>
+                  <p className="mt-2 text-base text-white/70 leading-relaxed max-w-2xl">{location.hero.note.body}</p>
+                </div>
+              )}
+              <h1 id="location-hero-title" className="font-serif text-5xl md:text-7xl font-light tracking-tight max-w-4xl zv-hero-animate-2">
+                {businessLabel}
+              </h1>
+              <p className="mt-6 text-lg text-white/75 leading-relaxed max-w-3xl zv-hero-animate-3">{presentation.subhead}</p>
+              {presentation.neighborhoodLine && <p className="mt-4 text-base text-white/70 leading-relaxed max-w-2xl">{presentation.neighborhoodLine}</p>}
 
-            <div className="flex flex-wrap gap-4 pt-6 zv-hero-animate-4" data-location-hero-actions={enhancements ? "" : undefined}>
-              {bookingAction && <LocationBookingLink state={state} city={city} href={bookingUrl} target={bookingAction.external ? "_blank" : undefined} rel={bookingAction.external ? "noopener noreferrer" : undefined} className="zv-btn-luxury zv-btn-gold">
-                {bookingAction.label}
-              </LocationBookingLink>}
-              <Link href="/services" className="zv-btn-luxury zv-btn-outline">
-                View Services
-              </Link>
-            </div>
-
-            {enhancements && <LocationStatusLine hours={location.hours} zone={getLocationTimezone(location).zone}
-              phone={location.contact?.phone} mapsUrl={googleMapsUrl} locale={locale} copy={copy} />}
-
-            <div className="pt-6 zv-hero-animate-4">
-                <Link
-                  href={`/locations/${location.stateSlug}/${location.citySlug}/pricing`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-8 py-4 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
-                >
-                  To see all options for individual or family members, packages, and seasonal deals, click here
+              <div className="flex flex-wrap gap-4 pt-6 zv-hero-animate-4" data-location-hero-actions={enhancements ? "" : undefined}>
+                {bookingAction && <LocationBookingLink state={state} city={city} href={bookingUrl} target={bookingAction.external ? "_blank" : undefined} rel={bookingAction.external ? "noopener noreferrer" : undefined} className="zv-btn-luxury zv-btn-gold">
+                  {bookingAction.label}
+                </LocationBookingLink>}
+                <Link href="/services" className="zv-btn-luxury zv-btn-outline">
+                  View Services
                 </Link>
-                <p className="mt-4 text-base text-white/70 leading-relaxed max-w-2xl">
-                  Consistency is where results compound — using your services regularly is what turns a single great session into lasting recovery and performance gains. A Zivel membership is built to reward that consistency, giving you the best value per visit so you can show up often without a second thought.
-                </p>
+              </div>
+
+              {enhancements && <LocationStatusLine hours={location.hours} zone={getLocationTimezone(location).zone}
+                phone={location.contact?.phone} mapsUrl={googleMapsUrl} locale={locale} copy={copy} />}
+
+              <div className="pt-6 zv-hero-animate-4">
+                  <Link
+                    href={`/locations/${location.stateSlug}/${location.citySlug}/pricing`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--zivel-gold)] px-8 py-4 text-sm font-semibold tracking-wide text-black transition-all duration-200 hover:bg-[var(--zivel-gold-light)]"
+                  >
+                    To see all options for individual or family members, packages, and seasonal deals, click here
+                  </Link>
+                  <p className="mt-4 text-base text-white/70 leading-relaxed max-w-2xl">
+                    Consistency is where results compound — using your services regularly is what turns a single great session into lasting recovery and performance gains. A Zivel membership is built to reward that consistency, giving you the best value per visit so you can show up often without a second thought.
+                  </p>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </section>
-      )}
-
-      {keepHolidayInfo && (
-        <HolidayLocationHero
-          infoOnly
-          location={location}
-          bookingAction={bookingAction}
-          mapsUrl={googleMapsUrl ?? null}
-          locale={locale}
-          zone={getLocationTimezone(location).zone}
-          copy={copy}
-        />
       )}
 
       {/* ========== AWARD SECTION ========== */}

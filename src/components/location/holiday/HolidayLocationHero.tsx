@@ -19,6 +19,8 @@ type Props = {
   copy: LocationEnhancementCopy;
   /** Render only the studio info section, without the holiday hero and offers. */
   infoOnly?: boolean;
+  /** With infoOnly: use the block as the page's H1 hero, with this line as its text. */
+  heroText?: string;
 };
 
 const flakes = Array.from({ length: 16 }, (_, index) => index);
@@ -31,7 +33,10 @@ export default function HolidayLocationHero({
   zone,
   copy,
   infoOnly = false,
+  heroText,
 }: Props) {
+  const Heading = heroText ? "h1" : "h2";
+  const headingId = heroText ? "location-hero-title" : "location-info-title";
   const pricingHref = `/locations/${location.stateSlug}/${location.citySlug}/pricing`;
   const studioName = location.name.replace(/^Zivel\s+/i, "");
   const mapsHref = mapsUrl ?? null;
@@ -55,15 +60,19 @@ export default function HolidayLocationHero({
         </div>
       </section>}
 
-      <section className={styles.locationInfo} aria-labelledby="location-info-title">
+      <section className={heroText ? `${styles.locationInfo} ${styles.plainHero}` : styles.locationInfo} aria-labelledby={headingId}>
         <div className={styles.infoInner}>
           <div className={styles.locationDetails}>
             <p className={styles.locationEyebrow}>{studioName}, {location.state}</p>
-            <h2 id="location-info-title">{location.name}</h2>
+            <Heading id={headingId}>{location.name}</Heading>
             <p className={styles.seasonalMessage}>
-              Make room for recovery this holiday season. Taking time to rest and
-              recharge is part of caring for yourself—and showing up for the people
-              you love.
+              {heroText ?? (
+                <>
+                  Make room for recovery this holiday season. Taking time to rest and
+                  recharge is part of caring for yourself—and showing up for the people
+                  you love.
+                </>
+              )}
             </p>
             {location.contact?.address && (
               <p className={styles.locationAddress}>{location.contact.address}</p>
