@@ -37,7 +37,7 @@ import { getLocalServiceHref } from "@/lib/data/local-service-pages";
 import { getLocationSocial } from "@/lib/data/socialLinks";
 import rawPlacesCache from "@/data/places-cache.json";
 import HolidayLocationHero from "@/components/location/holiday/HolidayLocationHero";
-import { isHolidayLocation } from "@/components/location/holiday/holiday-location-config";
+import { hasEvergreenMainPage, isHolidayLocation } from "@/components/location/holiday/holiday-location-config";
 import holidayStyles from "@/components/location/holiday/HolidayLocation.module.css";
 
 type CacheEntry = {
@@ -155,7 +155,9 @@ export default async function LocationPage({
   if (!location) return notFound();
   // Internal mock callers retain their approved reference presentation.
   // This flag is not read from query strings or exposed as a route segment.
-  const holidayEnabled = !standardPresentation && isHolidayLocation(location.stateSlug, location.citySlug);
+  const holidayLocation = !standardPresentation && isHolidayLocation(location.stateSlug, location.citySlug);
+  const holidayEnabled = holidayLocation && !hasEvergreenMainPage(location.stateSlug, location.citySlug);
+  const keepHolidayInfo = holidayLocation && !holidayEnabled;
 
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.zivel.com";
   const canonicalPath = location.seo?.canonical ?? `/locations/${location.stateSlug}/${location.citySlug}`;
@@ -410,6 +412,18 @@ export default async function LocationPage({
           </div>
         </div>
       </section>
+      )}
+
+      {keepHolidayInfo && (
+        <HolidayLocationHero
+          infoOnly
+          location={location}
+          bookingAction={bookingAction}
+          mapsUrl={googleMapsUrl ?? null}
+          locale={locale}
+          zone={getLocationTimezone(location).zone}
+          copy={copy}
+        />
       )}
 
       {/* ========== AWARD SECTION ========== */}
@@ -718,7 +732,7 @@ export default async function LocationPage({
 
       {/* ========== TRUST BAR ========== */}
       <section
-        className={holidayEnabled ? `zv-bleed border-y border-white/10 ${holidayStyles.trustBar}` : "zv-bleed bg-[#0a0a0a] border-y border-white/10"}
+        className={holidayLocation ? `zv-bleed border-y border-white/10 ${holidayStyles.trustBar}` : "zv-bleed bg-[#0a0a0a] border-y border-white/10"}
         style={{ position: "relative", width: "100vw", left: "50%", transform: "translateX(-50%)" }}
       >
         <div className="mx-auto max-w-6xl px-6 py-8">

@@ -646,10 +646,11 @@ test("Holiday financing appears only on eligible facial and slimming packages", 
 test("All holiday location overview cards use the approved gifts copy and their own pricing links", async () => {
   const r = renderer();
   const { locations } = r.source("src/lib/data/locations");
-  const { isHolidayLocation } = r.source("src/components/location/holiday/holiday-location-config");
+  const { isHolidayLocation, hasEvergreenMainPage } = r.source("src/components/location/holiday/holiday-location-config");
   let count = 0;
   for (const location of locations) {
     if (!isHolidayLocation(location.stateSlug, location.citySlug)) continue;
+    if (hasEvergreenMainPage(location.stateSlug, location.citySlug)) continue;
     const page = await r.render(mainFile, { state: location.stateSlug, city: location.citySlug, locale: "en" });
     const card = page.querySelector('section[aria-label="Holiday offers"]').querySelectorAll("article")[2];
     assert.equal(card.querySelector("h2").text, "GIFTS & EXCLUSIVE DEALS", location.citySlug);
@@ -658,7 +659,7 @@ test("All holiday location overview cards use the approved gifts copy and their 
     assert.equal(card.querySelector("a").getAttribute("href"), `/locations/${location.stateSlug}/${location.citySlug}/pricing`);
     count++;
   }
-  assert.equal(count, 13);
+  assert.equal(count, 12);
 });
 
 test("Newport restores its saved grouped holiday pages without changing regular pricing", async () => {
@@ -1086,7 +1087,10 @@ test("Parker shows approved custom holiday offers and checkout links while prese
     }
     assert.deepEqual(fields(data[getter](p.state, p.city)), expected);
   }
-  for (const file of [mainFile, pricingFile]) {
+  const main = await r.render(mainFile, p);
+  assert.equal(main.querySelector("h1").text.trim(), "Zivel Parker");
+  assert.equal(main.querySelector('section[aria-label="Holiday offers"]'), null);
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert(page.text.includes("Zivel Parker"));

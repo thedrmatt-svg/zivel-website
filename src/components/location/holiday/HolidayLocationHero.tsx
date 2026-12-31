@@ -17,6 +17,8 @@ type Props = {
   locale: string;
   zone: string | null;
   copy: LocationEnhancementCopy;
+  /** Render only the studio info section, without the holiday hero and offers. */
+  infoOnly?: boolean;
 };
 
 const flakes = Array.from({ length: 16 }, (_, index) => index);
@@ -28,6 +30,7 @@ export default function HolidayLocationHero({
   locale,
   zone,
   copy,
+  infoOnly = false,
 }: Props) {
   const pricingHref = `/locations/${location.stateSlug}/${location.citySlug}/pricing`;
   const studioName = location.name.replace(/^Zivel\s+/i, "");
@@ -35,7 +38,7 @@ export default function HolidayLocationHero({
 
   return (
     <>
-      <section className={styles.hero} aria-labelledby="location-hero-title">
+      {!infoOnly && <section className={styles.hero} aria-labelledby="location-hero-title">
         <div className={styles.snowfall} aria-hidden="true">
           {flakes.map((flake) => <span className={styles.snowflake} key={flake} />)}
         </div>
@@ -50,7 +53,7 @@ export default function HolidayLocationHero({
           </header>
           <HolidayOfferCards variant="hero" offers={getHolidayOffers(location.stateSlug, location.citySlug)} />
         </div>
-      </section>
+      </section>}
 
       <section className={styles.locationInfo} aria-labelledby="location-info-title">
         <div className={styles.infoInner}>

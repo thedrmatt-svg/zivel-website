@@ -346,7 +346,7 @@
   color: #35322d !important;
 }
 
-.holidayMain .trustBar {
+.trustBar {
   background:
     radial-gradient(ellipse at 48% 0%, rgba(29, 58, 87, .3), transparent 55%),
     linear-gradient(135deg, #061629, #041426 55%, #081b31);
