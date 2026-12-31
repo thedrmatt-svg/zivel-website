@@ -90,7 +90,9 @@ test("main pages, pricing and applicable pathways disclose restrictions without 
       const doc = await r.render(base + page, params(location, locale));
       const href = booking.getLocationBookingHref(location);
       assert(doc.querySelectorAll("a[href]").some(a => a.getAttribute("href") === href));
-      if (page !== "pathways/page") {
+      // Owner asked for Parker's main-page cards to match; its pricing page still discloses.
+      const ownerExempt = page === "page" && location.stateSlug === "colorado" && location.citySlug === "parker";
+      if (page !== "pathways/page" && !ownerExempt) {
         for (const service of location.services.filter(s => s.scheduling)) {
           const a = getServiceScheduling(location, service.slug, locale);
           assert(doc.querySelectorAll("a[href]").some(n => n.getAttribute("href") === a.href && n.text === a.label));

@@ -1032,7 +1032,7 @@ export default async function LocationPage({
                         comingSoon={s.comingSoon}
                         actions={getServiceCardActions(location, s.slug)}
                       />
-                      <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
+                      {!getServiceCardActions(location, s.slug) && <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />}
                     </ScrollReveal>
                   ))}
                 </div>
@@ -1071,7 +1071,7 @@ export default async function LocationPage({
                         comingSoon={s.comingSoon}
                         actions={getServiceCardActions(location, s.slug)}
                       />
-                      <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />
+                      {!getServiceCardActions(location, s.slug) && <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />}
                     </ScrollReveal>
                   ))}
                 </div>
