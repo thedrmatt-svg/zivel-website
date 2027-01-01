@@ -1,10 +1,14 @@
 import type { Location } from "@/types/location";
 import { getLocationBookingHref } from "@/lib/location-booking";
+import { getServiceScheduling } from "@/lib/service-scheduling";
 
 export type ServiceCardActions = { bookHref: string; buyHref?: string };
 
 /** Studios with a Book Now button only; no Buy Now links have been supplied. */
-const BOOK_ONLY_STUDIOS = ["georgia/buckhead", "georgia/windermere"];
+const BOOK_ONLY_STUDIOS = [
+  "georgia/buckhead", "georgia/windermere",
+  "utah/riverton", "kentucky/newport", "florida/hollywood", "florida/coral-gables",
+];
 
 /**
  * Studios whose service cards show Book Now and Buy Now buttons. Add the
@@ -31,11 +35,19 @@ const PREMIUM_SLUGS = ["cryo-slimming", "cryo-toning", "cryo-lift-facial", "cryo
 /** Studios with service cards split under the pricing page's two headings. */
 const GROUPED_STUDIOS = [
   "colorado/parker", "arkansas/bentonville", "arkansas/rogers", "georgia/buckhead", "georgia/windermere",
+  "utah/riverton", "kentucky/newport", "florida/hollywood", "florida/coral-gables",
 ];
 
-/** Owner asked for no scheduling notices on these studios' main and pricing pages. */
+/** Studios on the new main page layout show no scheduling notices there. */
 export function hidesSchedulingNotices(location: Location): boolean {
-  return GROUPED_STUDIOS
+  // Riverton keeps its notice: Oxygen Bar there must be scheduled by contacting the studio.
+  const studio = `${location.stateSlug}/${location.citySlug}`;
+  return studio !== "utah/riverton" && GROUPED_STUDIOS.includes(studio);
+}
+
+/** Pricing pages drop the notice only where the owner has updated that page. */
+export function hidesPricingSchedulingNotices(location: Location): boolean {
+  return ["colorado/parker", "arkansas/bentonville", "arkansas/rogers"]
     .includes(`${location.stateSlug}/${location.citySlug}`);
 }
 
@@ -51,7 +63,8 @@ export function getServiceCardGroups<T extends { slug: string }>(location: Locat
 
 export function getServiceCardActions(location: Location, slug: string): ServiceCardActions | undefined {
   if (BOOK_ONLY_STUDIOS.includes(`${location.stateSlug}/${location.citySlug}`)) {
-    return { bookHref: getLocationBookingHref(location) };
+    // Services that cannot be booked online call the studio instead.
+    return { bookHref: getServiceScheduling(location, slug).href ?? getLocationBookingHref(location) };
   }
   const links = SERVICE_CARD_LINKS[`${location.stateSlug}/${location.citySlug}`];
   if (!links) return undefined;

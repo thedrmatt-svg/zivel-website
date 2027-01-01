@@ -22,6 +22,7 @@ export const HOLIDAY_PRICING_SIGNUP_PAUSED = true;
 // trust bar. Their pricing pages keep their own seasonal setting.
 const EVERGREEN_MAIN_PAGE = new Set([
   "colorado/parker", "arkansas/bentonville", "arkansas/rogers", "georgia/buckhead", "georgia/windermere",
+  "utah/riverton", "kentucky/newport", "florida/hollywood", "florida/coral-gables",
 ]);
 
 export function hasEvergreenMainPage(stateSlug: string, citySlug: string): boolean {

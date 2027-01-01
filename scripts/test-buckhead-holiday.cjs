@@ -418,7 +418,8 @@ test("Hollywood stages holiday pages without borrowed offers or changes to regul
       assert(fs.existsSync(`public${offer.image}`));
     }
   }
-  for (const file of [mainFile, pricingFile]) {
+  assert.equal((await r.render(mainFile, p)).querySelector('section[aria-label="Holiday offers"]'), null);
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert.deepEqual(
@@ -660,7 +661,7 @@ test("All holiday location overview cards use the approved gifts copy and their 
     assert.equal(card.querySelector("a").getAttribute("href"), `/locations/${location.stateSlug}/${location.citySlug}/pricing`);
     count++;
   }
-  assert.equal(count, 8);
+  assert.equal(count, 4);
 });
 
 test("Newport restores its saved grouped holiday pages without changing regular pricing", async () => {
@@ -704,7 +705,8 @@ test("Newport restores its saved grouped holiday pages without changing regular 
   assert.equal(pricingOffers[11].purchaseUrl, "https://app.clubready.com/JoinUs/14833/645675");
   assert(pricingOffers.slice(9).every(o => o.image === pricingOffers[2].image));
   assert(pricingOffers.every(o => fs.existsSync(`public${o.image}`)));
-  for (const file of [mainFile, pricingFile]) {
+  assert.equal((await r.render(mainFile, p)).querySelector('section[aria-label="Holiday offers"]'), null);
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     const offers = page.querySelector('section[aria-label="Holiday offers"]');
     assert.equal(offers.querySelectorAll("article").length, file === mainFile ? 3 : 12);
@@ -789,7 +791,8 @@ test("Riverton uses approved holiday offers and preserves local data", async () 
     }
     assert.deepEqual(fields(data[getter](p.state, p.city)), expected);
   }
-  for (const file of [mainFile, pricingFile]) {
+  assert.equal((await r.render(mainFile, p)).querySelector('section[aria-label="Holiday offers"]'), null);
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert(page.text.includes("Zivel Riverton"));
@@ -1170,7 +1173,8 @@ test("Coral Gables uses identical offers without Buckhead checkout links and pre
     fields(offersData.getHolidayOffers("georgia", "buckhead")));
   assert.deepEqual(fields(offersData.getHolidayPricingOffers(p.state, p.city)),
     fields(offersData.getHolidayPricingOffers("georgia", "buckhead")));
-  for (const file of [mainFile, pricingFile]) {
+  assert.equal((await r.render(mainFile, p)).querySelector('section[aria-label="Holiday offers"]'), null);
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert(page.text.includes("Zivel Coral Gables"));
@@ -1309,4 +1313,11 @@ test("seasonal decoration remains non-interactive and respects reduced motion", 
     assert.match(css, /animation: none/);
     assert.match(css, /pointer-events: none/);
   }
+});
+
+test("Riverton Oxygen Bar card contacts the studio instead of booking online", async () => {
+  const page = await renderer().render(mainFile, { state: "utah", city: "riverton", locale: "en" });
+  const button = page.querySelector('a[aria-label="Book Now: Oxygen Bar"]');
+  assert(button.getAttribute("href").startsWith("tel:"));
+  assert(page.text.includes("Contact Location for Scheduling"));
 });
