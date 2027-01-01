@@ -20,7 +20,9 @@ export const HOLIDAY_PRICING_SIGNUP_PAUSED = true;
 
 // Main location pages using the studio photo with an info-style hero and a black
 // trust bar. Their pricing pages keep their own seasonal setting.
-const EVERGREEN_MAIN_PAGE = new Set(["colorado/parker", "arkansas/bentonville", "arkansas/rogers"]);
+const EVERGREEN_MAIN_PAGE = new Set([
+  "colorado/parker", "arkansas/bentonville", "arkansas/rogers", "georgia/buckhead", "georgia/windermere",
+]);
 
 export function hasEvergreenMainPage(stateSlug: string, citySlug: string): boolean {
   return EVERGREEN_MAIN_PAGE.has(`${stateSlug}/${citySlug}`);

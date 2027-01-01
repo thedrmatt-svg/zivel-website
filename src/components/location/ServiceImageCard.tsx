@@ -54,7 +54,7 @@ export default function ServiceImageCard({
   const buttonClass = `${buttonStyles.bookButton} !min-w-0 flex-1 whitespace-nowrap`;
   const buttons = actions && [
     { label: "Book Now", to: actions.bookHref },
-    { label: "Buy Now", to: actions.buyHref },
+    ...(actions.buyHref ? [{ label: "Buy Now", to: actions.buyHref }] : []),
   ];
 
   const image = (

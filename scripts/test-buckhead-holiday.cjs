@@ -258,27 +258,26 @@ test("Windermere uses the Buckhead layout with only its approved offers and pend
     assert(!offer.purchaseUrl || offer.purchaseUrl === "/locations/georgia/windermere/pricing" ||
       giftLinks.includes(offer.purchaseUrl) || [facialLink, recoveryLink].includes(offer.purchaseUrl));
   }
-  for (const file of [mainFile, pricingFile]) {
+  const main = await r.render(mainFile, p);
+  assert.equal(main.querySelector('section[aria-label="Holiday offers"]'), null);
+  assert.equal(main.querySelector("h1").text, "Zivel Windermere");
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert.deepEqual(
       await r.source(file).generateMetadata({ params: Promise.resolve(p) }),
       await standard.source(file).generateMetadata({ params: Promise.resolve(p) }));
     const offers = page.querySelector('section[aria-label="Holiday offers"]');
-    assert.equal(offers.querySelectorAll("article").length, file === mainFile ? 3 : 5);
+    assert.equal(offers.querySelectorAll("article").length, 5);
     assert.equal(offers.querySelectorAll("button[disabled]").length, 0);
     assert.deepEqual(links(offers).filter(link => link.includes("clubready")),
-      (file === mainFile ? [facialLink, recoveryLink] : [...giftLinks, facialLink, recoveryLink]).sort());
+      [...giftLinks, facialLink, recoveryLink].sort());
     assert.equal(offers.querySelector('[data-offer-id="windermere-facial-special"] .price').text, "$150");
     assert.equal(offers.querySelector(".disclaimer").text, data.HOLIDAY_OFFER_DISCLAIMER);
     assert(page.text.includes("Zivel Windermere"));
-    if (file === pricingFile) {
-      assert.equal(page.querySelector("h1").text, "Holiday Specials, Pricing & Memberships");
-      for (const id of ["memberships", "services", "packages"]) {
-        assert.equal(page.querySelector(`#${id}`).innerHTML, before.querySelector(`#${id}`).innerHTML);
-      }
-    } else {
-      assert.equal(page.querySelector("h1").text, "HOLIDAY SPECIALS");
+    assert.equal(page.querySelector("h1").text, "Holiday Specials, Pricing & Memberships");
+    for (const id of ["memberships", "services", "packages"]) {
+      assert.equal(page.querySelector(`#${id}`).innerHTML, before.querySelector(`#${id}`).innerHTML);
     }
   }
 });
@@ -661,7 +660,7 @@ test("All holiday location overview cards use the approved gifts copy and their 
     assert.equal(card.querySelector("a").getAttribute("href"), `/locations/${location.stateSlug}/${location.citySlug}/pricing`);
     count++;
   }
-  assert.equal(count, 10);
+  assert.equal(count, 8);
 });
 
 test("Newport restores its saved grouped holiday pages without changing regular pricing", async () => {
@@ -1224,51 +1223,18 @@ test("Coral Gables uses identical offers without Buckhead checkout links and pre
   assert.deepEqual(r.gates, [{ citySlug: "coral-gables", bypass: true }]);
 });
 
-test("Buckhead main retains schema, services, and booking identity with the supplied offer", async () => {
+test("Buckhead main uses the studio layout with Book Now on each service", async () => {
   const r = renderer(), standard = renderer(true);
   const page = await r.render(mainFile, params);
   const before = await standard.render(mainFile, params);
-  assert.equal(page.querySelector("#location-hero-title").text, "HOLIDAY SPECIALS");
-  assert(page.text.includes("Zivel Buckhead"));
-  const offer = page.querySelector('section[aria-label="Holiday offers"]');
-  assert.equal(offer.querySelectorAll("article").length, 3);
-  const giftCard = offer.querySelectorAll("article")[2];
-  assert.equal(giftCard.querySelector("h2").text, "GIFTS & EXCLUSIVE DEALS");
-  assert.equal(giftCard.querySelector(".price").text, "$50+");
-  assert(giftCard.querySelector("a").text.includes("Explore Holiday Gifts"));
-  assert.equal(giftCard.querySelector(".description").text, "Gift Cards • Premium Packages • Holiday Offers");
-  assert.equal(giftCard.querySelector("img").getAttribute("src"), "/locations/highlands-ranch/services/infrared-sauna.jpg");
-  assert.equal(giftCard.querySelector("a").getAttribute("href"), "/locations/georgia/buckhead/pricing");
-  assert.equal(offer.querySelector("h2").text, "6 Pack Recovery");
-  assert.equal(offer.querySelector(".price").text, "$99");
-  assert.equal(offer.querySelector(".description").text, "6 Recovery Services in 1 Month");
-  assert.equal(offer.querySelector("a").getAttribute("href"),
-    "https://app.clubready.com/JoinUs/14900/656882");
-  assert.equal(offer.querySelector("img").getAttribute("src"),
-    r.source("src/lib/data/location-service-images").getLocationServiceImage("buckhead", "red-light-therapy"));
-  const facial = offer.querySelectorAll("article")[1];
-  assert.equal(facial.querySelector("h2").text, "BOGO Cryo Facial/Double Chin");
-  assert.equal(facial.querySelector(".price").text, "$150");
-  assert.equal(facial.querySelector(".description").text, "Buy One Get/Give One");
-  assert.equal(facial.querySelector("a").getAttribute("href"), "https://app.clubready.com/JoinUs/14900/656883");
-  assert.equal(facial.querySelector("img").getAttribute("src"),
-    r.source("src/lib/data/location-service-images").getLocationServiceImage("buckhead", "cryo-lift-facial"));
-  assert.equal(offer.querySelector(".disclaimer").text,
-    r.source("src/components/location/holiday/holiday-offers").HOLIDAY_OFFER_DISCLAIMER);
+  assert.equal(page.querySelector("h1").text, "Zivel Buckhead");
+  assert.equal(page.querySelector('section[aria-label="Holiday offers"]'), null);
+  assert(page.text.includes("Recovery & Longevity Services") || page.text.includes("Recovery &amp; Longevity Services"));
+  assert(!page.text.includes("Book Your Session"));
   assert(links(page).includes("/locations/georgia/buckhead/pricing"));
-  assert.deepEqual(schema(page), schema(before), "Live structured data is unchanged");
-  const serviceImages = doc => {
-    const offerImages = new Set(doc.querySelectorAll('section[aria-label="Holiday offers"] img'));
-    return doc.querySelectorAll("img").filter(img => !offerImages.has(img) &&
-      (img.getAttribute("src").includes("/services/") || img.getAttribute("src").includes("/service-")))
-      .map(img => [img.getAttribute("src"), img.getAttribute("alt")]);
-  };
-  assert.deepEqual(serviceImages(page), serviceImages(before));
   assert(links(page).some(link => link.includes("set_location=11537")));
   assert(!links(page).some(link => link.includes("11433")));
-  assert(!page.text.includes("HOLLYWOOD"));
-  assert(!page.text.includes("STOCKING STUFFERS"));
-  assert(!links(page).some(link => link.includes("/locations/florida/hollywood")));
+  assert.deepEqual(schema(page), schema(before), "Live structured data is unchanged");
 });
 
 test("Buckhead pricing opens the gate temporarily and keeps regular prices and purchase links", async () => {

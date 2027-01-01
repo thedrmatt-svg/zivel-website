@@ -1,7 +1,10 @@
 import type { Location } from "@/types/location";
 import { getLocationBookingHref } from "@/lib/location-booking";
 
-export type ServiceCardActions = { bookHref: string; buyHref: string };
+export type ServiceCardActions = { bookHref: string; buyHref?: string };
+
+/** Studios with a Book Now button only; no Buy Now links have been supplied. */
+const BOOK_ONLY_STUDIOS = ["georgia/buckhead", "georgia/windermere"];
 
 /**
  * Studios whose service cards show Book Now and Buy Now buttons. Add the
@@ -25,11 +28,13 @@ const SERVICE_CARD_LINKS: Record<string, Record<string, Partial<ServiceCardActio
 const PREMIUM_SLUGS = ["cryo-slimming", "cryo-toning", "cryo-lift-facial", "cryo-soothe"];
 
 /** Studios with service cards split under the pricing page's two headings. */
-const GROUPED_STUDIOS = ["colorado/parker", "arkansas/bentonville", "arkansas/rogers"];
+const GROUPED_STUDIOS = [
+  "colorado/parker", "arkansas/bentonville", "arkansas/rogers", "georgia/buckhead", "georgia/windermere",
+];
 
 /** Owner asked for no scheduling notices on these studios' main and pricing pages. */
 export function hidesSchedulingNotices(location: Location): boolean {
-  return ["colorado/parker", "arkansas/bentonville", "arkansas/rogers"]
+  return GROUPED_STUDIOS
     .includes(`${location.stateSlug}/${location.citySlug}`);
 }
 
@@ -44,6 +49,9 @@ export function getServiceCardGroups<T extends { slug: string }>(location: Locat
 }
 
 export function getServiceCardActions(location: Location, slug: string): ServiceCardActions | undefined {
+  if (BOOK_ONLY_STUDIOS.includes(`${location.stateSlug}/${location.citySlug}`)) {
+    return { bookHref: getLocationBookingHref(location) };
+  }
   const links = SERVICE_CARD_LINKS[`${location.stateSlug}/${location.citySlug}`];
   if (!links) return undefined;
   const pricing = `/locations/${location.stateSlug}/${location.citySlug}/pricing`;
