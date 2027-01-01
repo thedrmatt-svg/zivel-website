@@ -100,11 +100,11 @@ export const zivel_parker_location: Location = {
     membershipTiers: [
       {
         name: "Essential",
-        bookingUrl: "https://app.clubready.com/JoinUs/15044/648247",
-        price: "$119",
+        bookingUrl: "https://app.clubready.com/JoinUs/15044/659437",
+        price: "$99",
         cadence: "/mo",
         description: "A great entry point for regular recovery.",
-        features: ["4 Recovery visits/month", "8 total Recovery Sessions", "Good for Beginners"],
+        features: ["6 total Recovery Sessions", "Good for Beginners"],
         mostPopular: false,
       },
       {

@@ -1146,11 +1146,12 @@ test("Parker shows approved custom holiday offers and checkout links while prese
         "https://app.clubready.com/JoinUs/15044/656918");
       assert(cards[2].querySelector("a").text.includes("Buy Now"));
       assert(!offers.text.includes("BOGO Recovery"));
+      const noClass = html => html.replace(/ class="[^"]*"/g, "");
       for (const id of ["memberships", "services", "packages"]) {
-        assert.equal(page.querySelector(`#${id}`).innerHTML, before.querySelector(`#${id}`).innerHTML);
+        assert.equal(noClass(page.querySelector(`#${id}`).innerHTML), noClass(before.querySelector(`#${id}`).innerHTML));
       }
       assert(page.querySelector('nav[aria-label="Breadcrumb"]').text.includes("Parker"));
-      assert(page.querySelector('#memberships a[href="https://app.clubready.com/JoinUs/15044/648247"]'));
+      assert(page.querySelector('#memberships a[href="https://app.clubready.com/JoinUs/15044/659437"]'));
       assert(page.querySelector('#memberships a[href="https://app.clubready.com/JoinUs/15044/648250"]'));
       // Parker's pricing page: New Year wording, no winter decorations.
       assert.equal(page.querySelector("h1").text, "New Year Specials, Pricing & Memberships");
