@@ -9,6 +9,7 @@ export const zivel_coral_gables_location: Location = {
   state: "FL",
   stateSlug: "florida",
   citySlug: "coral-gables",
+  sessionsDelivered: "Over 20,000",
   openedYear: 2025,
 
   seo: {

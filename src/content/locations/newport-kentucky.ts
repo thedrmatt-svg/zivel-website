@@ -8,6 +8,7 @@ export const zivel_newport_location: Location = {
   state: "KY",
   stateSlug: "kentucky",
   citySlug: "newport",
+  sessionsDelivered: "Over 30,000",
   openedYear: 2025,
 
   seo: {

@@ -93,6 +93,8 @@ export type Location = {
   openedYear?: number;
   /** Owner-supplied figure for the trust bar; defaults to "1,000s". */
   sessionsDelivered?: string;
+  /** Owner-supplied review count for the trust bar, e.g. "280+". */
+  reviewsLabel?: string;
   /** Trust bar label under that figure; defaults to "Sessions Delivered". */
   sessionsDeliveredLabel?: string;
   /** Replaces "Since <openedYear>" in the trust bar, e.g. "Since Feb. 2026". */

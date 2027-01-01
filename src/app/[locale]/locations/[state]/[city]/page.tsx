@@ -62,7 +62,7 @@ function buildTrustBar(location: import("@/types/location").Location, cityDispla
   const yr = location.openedYear ?? 2023;
   if (cached && cached.userRatingCount > 0) {
     const n = cached.userRatingCount;
-    const countLabel = n >= 200 ? "200+" : n >= 100 ? `${Math.floor(n / 10) * 10}+` : `${n}+`;
+    const countLabel = location.reviewsLabel ?? (n >= 200 ? "200+" : n >= 100 ? `${Math.floor(n / 10) * 10}+` : `${n}+`);
     const ratingLabel = cached.rating === 5 ? "5.0" : cached.rating.toFixed(1);
     return [
       { stat: countLabel, label: `${ratingLabel}-Star Reviews` },

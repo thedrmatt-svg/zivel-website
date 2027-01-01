@@ -9,6 +9,8 @@ export const zivel_riverton_location: Location = {
   state: "UT",
   stateSlug: "utah",
   citySlug: "riverton",
+  sessionsDelivered: "Over 70,000",
+  reviewsLabel: "280+",
 
   openedYear: 2023,
 

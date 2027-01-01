@@ -8,6 +8,7 @@ export const zivel_hollywood_location: Location = {
   state: "FL",
   stateSlug: "florida",
   citySlug: "hollywood",
+  sessionsDelivered: "Over 65,000",
   openedYear: 2025,
 
   seo: {
