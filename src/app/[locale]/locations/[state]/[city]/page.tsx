@@ -1564,8 +1564,8 @@ export default async function LocationPage({
       </Fragment>
       <Fragment key="booking">
       {/* ========== BOOKING (LIGHT — always) ========== */}
-      {/* Parker: owner asked for the booking section to be removed. */}
-      {!isBrecksvilleLocation(state, city) && !keepHolidayInfo && <>
+      {/* Parker only: owner asked for the booking section to be removed. */}
+      {!isBrecksvilleLocation(state, city) && !(state === "colorado" && city === "parker") && <>
       <div className="zv-bleed zv-divider-dark-to-light" />
       <section id="book" className="zv-bleed zv-section-light zv-light zv-immersive-section">
         <div className="mx-auto max-w-6xl px-6">

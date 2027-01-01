@@ -659,7 +659,7 @@ test("All holiday location overview cards use the approved gifts copy and their 
     assert.equal(card.querySelector("a").getAttribute("href"), `/locations/${location.stateSlug}/${location.citySlug}/pricing`);
     count++;
   }
-  assert.equal(count, 12);
+  assert.equal(count, 10);
 });
 
 test("Newport restores its saved grouped holiday pages without changing regular pricing", async () => {
@@ -914,7 +914,12 @@ test("Bentonville matches Rogers offers without borrowing checkout links or chan
   for (const getter of ["getHolidayOffers", "getHolidayPricingOffers"]) {
     assert.deepEqual(fields(data[getter](p.state, p.city)), fields(data[getter]("arkansas", "rogers")));
   }
-  for (const file of [mainFile, pricingFile]) {
+  // Main page is the original design with this studio's own details.
+  const main = await r.render(mainFile, p);
+  assert.equal(main.querySelector("h1").text.trim(), "Zivel Bentonville");
+  assert.equal(main.querySelector('section[aria-label="Holiday offers"]'), null);
+  assert(main.text.includes("(479) 481-5990") && !main.text.includes("Zivel Parker"));
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert(page.text.includes("Zivel Bentonville"));
@@ -994,7 +999,12 @@ test("Rogers uses Buckhead offers with pending checkout links and preserves stud
     }
     assert.deepEqual(fields(data[getter](p.state, p.city)), expected);
   }
-  for (const file of [mainFile, pricingFile]) {
+  // Main page is the original design with this studio's own details.
+  const main = await r.render(mainFile, p);
+  assert.equal(main.querySelector("h1").text.trim(), "Zivel Rogers");
+  assert.equal(main.querySelector('section[aria-label="Holiday offers"]'), null);
+  assert(main.text.includes("(479) 519-4417") && !main.text.includes("Zivel Parker"));
+  for (const file of [pricingFile]) {
     const page = await r.render(file, p), before = await standard.render(file, p);
     assert.deepEqual(schema(page), schema(before));
     assert(page.text.includes("Zivel Rogers"));

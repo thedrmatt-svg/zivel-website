@@ -18,9 +18,9 @@ const HOLIDAY_ENABLED_LOCATIONS = new Set([
 // holiday presentation remains enabled. Disabling holiday mode also restores it.
 export const HOLIDAY_PRICING_SIGNUP_PAUSED = true;
 
-// Main location page uses the studio photo with an info-style hero and a black
-// trust bar. The pricing page is still in holiday mode.
-const EVERGREEN_MAIN_PAGE = new Set(["colorado/parker"]);
+// Main location pages using the studio photo with an info-style hero and a black
+// trust bar. Their pricing pages keep their own seasonal setting.
+const EVERGREEN_MAIN_PAGE = new Set(["colorado/parker", "arkansas/bentonville", "arkansas/rogers"]);
 
 export function hasEvergreenMainPage(stateSlug: string, citySlug: string): boolean {
   return EVERGREEN_MAIN_PAGE.has(`${stateSlug}/${citySlug}`);
