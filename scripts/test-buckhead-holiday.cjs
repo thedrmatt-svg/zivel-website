@@ -961,7 +961,7 @@ test("Bentonville matches Rogers offers without borrowing checkout links or chan
           `https://app.clubready.com/JoinUs/14839/${checkout}`);
         assert(cards[index].querySelector("a").text.includes("Buy Now"));
       }
-      assert.equal(page.querySelector("h1").text, "Holiday Specials, Pricing & Memberships");
+      assert.equal(page.querySelector("h1").text, "New Year Specials, Pricing & Memberships");
       assert.equal(cards[5].querySelector("h2").text, "BOGO BODY CONTOURING");
       assert.equal(cards[5].querySelector(".price").text, "$350");
       assert.equal(cards[5].querySelector("a").getAttribute("href"),
@@ -974,7 +974,8 @@ test("Bentonville matches Rogers offers without borrowing checkout links or chan
       }
       assert.deepEqual(page.querySelector('nav[aria-label="Pricing sections"]').querySelectorAll("a")
         .map(a => a.getAttribute("href")), ["#specials", "#memberships", "#services", "#packages"]);
-      assert(page.querySelector(".snowfall"));
+      assert.equal(page.querySelector(".snowfall"), null);
+      assert.equal(page.querySelector(".bow"), null);
     }
   }
   assert.deepEqual(r.gates, [{ citySlug: "bentonville", bypass: true }]);
@@ -1059,8 +1060,9 @@ test("Rogers uses Buckhead offers with pending checkout links and preserves stud
         r.source("src/lib/data/location-service-images").getLocationServiceImage("rogers", "cryo-slimming"));
       assert.equal(contouring.querySelector("a").getAttribute("href"),
         "https://app.clubready.com/JoinUs/14838/656935");
-      assert.equal(page.querySelector("h1").text, "Holiday Specials, Pricing & Memberships");
-      assert(page.querySelector(".snowfall"));
+      assert.equal(page.querySelector("h1").text, "New Year Specials, Pricing & Memberships");
+      assert.equal(page.querySelector(".snowfall"), null);
+      assert.equal(page.querySelector(".bow"), null);
       for (const id of ["memberships", "services", "packages"]) {
         assert.equal(page.querySelector(`#${id}`).innerHTML, before.querySelector(`#${id}`).innerHTML);
       }

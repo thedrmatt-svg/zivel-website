@@ -163,10 +163,11 @@ export default async function LocationPricingPage({
   );
   const compactHolidayPricing = groupedHolidayPricing ||
     (holidayEnabled && state === "colorado" && (city === "parker" || city === "highlands-ranch"));
-  // Parker shows New Year wording on a black page, with the same offers.
-  const newYear = holidayEnabled && state === "colorado" && city === "parker";
+  // New Year hero on a black page, with each studio's own offers.
+  const parker = state === "colorado" && city === "parker";
+  const newYear = holidayEnabled && (parker || (state === "arkansas" && (city === "bentonville" || city === "rogers")));
   const winterTheme = holidayEnabled && !newYear;
-  const specialsLabel = newYear ? "New Year Specials" : "Holiday Specials";
+  const specialsLabel = newYear && parker ? "New Year Specials" : "Holiday Specials";
   const holidayOffers = getHolidayPricingOffers(location.stateSlug, location.citySlug);
   const holidayMembershipStart = state === "kentucky" && city === "newport" ? 9 : 6;
 
@@ -428,7 +429,7 @@ export default async function LocationPricingPage({
                         <div className="flex items-start justify-between gap-3 mb-4">
                           <div className="font-semibold text-white/90 text-lg">{tier.name}</div>
                           {tier.mostPopular && (
-                            <span className={newYear
+                            <span className={newYear && parker
                               ? "absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-[var(--zivel-gold)] px-4 py-1 text-xs font-semibold text-black"
                               : "rounded-full bg-[var(--zivel-gold)] px-3 py-1 text-xs font-semibold text-black shrink-0"}>
                               Most Popular
@@ -458,7 +459,7 @@ export default async function LocationPricingPage({
                           href={tier.bookingUrl ?? LOCATION_MEMBERSHIP_LINKS[location.citySlug]?.[tier.name.toLowerCase()] ?? bookingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={newYear
+                          className={newYear && parker
                             ? `${locationButtonClass} mt-6 w-full`
                             : "mt-6 block w-full rounded-full border border-[var(--zivel-gold)] py-3 text-center text-sm font-semibold text-[var(--zivel-gold)] transition-all duration-200 hover:bg-[var(--zivel-gold)] hover:text-black"}
                         >
