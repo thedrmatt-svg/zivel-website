@@ -22,6 +22,7 @@ const SERVICE_CARD_LINKS: Record<string, Record<string, Partial<ServiceCardActio
     "cryo-lift-facial": { buyHref: "https://app.clubready.com/JoinUs/15044/659430" },
     "cryo-slimming": { buyHref: "https://app.clubready.com/JoinUs/15044/659427" },
     "cryo-toning": { buyHref: "https://app.clubready.com/JoinUs/15044/659428" },
+    "cryo-soothe": { buyHref: "https://app.clubready.com/JoinUs/15044/659431" },
   },
 };
 

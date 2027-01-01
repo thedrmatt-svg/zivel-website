@@ -63,7 +63,7 @@ export default function HolidayLocationHero({
       <section className={heroText ? `${styles.locationInfo} ${styles.plainHero}` : styles.locationInfo} aria-labelledby={headingId}>
         <div className={styles.infoInner}>
           <div className={styles.locationDetails}>
-            <p className={styles.locationEyebrow}>{studioName}, {location.state}</p>
+            <p className={styles.locationEyebrow}>{location.heroAreaLabel ?? `${studioName}, ${location.state}`}</p>
             <Heading id={headingId}>{location.name}</Heading>
             <p className={styles.seasonalMessage}>
               {heroText ?? (

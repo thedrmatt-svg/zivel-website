@@ -9,6 +9,9 @@ export const zivel_cumming_windermere_location: Location = {
   stateSlug: "georgia",
   citySlug: "windermere",
   openedYear: 2025,
+  sessionsDelivered: "Over 16,000",
+  sessionsDeliveredLabel: "Services Delivered",
+  heroAreaLabel: "Cumming, GA",
   updatedAt: "2026-07-08",
 
   seo: {

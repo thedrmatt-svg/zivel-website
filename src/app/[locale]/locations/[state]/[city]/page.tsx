@@ -66,14 +66,14 @@ function buildTrustBar(location: import("@/types/location").Location, cityDispla
     const ratingLabel = cached.rating === 5 ? "5.0" : cached.rating.toFixed(1);
     return [
       { stat: countLabel, label: `${ratingLabel}-Star Reviews` },
-      { stat: location.sessionsDelivered ?? "1,000s", label: "Sessions Delivered" },
-      { stat: `Since ${yr}`, label: `Serving ${cityDisplay}` },
+      { stat: location.sessionsDelivered ?? "1,000s", label: location.sessionsDeliveredLabel ?? "Sessions Delivered" },
+      { stat: location.sinceLabel ?? `Since ${yr}`, label: `Serving ${cityDisplay}` },
     ];
   }
   return [
     { stat: "200+", label: "5.0-Star Reviews" },
-    { stat: location.sessionsDelivered ?? "1,000s", label: "Sessions Delivered" },
-    { stat: `Since ${yr}`, label: `Serving ${cityDisplay}` },
+    { stat: location.sessionsDelivered ?? "1,000s", label: location.sessionsDeliveredLabel ?? "Sessions Delivered" },
+    { stat: location.sinceLabel ?? `Since ${yr}`, label: `Serving ${cityDisplay}` },
   ];
 }
 

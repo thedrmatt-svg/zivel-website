@@ -10,6 +10,8 @@ export const zivel_buckhead_location: Location = {
   stateSlug: "georgia",
   citySlug: "buckhead",
   openedYear: 2026,
+  sinceLabel: "Since Feb. 2026",
+  sessionsDelivered: "Over 10,000",
 
   seo: {
     title: "Zivel Buckhead",
