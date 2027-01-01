@@ -1,4 +1,5 @@
 import { serializeJsonLd } from "@/lib/structured-data";
+import { hidesSchedulingNotices } from "@/lib/data/service-card-links";
 import { locationButtonClass } from "@/components/location/location-button";
 import type { Metadata } from "next";
 import { getLocationCity, getLocationDisplayPrices, getPriorityLocationServices, hasUnavailableServiceMention } from "@/lib/location-presentation";
@@ -359,7 +360,7 @@ export default async function LocationPricingPage({
         </div>
       </section>
 
-      {!newYear && location.services.some(service => service.scheduling && service.scheduling !== "online") && (
+      {!hidesSchedulingNotices(location) && location.services.some(service => service.scheduling && service.scheduling !== "online") && (
         <section className="mx-auto max-w-6xl px-6 py-8" aria-label={locale === "es" ? "Programación de servicios" : "Service scheduling"}>
           <div className="grid gap-6 md:grid-cols-3">
             {location.services.filter(service => service.scheduling && service.scheduling !== "online").map(service => (

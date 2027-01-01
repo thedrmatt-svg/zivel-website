@@ -25,7 +25,13 @@ const SERVICE_CARD_LINKS: Record<string, Record<string, Partial<ServiceCardActio
 const PREMIUM_SLUGS = ["cryo-slimming", "cryo-toning", "cryo-lift-facial", "cryo-soothe"];
 
 /** Studios with service cards split under the pricing page's two headings. */
-const GROUPED_STUDIOS = ["colorado/parker"];
+const GROUPED_STUDIOS = ["colorado/parker", "arkansas/bentonville", "arkansas/rogers"];
+
+/** Owner asked for no scheduling notices on these studios' main and pricing pages. */
+export function hidesSchedulingNotices(location: Location): boolean {
+  return ["colorado/parker", "arkansas/bentonville", "arkansas/rogers"]
+    .includes(`${location.stateSlug}/${location.citySlug}`);
+}
 
 export function getServiceCardGroups<T extends { slug: string }>(location: Location, services: T[]) {
   if (!GROUPED_STUDIOS.includes(`${location.stateSlug}/${location.citySlug}`)) {

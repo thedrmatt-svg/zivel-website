@@ -361,6 +361,11 @@ button {
   background: rgba(212, 175, 55, 0.06);
 }
 
+/* Scheduling notices and their phone links stay readable on light sections. */
+.zv-light [data-service-scheduling] :is(p, a) {
+  color: #35322d;
+}
+
 .zv-light .zv-luxury-card {
   background: rgba(0, 0, 0, 0.02);
   border-color: rgba(0, 0, 0, 0.08);

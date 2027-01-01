@@ -30,7 +30,7 @@ import PricingSection from "@/components/location/PricingSection";
 // import StoreSection from "@/components/location/StoreSection"; // hidden until ready
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ServiceImageCard from "@/components/location/ServiceImageCard";
-import { getServiceCardActions, getServiceCardGroups } from "@/lib/data/service-card-links";
+import { getServiceCardActions, getServiceCardGroups, hidesSchedulingNotices } from "@/lib/data/service-card-links";
 import ServiceSchedulingNotice from "@/components/location/ServiceSchedulingNotice";
 import CherryWidget from "@/components/widgets/CherryWidget";
 import { getLocationByPath, locations } from "@/lib/data/locations";
@@ -1023,7 +1023,7 @@ export default async function LocationPage({
                 )}
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {group.services.map((s, idx) => (
-                    <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className={getServiceCardActions(location, s.slug) ? "flex flex-col" : undefined}>
+                    <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className="flex flex-col">
                       <ServiceImageCard
                         slug={s.slug}
                         name={s.name}
@@ -1037,7 +1037,7 @@ export default async function LocationPage({
                         comingSoon={s.comingSoon}
                         actions={getServiceCardActions(location, s.slug)}
                       />
-                      {!getServiceCardActions(location, s.slug) && <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />}
+                      {!hidesSchedulingNotices(location) && <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />}
                     </ScrollReveal>
                   ))}
                 </div>
@@ -1062,7 +1062,7 @@ export default async function LocationPage({
                 )}
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {group.services.map((s, idx) => (
-                    <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className={getServiceCardActions(location, s.slug) ? "flex flex-col" : undefined}>
+                    <ScrollReveal key={s.slug} variant="fade-up" delay={idx * 80} className="flex flex-col">
                       <ServiceImageCard
                         slug={s.slug}
                         name={s.name}
@@ -1076,7 +1076,7 @@ export default async function LocationPage({
                         comingSoon={s.comingSoon}
                         actions={getServiceCardActions(location, s.slug)}
                       />
-                      {!getServiceCardActions(location, s.slug) && <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />}
+                      {!hidesSchedulingNotices(location) && <ServiceSchedulingNotice location={location} service={s.slug} locale={locale} />}
                     </ScrollReveal>
                   ))}
                 </div>

@@ -9,6 +9,7 @@ export const zivel_bentonville_location: Location = {
   stateSlug: "arkansas",
   citySlug: "bentonville",
   openedYear: 2023,
+  sessionsDelivered: "Nearly 100,000",
 
   seo: {
     title: "Zivel Bentonville",

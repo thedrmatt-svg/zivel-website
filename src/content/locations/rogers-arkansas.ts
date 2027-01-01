@@ -9,6 +9,7 @@ export const zivel_rogers_location: Location = {
   stateSlug: "arkansas",
   citySlug: "rogers",
   openedYear: 2024,
+  sessionsDelivered: "50,000+",
 
   seo: {
     title: "Zivel Rogers",
