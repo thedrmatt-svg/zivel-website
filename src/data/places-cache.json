@@ -1,6 +1,6 @@
 {
   "_comment": "Pre-fetched Google Places data. Run `npm run fetch-places` to refresh.",
-  "_generatedAt": "2026-12-15T21:28:49.090Z",
+  "_generatedAt": "2027-01-01T09:34:56.740Z",
   "ChIJR09Pun4RyYcRxkI5BNchv1o": {
     "locationPath": "arkansas/bentonville",
     "rating": 5,
@@ -11,7 +11,7 @@
         "authorName": "Lana Soto",
         "authorUri": "https://www.google.com/maps/contrib/101049277578967281853/reviews",
         "rating": 5,
-        "relativeTime": "a month ago",
+        "relativeTime": "2 months ago",
         "text": "Incredibly nice and welcoming staff. I did the 7 session package cryoslimming and was able to finally lose about 12 pounds that I previously could not move due to perimenopause. So glad I made the choice and now fit into my old jeans again! I'm feeling great. Thanks Zivel!"
       },
       {
@@ -43,7 +43,7 @@
         "text": "I am so completely impressed with all the services available at such a great price. Compression therapy and float therapy are my go to treatments after workouts, traveling  or tiresome tasks. Today, after a longer than usual tread session, my lower back and hamstrings were TIGHT and painful. I immediately went for the compression therapy and Cheri and Stacie suggested I come back for a  cryo-soothing session for localized pain and inflammation later in the afternoon. By the time I returned, after compression , I was already experiencing relief. The cryo  session with Janya was incredible and relieved any lingering discomfort. If you are looking for recovery services with state of the art equipment and wonderful people, Zivel Bentonville is the place for you!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJjaywtH29VogRFXe1l_SIid0": {
     "locationPath": "north-carolina/belmont",
@@ -55,21 +55,14 @@
         "authorName": "Ben McLean",
         "authorUri": "https://www.google.com/maps/contrib/109668306284843629300/reviews",
         "rating": 5,
-        "relativeTime": "5 months ago",
-        "text": "I've lived in Belmont for years and have frequented various semi-similar businesses in the past, primarily in Charlotte, but this was my first time visiting Zivel. Such a great addition to our downtown. I generally love a good thermal circuit, but I had specific needs this time with a tweaked shoulder in advance of a golf tournament.\n\nZivel, its owner, and all staff were incredible. Gave me a great deal on whole body cryo, localized cryo, and compression therapy to help me prepare for the week ahead. The facilities are awesome and clean. The flexibility of walking in or seamlessly making appointments via the app make it easy.\n\nI've spent a lot of time doing cryo, red light, compression, infrared sauna and float, but have never found such a great place so close to home. They even have an oxygen bar, or if you need a gift idea for the wife, buy her a cryo facial lift.\n\nHighly recommend checking out if you're not familiar or if you've been curious. They'll take good care of you there."
-      },
-      {
-        "authorName": "Daisy Matute",
-        "authorUri": "https://www.google.com/maps/contrib/107906647277293805090/reviews",
-        "rating": 5,
         "relativeTime": "6 months ago",
-        "text": "Ashley is a great esthetician who provides a relaxing experience and really pays attention to your skin’s needs. She’s professional, gentle, and gives helpful skincare advice without being pushy. I always leave feeling refreshed and well cared for."
+        "text": "I've lived in Belmont for years and have frequented various semi-similar businesses in the past, primarily in Charlotte, but this was my first time visiting Zivel. Such a great addition to our downtown. I generally love a good thermal circuit, but I had specific needs this time with a tweaked shoulder in advance of a golf tournament.\n\nZivel, its owner, and all staff were incredible. Gave me a great deal on whole body cryo, localized cryo, and compression therapy to help me prepare for the week ahead. The facilities are awesome and clean. The flexibility of walking in or seamlessly making appointments via the app make it easy.\n\nI've spent a lot of time doing cryo, red light, compression, infrared sauna and float, but have never found such a great place so close to home. They even have an oxygen bar, or if you need a gift idea for the wife, buy her a cryo facial lift.\n\nHighly recommend checking out if you're not familiar or if you've been curious. They'll take good care of you there."
       },
       {
         "authorName": "Reece Wolfe",
         "authorUri": "https://www.google.com/maps/contrib/114758871453220851579/reviews",
         "rating": 5,
-        "relativeTime": "6 months ago",
+        "relativeTime": "7 months ago",
         "text": "Professional, knowledgeable, and attentive. Ashley created a relaxing experience and provided excellent care with great attention to detail. My skin felt refreshed and looked amazing afterward. Highly recommend!"
       },
       {
@@ -80,14 +73,21 @@
         "text": "I have been a member of Zivel Belmont for almost one year. I can't get over there enough. Cryo by far is the best and the staff is outstanding especially Sidney and and Crystal but I love coach as well. If you've never experienced this, you need to try it out. It's the most refreshing thing in the whole wide world. Very clean, very well located, and worth every penny."
       },
       {
-        "authorName": "Melanie Lara",
-        "authorUri": "https://www.google.com/maps/contrib/108378229455720491649/reviews",
+        "authorName": "Daisy Matute",
+        "authorUri": "https://www.google.com/maps/contrib/107906647277293805090/reviews",
         "rating": 5,
-        "relativeTime": "6 months ago",
-        "text": "I’ve been struggling with numerous deep scars on my face caused by acne. Ashley has been incredibly helpful to me with her recommendations and overall work as an esthetician. I truly appreciate her assistance!"
+        "relativeTime": "7 months ago",
+        "text": "Ashley is a great esthetician who provides a relaxing experience and really pays attention to your skin’s needs. She’s professional, gentle, and gives helpful skincare advice without being pushy. I always leave feeling refreshed and well cared for."
+      },
+      {
+        "authorName": "makayla",
+        "authorUri": "https://www.google.com/maps/contrib/110059029316161882066/reviews",
+        "rating": 5,
+        "relativeTime": "7 months ago",
+        "text": "Ashley is an amazing esthetician with outstanding communication skills and very informative, shes super sweet and is soo good at making you feel comfortable and relaxed! I definitely recommend ASHLEY"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJhUVltrPnMIgRR5CgLcH6kEg": {
     "locationPath": "ohio/brecksville",
@@ -99,7 +99,7 @@
         "authorName": "Melanie KittenLady",
         "authorUri": "https://www.google.com/maps/contrib/102913383645142870282/reviews",
         "rating": 5,
-        "relativeTime": "2 months ago",
+        "relativeTime": "3 months ago",
         "text": "Let’s start by saying I’m not a spa girl now that being said my experience with Zivel/Brecksville was nothing but good. Start to finish. I was greeted very warmingly and had the pleasure of meeting the owners and got a personal tour of the facility. Warm, clean, relaxing and very inviting. As for the facial it’s was amazing how much of a difference it made to my skin. The session itself was relaxing and it truly made my skin glow. I will be returning on a regular basis. Thanks so much."
       },
       {
@@ -131,12 +131,12 @@
         "text": "If you're suffering from painful muscles and joints or just need some de-stressing time, Zivel is the perfect place for both.  The Staff are personable and do not pressure you to sign up for any services or try anything you're not comfortable with. They make your experience fun and relaxing and their top priority is You the Customer and ensuring you are safe, comfortable and relaxed while you are at Zivel.  Always clean and able to work with my schedule.  Highly recommend Zivel in Brecksville for Cryotherapy, Infared Light Therapy, Sauna, Compression for legs & arms, oxygen bar, float room, and massage therapy."
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJy62rJ3MF9YgRvu9Ok1SKNVk": {
     "locationPath": "georgia/buckhead",
     "rating": 5,
-    "userRatingCount": 111,
+    "userRatingCount": 113,
     "googleMapsUri": "https://maps.google.com/?cid=6428196138994560958&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
       {
@@ -145,6 +145,13 @@
         "rating": 5,
         "relativeTime": "3 months ago",
         "text": "⭐️⭐️⭐️⭐️⭐️\n\nAmazing experience at Zivel Buckhead! I tried the red light therapy, infrared sauna, and compression therapy, and loved all three. The place is beautiful, super clean, relaxing, and perfect after a long workday or for a wellness day with a friend.\n\nSpecial shoutout to Tia! She was incredibly friendly, caring, and made the whole experience even better. I’ll definitely be back whenever I’m in the area. Highly recommend! ❤️\n\nI wish will be a place like that on the south area!!"
+      },
+      {
+        "authorName": "Joe Dillon",
+        "authorUri": "https://www.google.com/maps/contrib/106136266365271215170/reviews",
+        "rating": 5,
+        "relativeTime": "2 weeks ago",
+        "text": "I recently was visiting Drs at the Shepherd Center and come across Zivel! Man what a find I was met at the door by the associate and I was impressed the minute I walked in with how clean and welcoming it was. I was shown each piece of equipment and explained what they did. I immediately proceeded and after my session my whole body was buzzing and felt amazing.\nI also got a chance to meet the owner and what a diamond she is. So nice and extremely intelligent.\nCan’t wait to come back at the beginning of the year and use this awesome place to enhance my medical recovery! Thank you Zivel you guys are life savers!"
       },
       {
         "authorName": "Ellie X",
@@ -157,69 +164,62 @@
         "authorName": "Daneé McNatte",
         "authorUri": "https://www.google.com/maps/contrib/108727859850279011234/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
+        "relativeTime": "4 months ago",
         "text": "My partner and I visited Zivel in Buckhead for my birthday while we were visiting Atlanta from out of town, and we had such a great experience! We purchased day passes and got to try the lymphatic compression, red light therapy, cryo oxygen, and sauna float.\n\nThe owner was so nice and welcoming! She gave us a tour of the facility and was really knowledgeable about all of the amenities, which I really appreciated. Everything felt clean, relaxing, and welcoming from the moment we walked in.\n\nIt was such a fun way to spend part of my birthday and get some much-needed relaxation in. I would definitely recommend Zivel for a special occasion, a self-care day, or even just some routine rejuvenation. If you’re in the Atlanta area, definitely consider supporting this small business — we really enjoyed our visit! 🤍✨"
       },
       {
         "authorName": "Crystal Wood",
         "authorUri": "https://www.google.com/maps/contrib/114766759652212562537/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
+        "relativeTime": "4 months ago",
         "text": "I’ve had such a great experience with Zivel Buckhead! From the moment you walk in, the atmosphere is welcoming, relaxing, and genuinely focused on helping you feel your best.\n\nWhat really stands out to me is the people. The team is knowledgeable, friendly, and takes the time to make you feel comfortable and explain the different services without ever making you feel pressured.\n\nI also love the variety of wellness and recovery options available in one place. Whether you’re looking to relax, recover, recharge, or simply take a little better care of yourself, there’s something for you.\n\nIf you’ve been curious about Zivel Buckhead, I definitely recommend giving them a try. Great people, great environment, and a wonderful addition to the Buckhead community!"
-      },
-      {
-        "authorName": "Tosha Rogers",
-        "authorUri": "https://www.google.com/maps/contrib/106508348445388249251/reviews",
-        "rating": 5,
-        "relativeTime": "a month ago",
-        "text": "Let me tell you, the cryo facial Is absolutely  amazing!!! I thought i was gonna get filler and some cosmetic things done. NO!!!!!! It feels great. My skin, complexion and under eyes look amazing!!! Dioni is amazing. Ask for him and tell him I sent you!!!!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJFdsggG9NE4cR0dKogMxsgbI": {
     "locationPath": "colorado/briargate",
     "rating": 5,
-    "userRatingCount": 106,
+    "userRatingCount": 110,
     "googleMapsUri": "https://maps.google.com/?cid=12862681636334523089&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
+      {
+        "authorName": "URSULA MAZIK",
+        "authorUri": "https://www.google.com/maps/contrib/101565861729341598106/reviews",
+        "rating": 5,
+        "relativeTime": "2 weeks ago",
+        "text": "I’ve had a great experience at Zivel! I’ve tried the red light therapy twice so far and have really enjoyed my visits. Gracie at the front desk is so sweet and informative. She took the time to explain the benefits of the different services, which made the experience even better. The package pricing seems very reasonable, too! The only downside is that parking can be a little tricky depending on the time of day, but overall, it’s a wonderful place for some self-care. Looking forward to coming back! 💗"
+      },
       {
         "authorName": "Martin Marshall",
         "authorUri": "https://www.google.com/maps/contrib/104493550146734914662/reviews",
         "rating": 5,
-        "relativeTime": "a month ago",
+        "relativeTime": "2 months ago",
         "text": "Zivel is like your home away from home… they have everything you need to relax, recharge, and help your body recover. And the cherry on top is the super awesome and friendly staff, shoutout to Gracie! Do yourself a favor and treat your body to all the recovery it deserves 🤗"
       },
       {
-        "authorName": "Abigail King",
-        "authorUri": "https://www.google.com/maps/contrib/102610744137457763762/reviews",
+        "authorName": "Payton Dugas",
+        "authorUri": "https://www.google.com/maps/contrib/110031149422602544799/reviews",
         "rating": 5,
-        "relativeTime": "5 months ago",
-        "text": "I got a Cryo Facial from April at ZIVEL Performance & Recovery, and it was an amazing experience! I have TMJ, and the cold therapy gave me relief from the daily pain I deal with. April was incredibly knowledgeable, and her consultation was thorough and professional. You can tell she genuinely cares about her clients and loves what she does. The results exceeded my expectations, and I'll definitely be coming back. 10/10 recommend! If you're skeptical, like I was, it worked for me."
+        "relativeTime": "a week ago",
+        "text": "Super relaxing experience. My favorite was the compression legs. We did the sauna, red light and the freezer"
+      },
+      {
+        "authorName": "shilynn romero",
+        "authorUri": "https://www.google.com/maps/contrib/113837657274010074615/reviews",
+        "rating": 5,
+        "relativeTime": "2 weeks ago",
+        "text": "Gracie was amazing, She gave me a tour of all the different therapies that were offered at Zivel and made sure that I was informed about the benefits of each different service. I’d love to come back. Everything is clean and sanitized and welcoming. I’m gonna take my husband here!!"
       },
       {
         "authorName": "Mary Cochran-Ormbrek",
         "authorUri": "https://www.google.com/maps/contrib/103918470986998765910/reviews",
         "rating": 5,
-        "relativeTime": "2 months ago",
+        "relativeTime": "3 months ago",
         "text": "I wish I could give them 10 stars! This place is truly wonderful! The service from all the people that work there is outstanding. Everyone has a great and positive attitude. Very professional and friendly! I highly recommend coming here. This will be the best decision of your life."
-      },
-      {
-        "authorName": "Todd Talbott",
-        "authorUri": "https://www.google.com/maps/contrib/110987973239337525167/reviews",
-        "rating": 5,
-        "relativeTime": "a month ago",
-        "text": "I highly recommend Zivel Performance and Recovery to anyone looking to improve their performance, enhance recovery, or simply invest in their overall well-being.\n\nI’ve had an outstanding experience at Zivel Performance and Recovery! The staff is phenomenal—friendly, knowledgeable, professional, and genuinely committed to helping you achieve your goals. From the moment you walk in, you feel welcomed and know you’re in good hands.\n\nThey took the time to thoroughly explain all the equipment and recovery modalities, answered every question I had, and made sure I understood the benefits of each option. Most importantly, they worked with me to develop a personalized plan tailored to my individual needs and goals. Their willingness to help and ensure I was comfortable throughout the process really sets them apart.\nThe facility is exceptionally clean, well-maintained, and inviting, and all the equipment is spotless. Scheduling appointments is easy and convenient, and their communication is excellent. They do a great job keeping you informed and making the entire experience seamless.\n\nOverall, Zivel delivers an exceptional combination of knowledgeable staff, personalized care, outstanding facilities, and excellent customer service. It’s clear that they genuinely care about their clients and want to help them perform at their best and recover effectively."
-      },
-      {
-        "authorName": "Kodi Curnow",
-        "authorUri": "https://www.google.com/maps/contrib/115384945333940918677/reviews",
-        "rating": 5,
-        "relativeTime": "4 months ago",
-        "text": "This place is awesome!! The staff is fantastic! Super clean!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJASK_6UO32YgRpFki1ZCosJc": {
     "locationPath": "florida/coral-gables",
@@ -228,6 +228,20 @@
     "googleMapsUri": "https://maps.google.com/?cid=10930421635632748964&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
       {
+        "authorName": "Sandeep Kaur",
+        "authorUri": "https://www.google.com/maps/contrib/111449154069211073449/reviews",
+        "rating": 5,
+        "relativeTime": "9 months ago",
+        "text": "Zivel Wellness is truly my go-to sanctuary for everything from cryotherapy and infrared sauna to red light therapy, cryo slimming, and facials. The owners are incredibly knowledgeable and genuinely passionate about wellness, and you can feel their energy carried throughout the entire space—it creates such a grounded, calming environment. It’s warm, beautifully designed, and instantly relaxing—from the clean, comfortable robes and fresh towels to the thoughtful touches and overall ambiance. Every visit feels like a full reset, not just a treatment! 10/10 highly recommend! ."
+      },
+      {
+        "authorName": "Christian Gómez",
+        "authorUri": "https://www.google.com/maps/contrib/100820590373758668694/reviews",
+        "rating": 5,
+        "relativeTime": "4 months ago",
+        "text": "Absolutely incredible experience at Zivel Wellness Center in Coral Gables! Today was my first visit, and I honestly walked out absolutely mind-blown. I did the infrared sauna and the cryotherapy chamber, and I could genuinely feel the difference afterward—I felt refreshed, recovered, and energized after just one session.\n\nMike and the entire staff were amazing. The customer service is truly beyond excellent. Everyone was professional, welcoming, and made me feel comfortable from the moment I walked in.\n\nIf you’re looking for a place focused on recovery, wellness, and feeling your absolute best, I highly recommend Zivel Wellness Center. I’m already looking forward to my next visit! ⭐️⭐️⭐️⭐️⭐️"
+      },
+      {
         "authorName": "aisha fuster",
         "authorUri": "https://www.google.com/maps/contrib/113749128164602521330/reviews",
         "rating": 5,
@@ -235,35 +249,21 @@
         "text": "⭐⭐⭐⭐⭐ An Absolutely Exceptional Experience at Zivel Spa!\n\nZivel is truly a hidden gem and an absolute oasis of relaxation, rejuvenation, and luxury! From the moment you walk through the doors, you are welcomed into a serene, inviting atmosphere that makes you feel instantly relaxed and completely taken care of. Every detail reflects a commitment to excellence, from the beautiful ambiance to the outstanding service and the overall experience.\nThe staff is warm, professional, attentive, and genuinely passionate about making every visit special. You can feel the difference when a place truly cares about its guests, and Zivel goes above and beyond to create an experience that feels both luxurious and personal. I highly recommend this place. So, if you’re looking for a place that offers  infrared sauna, compression therapy, oxygen bar, Red Light therapy, cryo slimming and toning, body contouring, Dry float,cryolife facial and Cryotherapy this is the place for you! So Whether you’re visiting to unwind, recharge, or simply take some much-needed time for yourself, Zivel delivers an experience that leaves you feeling refreshed, renewed, and pampered. It’s more than just a spa visit; it’s an opportunity to step away from the stresses of everyday life and focus on your well-being. I cannot recommend Zivel highly enough! If you’re looking for a spa that combines exceptional service, a relaxing atmosphere, and an elevated wellness experience, Zivel is absolutely the place to go. I look forward to returning and would wholeheartedly recommend it to anyone looking for a truly wonderful spa experience. Five stars all the way! ✨"
       },
       {
-        "authorName": "Jill Staggs",
-        "authorUri": "https://www.google.com/maps/contrib/109009688698632473936/reviews",
+        "authorName": "Christian Wing",
+        "authorUri": "https://www.google.com/maps/contrib/103683803602120266039/reviews",
         "rating": 5,
-        "relativeTime": "3 weeks ago",
-        "text": "We went to another place and it was not as convenient as Zivel was for scheduling. The staff is wonderful and the special was extremely helpful since we were from out of town. I highly recommend Zivel Coral Gables for their services and welcoming staff. Will definitely be back when im back in Miami next year!"
+        "relativeTime": "3 months ago",
+        "text": "Came to Zivel for cryo and infrared sauna a couple days before my Hyrox. It's couple-owned, and you can tell they really care. The service is cool and super personal. I've done recovery elsewhere, but the equipment here is noticeably better. Felt fresh going into race day. Will definitely be back."
       },
       {
         "authorName": "Grace O'Malley",
         "authorUri": "https://www.google.com/maps/contrib/112355562491779062900/reviews",
         "rating": 5,
-        "relativeTime": "2 weeks ago",
+        "relativeTime": "a month ago",
         "text": "I’m training for my fifth marathon right now and this is by far the best recovery place I could go to as a student who doesn’t want to spend hundreds of dollars on a service. I was able to do three different recovery treatments for $59!! Highly recommend the red white sauna in the dry float"
-      },
-      {
-        "authorName": "Sandeep Kaur",
-        "authorUri": "https://www.google.com/maps/contrib/111449154069211073449/reviews",
-        "rating": 5,
-        "relativeTime": "8 months ago",
-        "text": "Zivel Wellness is truly my go-to sanctuary for everything from cryotherapy and infrared sauna to red light therapy, cryo slimming, and facials. The owners are incredibly knowledgeable and genuinely passionate about wellness, and you can feel their energy carried throughout the entire space—it creates such a grounded, calming environment. It’s warm, beautifully designed, and instantly relaxing—from the clean, comfortable robes and fresh towels to the thoughtful touches and overall ambiance. Every visit feels like a full reset, not just a treatment! 10/10 highly recommend! ."
-      },
-      {
-        "authorName": "Christian Gómez",
-        "authorUri": "https://www.google.com/maps/contrib/100820590373758668694/reviews",
-        "rating": 5,
-        "relativeTime": "3 months ago",
-        "text": "Absolutely incredible experience at Zivel Wellness Center in Coral Gables! Today was my first visit, and I honestly walked out absolutely mind-blown. I did the infrared sauna and the cryotherapy chamber, and I could genuinely feel the difference afterward—I felt refreshed, recovered, and energized after just one session.\n\nMike and the entire staff were amazing. The customer service is truly beyond excellent. Everyone was professional, welcoming, and made me feel comfortable from the moment I walked in.\n\nIf you’re looking for a place focused on recovery, wellness, and feeling your absolute best, I highly recommend Zivel Wellness Center. I’m already looking forward to my next visit! ⭐️⭐️⭐️⭐️⭐️"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJV-6ARVqb9YgRj0e_jO2WQ1g": {
     "locationPath": "georgia/windermere",
@@ -275,14 +275,14 @@
         "authorName": "T Harmon",
         "authorUri": "https://www.google.com/maps/contrib/108722310513819759785/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
+        "relativeTime": "4 months ago",
         "text": "I’ve had a wonderful experience with Zivel and have really enjoyed incorporating their wellness services into my routine. The staff is always welcoming, knowledgeable, and attentive, and the atmosphere makes every visit feel both relaxing and rejuvenating.\nI’ve been using several of their services, including Red Light Therapy, Cryotherapy, Infrared Sauna, and Cryoslim, and I appreciate having so many wellness and recovery options available in one place. I especially enjoy how refreshed and energized I feel after my sessions.\nWhat really stands out to me is the overall experience. The team takes the time to explain the services, answer my questions, and make sure I’m comfortable throughout each treatment. The facility is clean, modern, and inviting, which makes it easy to look forward to my appointments.\nIf you’re interested in adding recovery, relaxation, and wellness treatments to your self-care routine, I definitely recommend giving Zivel a try. I’ve been very pleased with the service and my experience!"
       },
       {
         "authorName": "Ken K",
         "authorUri": "https://www.google.com/maps/contrib/104637632435412895698/reviews",
         "rating": 5,
-        "relativeTime": "2 months ago",
+        "relativeTime": "3 months ago",
         "text": "I’ve been coming to Zivel Recovery in Cumming since they opened. I initially started with compression and cryotherapy, but these days I primarily use the sauna. It’s become one of my favorite ways to finish a workout.\n\nIt’s on the pricier side, but there’s a level of professionalism and attention to detail that sets it apart. When you’re paying for a premium experience, you expect consistency, and they deliver. The sauna towels are always stocked, water bottles are available up front, and the space consistently looks clean and well cared for. Those little things matter, especially when you’re a regular customer.\n\nThe biggest plus for me is the convenience. I can book an appointment from my phone while I’m working out and head straight over afterward. It fits seamlessly into my routine without extra planning or hassle.\n\nWhat keeps me coming back is knowing what to expect every time: a clean, well-maintained space and a professional, relaxing experience. Highly recommend!"
       },
       {
@@ -296,18 +296,18 @@
         "authorName": "Dawn Dunn",
         "authorUri": "https://www.google.com/maps/contrib/116822446851770384876/reviews",
         "rating": 5,
-        "relativeTime": "8 months ago",
+        "relativeTime": "9 months ago",
         "text": "Having never been to a facility like this before I wasn’t sure what to expect. Wow was I amazed. First thing I noticed was how clean everything was and how friendly the staff was. Answering every question I asked, and there were many!  I loved the red light therapy and oxygen bar! So relaxing. After getting over being a chicken, I tried cryotherapy.  I’m from upstate NY so I figured I was use to the cold… ummm NO! But the health and recovery benefits are so worth it. And I got to listen to a favorite song. I also had a local cryotherapy on my neck and that relief was felt within the same day! I was there with my father and two nephews. There was plenty for all age groups and various levels of “recovery” needed. I highly recommend giving Zivel a try. You won’t regret it."
       },
       {
-        "authorName": "anoop anoop",
-        "authorUri": "https://www.google.com/maps/contrib/104285419275863335317/reviews",
+        "authorName": "Bethany Marcinik",
+        "authorUri": "https://www.google.com/maps/contrib/109943808411710980286/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
-        "text": "Had an amazing cryofacial experience with Sree! She was so knowledgeable and made sure I was comfortable throughout the whole treatment. My skin felt instantly refreshed and glowing afterward. Highly recommend booking with her if you're looking for a relaxing, effective facial!"
+        "relativeTime": "a month ago",
+        "text": "Did the dry float, compression, oxygen bar, and facial and left feeling relaxed and happy. What a great birthday treat! The staff was friendly and helpful and I highly recommend this location for anyone looking for pampering."
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJOQ32BYdvyYcRBVSmzC6EUXU": {
     "locationPath": "arkansas/fayetteville",
@@ -330,6 +330,13 @@
         "text": "Highly impressed with Zivel in Fayetteville!   This is literally a “One stop shop” - Lindsey & Faith were so helpful and informative. ~ Zivel offers cryotherapy, dry float, infrared sauna, red-light, oxygen bar and lymphatic compression and a high powered vibration plate machine! They have different recovery routines at affordable rates!!"
       },
       {
+        "authorName": "Fallon Cardoza",
+        "authorUri": "https://www.google.com/maps/contrib/103295483634614570856/reviews",
+        "rating": 5,
+        "relativeTime": "a month ago",
+        "text": "Lindsay was so helpful! She kindly taught me as I’ve never done red light therapy before. She customized to fit my exact needs and was so knowledgeable and personable. The space is so inviting and wonderful. My body feels so good! Can’t wait to come back!"
+      },
+      {
         "authorName": "cristina salamo",
         "authorUri": "https://www.google.com/maps/contrib/107831816004700160415/reviews",
         "rating": 5,
@@ -337,21 +344,14 @@
         "text": "Had such a great experience at Zivel Cryo • Red Light • Sauna! I did the 15-minute red light therapy, 10-minute vibration plate, and a 3-minute cryo session for my first time ever. Kelly was so welcoming from the moment I walked in and took the time to explain everything and all the benefits. The whole experience was amazing, and I’ll definitely be back. Highly recommend!"
       },
       {
-        "authorName": "Fallon Cardoza",
-        "authorUri": "https://www.google.com/maps/contrib/103295483634614570856/reviews",
-        "rating": 5,
-        "relativeTime": "3 weeks ago",
-        "text": "Lindsay was so helpful! She kindly taught me as I’ve never done red light therapy before. She customized to fit my exact needs and was so knowledgeable and personable. The space is so inviting and wonderful. My body feels so good! Can’t wait to come back!"
-      },
-      {
         "authorName": "April Clark",
         "authorUri": "https://www.google.com/maps/contrib/114269669287543137269/reviews",
         "rating": 5,
-        "relativeTime": "4 months ago",
+        "relativeTime": "5 months ago",
         "text": "Had such a great experience at Zivel  I did the 3-minute cryo chamber session,15-minute red light therapy, cryo slimming PKG for 30 minutes and 10-minute vibration plate, for my first time ever.  Faith was so friendly from the moment I called the first time for information all the way to when I walked in and she took the time to explain everything to me and all the benefits. The whole experience was amazing, and I’ll definitely be back. Highly recommend!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJH-Rny771f4gR6Xo-0TmD4fY": {
     "locationPath": "mississippi/fieldhouse",
@@ -363,7 +363,7 @@
         "authorName": "Becky Russom",
         "authorUri": "https://www.google.com/maps/contrib/107378801375755717266/reviews",
         "rating": 5,
-        "relativeTime": "a month ago",
+        "relativeTime": "2 months ago",
         "text": "Love ZIVEL. I’ve been going since Jan 2026 and love all the services they offer. I have dermatitis and by doing the cryo facials it has calmed it tremendously, reducing inflammation and taking care of fine lines and giving me a more lifted look. I also do the cryo and infared regularly. I actually do all their services from time to time and see benefits from all I do.\n\nThe staff is great too, Very knowledgeable and friendly. Hi highly recommend."
       },
       {
@@ -391,11 +391,11 @@
         "authorName": "Sammie Lee",
         "authorUri": "https://www.google.com/maps/contrib/115069863028489104108/reviews",
         "rating": 5,
-        "relativeTime": "9 months ago",
+        "relativeTime": "10 months ago",
         "text": "My family went for together for the first time today and it was a great experience from the time we entered to the time we left. Great customer service!! We are in our mid 30s and we are very active and I’m so glad that we ZIVEL. We feel great after leaving. Already working on coming back!!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJ2wrmYux_ZIgRBiaOZ9F4OJU": {
     "locationPath": "tennessee/cool-springs",
@@ -414,15 +414,8 @@
         "authorName": "Tina K",
         "authorUri": "https://www.google.com/maps/contrib/108954368045160557315/reviews",
         "rating": 5,
-        "relativeTime": "2 months ago",
+        "relativeTime": "3 months ago",
         "text": "I am new to the area and so happy I found Nicole at Zivel. She is so nice and very knowledgeable on the services they provide there! My skin glows every time I get a treatment done. You will not be disappointed seeing her for any service."
-      },
-      {
-        "authorName": "Capri & Co Events",
-        "authorUri": "https://www.google.com/maps/contrib/116491648988342336902/reviews",
-        "rating": 5,
-        "relativeTime": "8 months ago",
-        "text": "Nicole was amazing. She was super welcoming and sweet. My husband and I did the facial focusing on chin and neck as well as my arms, for my upcoming wedding. After my session looking in the mirror I noticed immediate results and I am so excited to see the results to follow. I totally recommend coming here for rest, relaxation, and a quick glow up. Thank you so much Nicole! ✨"
       },
       {
         "authorName": "Walk2cool",
@@ -432,21 +425,35 @@
         "text": "Zivel has truly captured “wellness” at their Cool Springs clinic. From the Oxygen bar in the waiting room, to the plush changing robes between sauna/cryo sessions. I left feeling totally energized and ready for the day. Thank you Zivel!"
       },
       {
-        "authorName": "Melanie Ann C",
-        "authorUri": "https://www.google.com/maps/contrib/109344601683927559289/reviews",
+        "authorName": "Capri & Co Events",
+        "authorUri": "https://www.google.com/maps/contrib/116491648988342336902/reviews",
+        "rating": 5,
+        "relativeTime": "9 months ago",
+        "text": "Nicole was amazing. She was super welcoming and sweet. My husband and I did the facial focusing on chin and neck as well as my arms, for my upcoming wedding. After my session looking in the mirror I noticed immediate results and I am so excited to see the results to follow. I totally recommend coming here for rest, relaxation, and a quick glow up. Thank you so much Nicole! ✨"
+      },
+      {
+        "authorName": "Nick Kaczmarek",
+        "authorUri": "https://www.google.com/maps/contrib/117511103575748895099/reviews",
         "rating": 5,
         "relativeTime": "a year ago",
-        "text": "Zivel Performance & Recovery is truly a game-changer! They offer state-of-the-art recovery services that go far beyond your typical wellness center. The staff is incredibly friendly and knowledgeable, making every visit feel comfortable and welcoming. I signed up while training for a half marathon, and it’s been one of the best decisions I’ve made—my body feels absolutely amazing after each visit.  Not only has it helped with recovery, but I also feel more confident staying injury-free throughout my training. Highly recommend!\n\nMelanie Ann"
+        "text": "We have had a great experience at Zivel Cool Springs.  Their team is friendly, welcoming, and highly knowledgeable about wellness and recovery. From the moment we walked in, we knew we were with professionals who truly care about their clients' well-being.\n\nThe cryotherapy sessions are invigorating and leave us refreshed and energized.  We also enjoy their red light therapy and infrared sauna.  Highly recommend!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJWfZHnFKDbIcRkP0dRbgJ9cA": {
     "locationPath": "colorado/highlands-ranch",
     "rating": 4.9,
-    "userRatingCount": 138,
+    "userRatingCount": 141,
     "googleMapsUri": "https://maps.google.com/?cid=13904030111614500240&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
+      {
+        "authorName": "Carmen Diaz-Rivera",
+        "authorUri": "https://www.google.com/maps/contrib/101908257244572425727/reviews",
+        "rating": 5,
+        "relativeTime": "a week ago",
+        "text": "I had the best time celebrating our Christmas party at Zivel Highlands Ranch with my lovely ladies! Since we work at a med spa, it was so fun to try a different kind of “spa day” focused on wellness & recovery. We got to experience so many treatments, including cryotherapy, a cryo facial, sauna, red light therapy, the oxygen bar, and compression therapy (which was one of my fave)—and everything was amazing!!! The team made us feel so welcome and were so incredibly attentive and helpful during our time there. Such a fun, refreshing experience! 💕"
+      },
       {
         "authorName": "Breanna Rios",
         "authorUri": "https://www.google.com/maps/contrib/109927601398197516536/reviews",
@@ -458,8 +465,15 @@
         "authorName": "Leva LaFrombois",
         "authorUri": "https://www.google.com/maps/contrib/115511692961285534012/reviews",
         "rating": 5,
-        "relativeTime": "2 weeks ago",
+        "relativeTime": "a month ago",
         "text": "I always have such a great experience with Lee! She’s knowledgeable, consultative, and genuinely cares about helping you achieve your skincare goals. I especially appreciate that she’s always willing to offer honest advice on products, even if they aren’t products they sell. Her facials are consistently relaxing, my skin feels amazing afterward, and I always get compliments on how great my skin looks. The owners are also incredibly friendly and welcoming, which makes the entire experience even better. It’s refreshing to find a place where you feel genuinely cared for without ever feeling pressured to purchase anything. Highly recommend Lee and the entire team!"
+      },
+      {
+        "authorName": "Angélica Proctor",
+        "authorUri": "https://www.google.com/maps/contrib/107022177659139700832/reviews",
+        "rating": 5,
+        "relativeTime": "a month ago",
+        "text": "I had a great, great time at Zivo Performance and Recovery! I tried several treatments, including cryotherapy, the oxygen bar, compression boots, and the sauna, and the whole experience was amazing!\nI was a little nervous about trying cryotherapy at first, but the staff was so kind, welcoming, and supportive. They made me feel comfortable and helped me through the entire experience.\nI left feeling great, refreshed, and already looking forward to my next visit! I highly recommend Zivo Performance and Recovery. Can't wait to go back!"
       },
       {
         "authorName": "Rodrigo Antunes",
@@ -467,23 +481,9 @@
         "rating": 5,
         "relativeTime": "5 months ago",
         "text": "Zivel Performance & Recovery is absolutely amazing. The floating bed is such a cool and unique experience for recovery, and I love that they offer everything in one place — sauna, cryo, Normatec boots, and more. It truly feels like a one-stop shop for everything you need to stay healthy, recover better, and feel your best.\n\nThe space is very well decorated, super clean, and the staff is great. On top of that, the pricing is very affordable for everything they offer.\n\nI tried it once and became a member on the spot. I strongly recommend Zivel to anyone looking to improve recovery, health, and overall wellness. I would give 10 stars if I could!"
-      },
-      {
-        "authorName": "Angélica Proctor",
-        "authorUri": "https://www.google.com/maps/contrib/107022177659139700832/reviews",
-        "rating": 5,
-        "relativeTime": "3 weeks ago",
-        "text": "I had a great, great time at Zivo Performance and Recovery! I tried several treatments, including cryotherapy, the oxygen bar, compression boots, and the sauna, and the whole experience was amazing!\nI was a little nervous about trying cryotherapy at first, but the staff was so kind, welcoming, and supportive. They made me feel comfortable and helped me through the entire experience.\nI left feeling great, refreshed, and already looking forward to my next visit! I highly recommend Zivo Performance and Recovery. Can't wait to go back!"
-      },
-      {
-        "authorName": "melanie LaFrombois",
-        "authorUri": "https://www.google.com/maps/contrib/109944982875092983572/reviews",
-        "rating": 5,
-        "relativeTime": "2 weeks ago",
-        "text": "I absolutely love coming here ! The staff is outstanding! They really do care and I always feel welcomed ! I see Lee for facials and cryo soothe treatments and she is excellent at her trade! Always a relaxing enjoyable experience here."
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJi939hZKr2YgRfV5beSrIpBg": {
     "locationPath": "florida/hollywood",
@@ -492,18 +492,18 @@
     "googleMapsUri": "https://maps.google.com/?cid=1775764237841030781&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
       {
+        "authorName": "Lisa Bonnet",
+        "authorUri": "https://www.google.com/maps/contrib/101391594973761368375/reviews",
+        "rating": 5,
+        "relativeTime": "2 weeks ago",
+        "text": "I had such an amazing experience at Zivel in Hollywood! Carolina was incredibly kind, professional, and welcoming. She took the time to give me a tour of the entire facility and explain all the services they offer. Michelle, the owner, is also so kind and welcoming!\n\nI did the red light therapy and infrared sauna and left feeling absolutely amazing, refreshed, and rejuvenated. The facility is beautiful, clean, and has such a relaxing atmosphere. I highly recommend checking them out. I will definitely be back!"
+      },
+      {
         "authorName": "Sarah Schain",
         "authorUri": "https://www.google.com/maps/contrib/103848521008151711118/reviews",
         "rating": 5,
         "relativeTime": "a month ago",
         "text": "⭐⭐⭐⭐⭐\n\nAbsolutely love this place! The compression, infrared, and cryotherapy treatments are all amazing! The facility is spotless, welcoming, and beautifully maintained. What really makes the experience special is the staff—everyone is incredibly friendly, knowledgeable, and genuinely helpful. Such a wonderful place to relax, recharge, and prioritize your wellness. Highly recommend!"
-      },
-      {
-        "authorName": "Maddy Recine",
-        "authorUri": "https://www.google.com/maps/contrib/113115380117606937179/reviews",
-        "rating": 5,
-        "relativeTime": "2 months ago",
-        "text": "Zivel staff (Michelle, Carolina and Agustina) are AMAZING! Very professional and personable. Have been a member for a few months and love going in for several services. Love red light therapy, compressions, free float table, sauna and cryo.  Have never felt better!!!  Great place staff and services can't recommend it enough 💯"
       },
       {
         "authorName": "Victor Figueroa",
@@ -513,21 +513,21 @@
         "text": "I’m honestly very impressed with my results at Zivel. I completed 6 Cryo Slimming sessions, along with 3 Red Light Therapy sessions and 3 whole-body cryotherapy sessions, and the difference has been much more noticeable than I expected.\n\nWhat surprised me the most is that I really didn’t change my normal diet or workout routine during this time. The treatments were basically the only thing I added, and I can definitely see a difference in my abdominal area. I look leaner, tighter, and more defined, and I’m very satisfied with the results.\n\nOn top of that, the people who work there are great. Everyone has been friendly, professional, attentive, and they make you feel comfortable every time you go in. That made the whole experience even better.\n\nI went into it hoping to see some improvement, but I’m genuinely impressed with the results I got. I would absolutely recommend Zivel to anyone who is considering these treatments. I had a very positive experience and I’m really happy I decided to do it."
       },
       {
-        "authorName": "Andrea Luke (Andrea L)",
-        "authorUri": "https://www.google.com/maps/contrib/115847787897186981668/reviews",
+        "authorName": "Takeofftuesdays",
+        "authorUri": "https://www.google.com/maps/contrib/100646530411961249059/reviews",
         "rating": 5,
         "relativeTime": "a month ago",
-        "text": "This place is amazing. seriously! I walked in with lower back pain and walk out feeling amazing.The staff is amazing.  I was terrified of the Cryotherapy because I hate cold but this is different. I get to dance and listen to amazing music. I love it all, dry float, red light sauna and bed and compression.  I definitely recommend it after workouts and just because it is great for your skin too."
+        "text": "This place is out of this world ! The staff is super helpful and nice and attentive. The cryotherapy makes me feel energized and have a boost of dopamine; the dry float is great for relaxation and to clear the mind. The leg compression is a must for me as well! Lovely place ! Definitely recommend coming here !"
       },
       {
-        "authorName": "Cristina",
-        "authorUri": "https://www.google.com/maps/contrib/103639418509957143392/reviews",
+        "authorName": "Maddy Recine",
+        "authorUri": "https://www.google.com/maps/contrib/113115380117606937179/reviews",
         "rating": 5,
-        "relativeTime": "4 months ago",
-        "text": "Amazing experience! I am very familiar with cold plunges, but the cryotherapy here was something completely different. I felt incredible afterwards—energized, refreshed, and rejuvenated. The Red light therapy and the dry float were a dream ✨ Thank you! The whole experience was amazing, and I highly recommend it! I will definitely be coming back!"
+        "relativeTime": "2 months ago",
+        "text": "Zivel staff (Michelle, Carolina and Agustina) are AMAZING! Very professional and personable. Have been a member for a few months and love going in for several services. Love red light therapy, compressions, free float table, sauna and cryo.  Have never felt better!!!  Great place staff and services can't recommend it enough 💯"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJcRW5v4CvIIYRV9XzIn-1rjQ": {
     "locationPath": "louisiana/metairie",
@@ -546,7 +546,7 @@
         "authorName": "Gabrielle Clayton",
         "authorUri": "https://www.google.com/maps/contrib/118104888739342727672/reviews",
         "rating": 5,
-        "relativeTime": "11 months ago",
+        "relativeTime": "a year ago",
         "text": "If you’re thinking about going to Zivel, you must try it out! I’m so happy I came across this awesome place! I met one of the owners, Chris, and he’s super nice but everyone that works here is also really friendly and they keep everything very clean as well! I love how all the sessions are private and you don’t have to share a room with anyone like some other places. All of their recovery sessions are great especially the infrared sauna and you can choose the lighting that you want or you can change the colors which I think gives a more relaxing experience. I’ve been coming to Zivel for the past few months right before their grand opening and the red light therapy, float therapy, and cryotherapy, etc. really does work so I’ll definitely be continuing my membership! Give it a shot and you won’t regret it!"
       },
       {
@@ -560,7 +560,7 @@
         "authorName": "Jonathan Whelan",
         "authorUri": "https://www.google.com/maps/contrib/109381931131953789818/reviews",
         "rating": 5,
-        "relativeTime": "11 months ago",
+        "relativeTime": "a year ago",
         "text": "Had a great day at Zivel! First we were greeted by Chris, he is so sweet. He showed us all the modalities we were going to experience. My favorite was the dry float bed. I felt like I slept for a week. Zivel is a great way to relax after a busy holiday season"
       },
       {
@@ -571,7 +571,7 @@
         "text": "The facilities are really nice and the services they offer are all very beneficial! I did the compression sleeves and they made my legs feel brand new. Also did the cryotherapy which  was an amazing experience! Highly recommend this place if you take your performance and recovery seriously."
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJYTKz_hoJZIgR1CouEEaQMCY": {
     "locationPath": "tennessee/murfreesboro",
@@ -583,7 +583,7 @@
         "authorName": "Laurie",
         "authorUri": "https://www.google.com/maps/contrib/103584678636967988260/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
+        "relativeTime": "4 months ago",
         "text": "Been getting some great results here. Staff is great and very accommodating. Very reasonably priced also compared to other places with similar services in town. Give them a try!"
       },
       {
@@ -615,27 +615,34 @@
         "text": "Scott and Luke are absolutely great! Amazing customer service! Loved the whole experience! I was able to try each service and I was truly amazed. I’m no athlete but I am a mother with a new baby and I am a full time server and let me tell you… it was amazing for my mental and physical health, I can’t imagine how much it would be helpful for an athlete or someone who works out! 💪🏽 the environment was relaxing and very clean!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJXQjPuRuxQYgRdVqMxDTFhb4": {
     "locationPath": "kentucky/newport",
     "rating": 4.9,
-    "userRatingCount": 58,
+    "userRatingCount": 63,
     "googleMapsUri": "https://maps.google.com/?cid=13728595869535328885&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
+      {
+        "authorName": "Julia Meyers",
+        "authorUri": "https://www.google.com/maps/contrib/109959497347682430178/reviews",
+        "rating": 5,
+        "relativeTime": "a week ago",
+        "text": "I love Zivel’s services! The staff is also so kind to me and always knows how to put a smile on my face! It’s so relaxing and clean there too! My favorite things to do at Zivel are their compression and dry float. I really recommend trying out Zivel it’s truly life changing!!"
+      },
+      {
+        "authorName": "James Wallingford",
+        "authorUri": "https://www.google.com/maps/contrib/100137246317194546734/reviews",
+        "rating": 5,
+        "relativeTime": "3 months ago",
+        "text": "I am hesitant to tell people about this place because I enjoy scheduling recovery services whenever I get some free time and more people joining means less availability. With that being said, this company deserves the recognition despite my own selfishness. The staff is beyond friendly, the app is easy to use, and the owners really do care about their clients health and wellness. I am a powerlifter so I am constantly putting a lot of strain on my joints and muscles. Zivel helps me recover from the toll I put my body through and as a bonus its covered through my HSA. I would highly recommend this place to anyone who is struggling with pain/inflammation to give it a try."
+      },
       {
         "authorName": "Tricia Weldy",
         "authorUri": "https://www.google.com/maps/contrib/104180135367825646550/reviews",
         "rating": 5,
         "relativeTime": "5 months ago",
         "text": "Wonderful experience. I had my first cryo facial and really loved the results just from one treatment. The facial was really relaxing- and the tech was very kind and thorough which I appreciated. I look forward to doing the cryo again! Cute interiors too- the space is clean and crisp!"
-      },
-      {
-        "authorName": "James Wallingford",
-        "authorUri": "https://www.google.com/maps/contrib/100137246317194546734/reviews",
-        "rating": 5,
-        "relativeTime": "2 months ago",
-        "text": "I am hesitant to tell people about this place because I enjoy scheduling recovery services whenever I get some free time and more people joining means less availability. With that being said, this company deserves the recognition despite my own selfishness. The staff is beyond friendly, the app is easy to use, and the owners really do care about their clients health and wellness. I am a powerlifter so I am constantly putting a lot of strain on my joints and muscles. Zivel helps me recover from the toll I put my body through and as a bonus its covered through my HSA. I would highly recommend this place to anyone who is struggling with pain/inflammation to give it a try."
       },
       {
         "authorName": "Jackie Wilfong",
@@ -648,18 +655,11 @@
         "authorName": "KR",
         "authorUri": "https://www.google.com/maps/contrib/109145570613500632273/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
+        "relativeTime": "4 months ago",
         "text": "What a fantastic opportunity.  My first time there and choose to start with compression. Next time planning to try float therapy.  Liz was very helpful.\nChecking it out"
-      },
-      {
-        "authorName": "Kacy Clark",
-        "authorUri": "https://www.google.com/maps/contrib/102517559083446455106/reviews",
-        "rating": 5,
-        "relativeTime": "6 months ago",
-        "text": "I had a wonderful time! Avery was so accommodating considering I was a last minute walk-in. The red light therapy bed felt great! The storefront is adorable and has wonderful uplifting messages throughout."
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJj-Iwlobr5ogRfJmFlZN-Cf4": {
     "locationPath": "florida/palm-coast",
@@ -675,13 +675,6 @@
         "text": "Today, my friends and I stopped into Zivel Palm Coast and used the compression boots, oxygen bar, and red light therapy. Zivel is kept clean and tidy, the equipment is modern, and Cheyenne did a great job helping us all today. We all felt so refreshed leaving here today. Thank you Cheyenne & Zivel Palm Coast!"
       },
       {
-        "authorName": "Murillo Demorais",
-        "authorUri": "https://www.google.com/maps/contrib/103094188161245267964/reviews",
-        "rating": 5,
-        "relativeTime": "3 months ago",
-        "text": "Wow what an amazing place to have in Palm Coast. I came in and did a sauna and it was the best sauna ever. I recommend Infra-red sauna to everyone around. The staff is so welcoming and knowledgeable. Special shout out to the manager Victoria and Cheyenne and Trevor, they took amazing care of me and explained all the services so well. If you haven’t come by yet, this is your sign!! Will definitely be coming back. The owner seems very dedicated to the clients as well. Thank you Zivel, my body feels amazing🤩"
-      },
-      {
         "authorName": "Nugzar Khalvashi",
         "authorUri": "https://www.google.com/maps/contrib/100526142380393209763/reviews",
         "rating": 5,
@@ -689,47 +682,61 @@
         "text": "Great experience with the compression therapy! It was relaxing, comfortable, and left my legs feeling refreshed afterward. Cheyenne was friendly, professional, and made the whole experience easy and enjoyable. I’ll definitely be back!"
       },
       {
+        "authorName": "Murillo Demorais",
+        "authorUri": "https://www.google.com/maps/contrib/103094188161245267964/reviews",
+        "rating": 5,
+        "relativeTime": "4 months ago",
+        "text": "Wow what an amazing place to have in Palm Coast. I came in and did a sauna and it was the best sauna ever. I recommend Infra-red sauna to everyone around. The staff is so welcoming and knowledgeable. Special shout out to the manager Victoria and Cheyenne and Trevor, they took amazing care of me and explained all the services so well. If you haven’t come by yet, this is your sign!! Will definitely be coming back. The owner seems very dedicated to the clients as well. Thank you Zivel, my body feels amazing🤩"
+      },
+      {
         "authorName": "Chey",
         "authorUri": "https://www.google.com/maps/contrib/103878987280086924516/reviews",
         "rating": 5,
-        "relativeTime": "11 months ago",
+        "relativeTime": "a year ago",
         "text": "I have been to a lot of places like this… But this one is genuinely a stand out. Kelly and Victoria took the time to listen to every question I had. They gave me a proper tour of the facilities and wow, Zivel is by far the cleanest health and wellness spa I have ever seen. I worked with them to discuss my goals of skin health, eliminating fluid retention/bloating plus addressing muscle/back aches. I tried compression therapy for arms/hips/legs (yes they have all three!). Legs is my favorite, with hips a close second. I’ve been doing red light therapy here about 3x a week and I have never felt better. I use to wake up tired and groggy and then unable to sleep well at night. The red light is not only helping my energy levels but renewing my skin and muscles. And it’s not a small red light panel that most wellness spas/gyms have. It’s a full body red light bed! I have also tried the oxygen bar, infrared sauna, cryofacials and cryotoning/body contouring. The results, the professionalism, the care - Zivel has become my new go-to and it should be yours too!"
       },
       {
-        "authorName": "That Real Squezyboy",
-        "authorUri": "https://www.google.com/maps/contrib/109202116606118731348/reviews",
+        "authorName": "Nelda Hernandez",
+        "authorUri": "https://www.google.com/maps/contrib/104107468837851570542/reviews",
         "rating": 5,
-        "relativeTime": "4 months ago",
-        "text": "I had an unbelievable experience today at Zivel. Came in today to check out their Red Light and Compression Therapy. They were awesome after a long weekend of traveling.. Equipment was high quality and both Cheyenne and Nadiya were excellent. They walked me through everything and made me feel very welcomed and comfortable about everything. I highly, highly recommend coming in and experiencing the different therapies."
+        "relativeTime": "3 months ago",
+        "text": "⭐⭐⭐⭐⭐ Zivel Palm Coast has excellent ambience! If you're sensitive to smells like I am, you'll love that it smells like a luxury resort. From the moment you walk in, you feel pampered. The team is absolutely the best. They're so kind and attentive, and they anticipate your needs before you even ask. Best place ever, highly recommended! I'll be back again tomorrow. 🥰"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJe_IaW4mPbIcR1irKWiajjIY": {
     "locationPath": "colorado/parker",
     "rating": 5,
-    "userRatingCount": 50,
+    "userRatingCount": 53,
     "googleMapsUri": "https://maps.google.com/?cid=9695303482949118678&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "reviews": [
       {
         "authorName": "Deborah Williams",
         "authorUri": "https://www.google.com/maps/contrib/105098605096005261654/reviews",
         "rating": 5,
-        "relativeTime": "a week ago",
+        "relativeTime": "3 weeks ago",
         "text": "I rarely post, but I just have to say it:\n\nI LOVE Zivel Recovery Lounge! This place is the highlight of my day! The staff is absolutely delightful, caring, and professional. This oasis for well-being and longevity offers a very clean, serene atmosphere with various therapies, including the infrared sauna (ClearLight), red light bed, compression treatments, and my favorite—the cryo chamber (think cold plunge without the water).\n\nThe owner has created a space where you can relax, enjoy the treatments, and truly feel pampered and cared for. I always feel amazing after my visits to Zivel! You deserve this self-care for your health too!"
+      },
+      {
+        "authorName": "Harmony Bishop",
+        "authorUri": "https://www.google.com/maps/contrib/107953775955233691469/reviews",
+        "rating": 5,
+        "relativeTime": "a week ago",
+        "text": "I found Zivel quite by accident and I am so glad I did. The front desk staff is so amazing and helpful. She showed me around and helped me pick the best package for me. I left my first session feeling so relaxed and my nervous system in a state of peace and calm. This is my new favorite spa day!"
       },
       {
         "authorName": "Cody Harris",
         "authorUri": "https://www.google.com/maps/contrib/112813752303799657834/reviews",
         "rating": 5,
-        "relativeTime": "4 months ago",
+        "relativeTime": "5 months ago",
         "text": "I Love this place. I’ve been to a lot of recovery centers and this one is by far the best. It’s the most affordable pricing structure you’re going to find! They have a great cryo chamber, that’s temperature friendly. Great if you’re a beginner or an expert level cryo client. Love that they have 2 places to get red light therapy and none of them involve standing in between 2 panels. You get the choice of a red light sauna or a red light bed which allows for better relaxation. But there’s nothing I love more than the float tank. Whether you want to meditate or just get a nice relaxing nap, this is the best way to do it. Matter of a fact I’m literally using it as I write this 😂 I give this place 10/10."
       },
       {
         "authorName": "michele brumelle",
         "authorUri": "https://www.google.com/maps/contrib/117443320481337769201/reviews",
         "rating": 5,
-        "relativeTime": "5 months ago",
+        "relativeTime": "6 months ago",
         "text": "⭐️⭐️⭐️⭐️⭐️\n\nZivel of Parker has truly been life-changing for me. Through consistent use of red light therapy, cryotherapy, dry floating, and cryo facials, I’ve experienced benefits that have far exceeded my expectations. As a massage therapist who spends long days on my feet, my heel spur no longer causes me pain, which has made a tremendous difference in both my work and quality of life.\n\nI’ve also noticed significant improvements in my skin and overall wellness—I haven’t needed Botox in over a year, and my nervous system feels calmer with a much healthier baseline. The cumulative effects of these therapies have been remarkable.\n\nCarla and her entire staff are exceptionally kind, knowledgeable, and genuinely caring. The facility is spotlessly clean, welcoming, and easy to access. If you’re looking for a place that truly supports healing, recovery, and long-term wellness, I can’t recommend Zivel of Parker highly enough."
       },
       {
@@ -738,16 +745,9 @@
         "rating": 5,
         "relativeTime": "4 months ago",
         "text": "I absolutely love this place!! M.E. is so welcoming and friendly! She is the best at cryo! The red light and cryotherapy are my favorite! I feel such a positive impact in my body already. I’ve noticed a huge difference in my skin from the red light too!"
-      },
-      {
-        "authorName": "Laura Cavalcanti",
-        "authorUri": "https://www.google.com/maps/contrib/104995462160643898625/reviews",
-        "rating": 5,
-        "relativeTime": "5 months ago",
-        "text": "Best staff ever! I recently had surgery and they went out of their way to buy me a shield so I could continue to use the red light therapy! They went above and beyond for sure!!! Besides their amazing people, the space is calming, rejuvenating and needed after a long day at work!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJp1GibQmFUocRBLMZt3xJW9k": {
     "locationPath": "utah/riverton",
@@ -763,20 +763,6 @@
         "text": "Had a great experience at Zivel! Everyone was super friendly, and Jayda was especially helpful and welcoming. She made the whole experience even better and made sure I felt comfortable throughout the visit. Definitely recommend Zivel if you’re looking for a great place for recovery and wellness!"
       },
       {
-        "authorName": "Jessica Dixon",
-        "authorUri": "https://www.google.com/maps/contrib/116683428597926303470/reviews",
-        "rating": 5,
-        "relativeTime": "2 months ago",
-        "text": "Amazing place! Super relaxing too. The service is great and so friendly. They make sure you’re always comfortable and taken care of. Naomi has been such a delight to meet and is always so kind. It’s been such a fun experience for sure!! I highly recommend it!!"
-      },
-      {
-        "authorName": "Francis Castillo",
-        "authorUri": "https://www.google.com/maps/contrib/114625306215073592388/reviews",
-        "rating": 5,
-        "relativeTime": "6 months ago",
-        "text": "I love this place! The service is simply wonderful! You feel cared for, attended to, and everyone is so friendly! They offer everything you need to help you recover, find peace of mind, and get away from it all! I’m so grateful to everyone who has taken care of me so far! 100% recommended!"
-      },
-      {
         "authorName": "Bailey Firmage",
         "authorUri": "https://www.google.com/maps/contrib/115458335585833496395/reviews",
         "rating": 5,
@@ -784,14 +770,28 @@
         "text": "Oh man I love Zivel. As an athlete, all the treatments are super helpful. The staff is always so friendly but Jayda specifically is always super willing to help with anything. Overall, it’s just such a peaceful environment!"
       },
       {
+        "authorName": "Jessica Dixon",
+        "authorUri": "https://www.google.com/maps/contrib/116683428597926303470/reviews",
+        "rating": 5,
+        "relativeTime": "2 months ago",
+        "text": "Amazing place! Super relaxing too. The service is great and so friendly. They make sure you’re always comfortable and taken care of. Naomi has been such a delight to meet and is always so kind. It’s been such a fun experience for sure!! I highly recommend it!!"
+      },
+      {
         "authorName": "Francais Anita Parker",
         "authorUri": "https://www.google.com/maps/contrib/113520366248379024622/reviews",
         "rating": 5,
-        "relativeTime": "3 months ago",
+        "relativeTime": "4 months ago",
         "text": "Finally made it to Zivel to see what all the fuss is about.\nLoved the compression boots! I tried out the red light therapy, too.\nWhen I arrived, the staff was friendly. They were in the middle of an Internet crash, but they maintained their bright helpful demeanors! One of the ladies walked me through the whole place and showed me each treatment room and explained the benefits for each one.\n\nI am curious and excited to try their other services. This team knows what real customer service is, and they deliver on it... Even when technology decides to through a wrench in their day. Highly recommend!"
+      },
+      {
+        "authorName": "Francis Castillo",
+        "authorUri": "https://www.google.com/maps/contrib/114625306215073592388/reviews",
+        "rating": 5,
+        "relativeTime": "7 months ago",
+        "text": "I love this place! The service is simply wonderful! You feel cared for, attended to, and everyone is so friendly! They offer everything you need to help you recover, find peace of mind, and get away from it all! I’m so grateful to everyone who has taken care of me so far! 100% recommended!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "ChIJAxzaK14RyYcR1S8wLP9Gq4I": {
     "locationPath": "arkansas/rogers",
@@ -814,13 +814,6 @@
         "text": "An amazing experience at Zivel! Their staff was extremely welcoming and knowledgeable about the services and the recovery they provide. I can’t recommend the red light therapy enough! It’s amazing!"
       },
       {
-        "authorName": "Wendy Eichholz",
-        "authorUri": "https://www.google.com/maps/contrib/110756113311262159737/reviews",
-        "rating": 5,
-        "relativeTime": "5 months ago",
-        "text": "I can’t say enough good things about this business! The staff is always friendly, welcoming, and professional. Every visit is a great experience, and I always leave feeling better than when I arrived. I highly recommend them to anyone looking for exceptional personal care and outstanding customer service."
-      },
-      {
         "authorName": "Jeff Rogers",
         "authorUri": "https://www.google.com/maps/contrib/104268661953306945669/reviews",
         "rating": 5,
@@ -831,15 +824,22 @@
         "authorName": "Cameron Geiger",
         "authorUri": "https://www.google.com/maps/contrib/114322853311510228759/reviews",
         "rating": 5,
-        "relativeTime": "9 months ago",
+        "relativeTime": "10 months ago",
         "text": "Zivel Rogers has a fantastic staff and great services. Bri and Kare are super professional, friendly, and helpful. I am there 3 times a week and most often use Cryo, red light, compression, and sauna. I look and feel healthier because of these therapies. If you’re considering a membership, the equipment is top of the line and well maintained. Comparison shop for yourself and you will find that Zivel is by far the most cost effective option, especially if you are a frequent visitor and get an unlimited membership."
+      },
+      {
+        "authorName": "Frances Luchi",
+        "authorUri": "https://www.google.com/maps/contrib/111444050281102932291/reviews",
+        "rating": 5,
+        "relativeTime": "9 months ago",
+        "text": "Zivel is great! I love all the services but the red light and cryotherapy are my favorite. Red light has improved my skin and cryotherapy is such a fun quick way to feel energized (just try it trust me!). The place is clean and relaxing. I recommend to anyone looking for a way to level up their health!"
       }
     ],
-    "_refreshedAt": "2026-12-15T21:28:49.090Z"
+    "_refreshedAt": "2027-01-01T09:34:56.740Z"
   },
   "_lastRefresh": {
     "status": "complete",
-    "attemptedAt": "2026-12-15T21:28:49.090Z",
+    "attemptedAt": "2027-01-01T09:34:56.740Z",
     "total": 19,
     "successCount": 19,
     "errorCount": 0
