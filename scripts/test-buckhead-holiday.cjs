@@ -943,7 +943,7 @@ test("Bentonville matches Rogers offers without borrowing checkout links or chan
     assert(recovery.querySelector("a").text.includes("Buy Now"));
     assert(!offers.text.includes("Zivel Rogers"));
     assert(!offers.text.includes("BOGO"));
-    assert.equal(offers.querySelector(".disclaimer").text, data.HOLIDAY_OFFER_DISCLAIMER);
+    assert.equal(offers.querySelector(".disclaimer"), null);
     if (file === mainFile) {
       assert.equal(page.querySelector("#location-hero-title").text, "HOLIDAY SPECIALS");
       assert.equal(cards[2].querySelector("a").getAttribute("href"),
@@ -1002,7 +1002,7 @@ test("Rogers uses Buckhead offers with pending checkout links and preserves stud
     const offers = page.querySelector('section[aria-label="Holiday offers"]');
     assert.equal(offers.querySelectorAll("article").length, 4);
     assert(!offers.text.includes("BOGO"));
-    assert.equal(offers.querySelector(".disclaimer").text, data.HOLIDAY_OFFER_DISCLAIMER);
+    assert.equal(offers.querySelector(".disclaimer"), null);
     assert.deepEqual(links(offers).filter(link => link.includes("clubready")),
       ["https://app.clubready.com/JoinUs/14838/656933",
         ...(file === pricingFile ? ["https://app.clubready.com/JoinUs/14838/656945",
@@ -1094,7 +1094,7 @@ test("Parker shows approved custom holiday offers and checkout links while prese
     assert(!offers.text.includes("Unlimited Recovery Membership"));
     assert(!links(page).includes("https://app.clubready.com/JoinUs/15044/656932"));
     assert.equal(offers.querySelectorAll("button[disabled]").length, 0);
-    assert.equal(offers.querySelector(".disclaimer").text, data.HOLIDAY_OFFER_DISCLAIMER);
+    assert.equal(offers.querySelector(".disclaimer"), null);
     assert(!offers.text.includes("BOGO Cryo Facial"));
     assert(!offers.text.includes("BOGO Cryo Slimming"));
     assert(!links(page).includes("https://app.clubready.com/JoinUs/15044/656922"));

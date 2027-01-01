@@ -249,6 +249,7 @@ export default async function LocationPricingPage({
         <HolidayOfferCards
           variant="pricing"
           offers={holidayOffers}
+          showDisclaimer={!newYear}
           groupHeadings={groupedHolidayPricing
             ? state === "kentucky" && city === "newport"
               ? { 0: "Gift Cards", 3: "Service Specials", 6: "Holiday Specials for Facials & Slimmings" }

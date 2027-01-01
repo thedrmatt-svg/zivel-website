@@ -11,6 +11,7 @@ export type HolidayOfferCardsProps = {
   offers: readonly HolidayOffer[];
   groupHeadings?: Readonly<Record<number, string>>;
   groupDescriptions?: Readonly<Record<number, string>>;
+  showDisclaimer?: boolean;
 };
 
 export default function HolidayOfferCards({
@@ -18,6 +19,7 @@ export default function HolidayOfferCards({
   offers,
   groupHeadings,
   groupDescriptions,
+  showDisclaimer = true,
 }: HolidayOfferCardsProps) {
   const gridClass = offers.length === 1 ? styles.offersSingle
     : offers.length === 2 ? `${styles.offers} ${styles.offersPair}` : styles.offers;
@@ -102,7 +104,7 @@ export default function HolidayOfferCards({
           </Fragment>
         ))}
       </div>
-      <p className={styles.disclaimer}>{HOLIDAY_OFFER_DISCLAIMER}</p>
+      {showDisclaimer && <p className={styles.disclaimer}>{HOLIDAY_OFFER_DISCLAIMER}</p>}
     </section>
   );
 }
