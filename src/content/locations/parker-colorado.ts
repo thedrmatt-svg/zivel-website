@@ -116,6 +116,14 @@ export const zivel_parker_location: Location = {
         features: ["16 total Recovery Sessions", "Premium Service Discounts"],
         mostPopular: false,
       },
+      {
+        name: "Individual All Access",
+        bookingUrl: "https://app.clubready.com/JoinUs/15044/659440",
+        price: "$199",
+        cadence: "/mo",
+        features: ["Unlimited Recovery Sessions", "Premium Service Discounts"],
+        mostPopular: true,
+      },
     ],
     standardPrices: [
       { name: "Cryotherapy", price: "$45", note: "Single session" },

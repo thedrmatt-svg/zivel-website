@@ -1153,6 +1153,7 @@ test("Parker shows approved custom holiday offers and checkout links while prese
       assert(page.querySelector('nav[aria-label="Breadcrumb"]').text.includes("Parker"));
       assert(page.querySelector('#memberships a[href="https://app.clubready.com/JoinUs/15044/659437"]'));
       assert(page.querySelector('#memberships a[href="https://app.clubready.com/JoinUs/15044/659439"]'));
+      assert(page.querySelector('#memberships a[href="https://app.clubready.com/JoinUs/15044/659440"]'));
       // Parker's pricing page: New Year wording, no winter decorations.
       assert.equal(page.querySelector("h1").text, "New Year Specials, Pricing & Memberships");
       assert.equal(page.querySelector(".snowfall"), null);
