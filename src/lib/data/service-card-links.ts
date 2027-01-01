@@ -6,6 +6,7 @@ export type ServiceCardActions = { bookHref: string; buyHref?: string };
 
 /** Studios with a Book Now button only; no Buy Now links have been supplied. */
 const BOOK_ONLY_STUDIOS = [
+  "arkansas/bentonville", "arkansas/rogers",
   "georgia/buckhead", "georgia/windermere",
   "utah/riverton", "kentucky/newport", "florida/hollywood", "florida/coral-gables",
 ];
