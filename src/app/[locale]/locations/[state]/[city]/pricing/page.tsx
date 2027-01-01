@@ -418,7 +418,7 @@ export default async function LocationPricingPage({
                     <ScrollReveal key={tier.name} variant="fade-up" delay={80}>
                       <div
                         className={[
-                          "rounded-2xl p-7 border bg-white/5 flex flex-col h-full",
+                          "relative rounded-2xl p-7 border bg-white/5 flex flex-col h-full",
                           tier.mostPopular
                             ? "border-[var(--zivel-gold)] ring-1 ring-[var(--zivel-gold)]"
                             : "border-white/10",
@@ -427,7 +427,9 @@ export default async function LocationPricingPage({
                         <div className="flex items-start justify-between gap-3 mb-4">
                           <div className="font-semibold text-white/90 text-lg">{tier.name}</div>
                           {tier.mostPopular && (
-                            <span className="rounded-full bg-[var(--zivel-gold)] px-3 py-1 text-xs font-semibold text-black shrink-0">
+                            <span className={newYear
+                              ? "absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-[var(--zivel-gold)] px-4 py-1 text-xs font-semibold text-black"
+                              : "rounded-full bg-[var(--zivel-gold)] px-3 py-1 text-xs font-semibold text-black shrink-0"}>
                               Most Popular
                             </span>
                           )}
