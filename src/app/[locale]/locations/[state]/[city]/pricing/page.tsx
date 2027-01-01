@@ -167,8 +167,10 @@ export default async function LocationPricingPage({
   const parker = state === "colorado" && city === "parker";
   const newYear = holidayEnabled && (parker || (state === "arkansas" && (city === "bentonville" || city === "rogers")));
   const winterTheme = holidayEnabled && !newYear;
-  const specialsLabel = newYear && parker ? "New Year Specials" : "Holiday Specials";
-  const holidayOffers = getHolidayPricingOffers(location.stateSlug, location.citySlug);
+  const specialsLabel = newYear ? "New Year Specials" : "Holiday Specials";
+  // Owner removed the BOGO cards from Bentonville and Rogers.
+  const holidayOffers = getHolidayPricingOffers(location.stateSlug, location.citySlug)
+    .filter((offer) => !(state === "arkansas" && newYear && offer.title.startsWith("BOGO")));
   const holidayMembershipStart = state === "kentucky" && city === "newport" ? 9 : 6;
 
   const cityDisplay = location.name.replace(/^Zivel\s+/i, "");
