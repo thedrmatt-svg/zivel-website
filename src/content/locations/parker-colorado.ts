@@ -109,12 +109,12 @@ export const zivel_parker_location: Location = {
       },
       {
         name: "Elite",
-        bookingUrl: "https://app.clubready.com/JoinUs/15044/648250",
-        price: "$159",
+        bookingUrl: "https://app.clubready.com/JoinUs/15044/659439",
+        price: "$169",
         cadence: "/mo",
         description: "More sessions, more value.",
-        features: ["8 Recovery visits/month", "16 total Recovery Sessions", "Premium Service Discounts"],
-        mostPopular: true,
+        features: ["16 total Recovery Sessions", "Premium Service Discounts"],
+        mostPopular: false,
       },
     ],
     standardPrices: [
