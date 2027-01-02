@@ -134,7 +134,7 @@ export const zivel_parker_location: Location = {
       { name: "Oxygen Bar", price: "$20", note: "Single session" },
       { name: "Cryo Slimming", price: "$350", note: "Single session" },
       { name: "Cryo Toning", price: "$350", note: "Single session" },
-      { name: "CryoLift Facial", price: "$179", note: "Single session" },
+      { name: "CryoLift Facial", price: "$199", note: "Single session" },
       { name: "Cryo Soothe", price: "$50", note: "Single session" },
     ],
   },
